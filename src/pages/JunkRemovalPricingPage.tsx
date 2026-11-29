@@ -1,17 +1,17 @@
-import { JunkRemovalPricing } from '../components/JunkRemovalPricing';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Phone } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
+import { JunkRemovalPricing } from '../components/JunkRemovalPricing';
 import { SEOHead } from '../components/SEOHead';
-import { DISCOUNT_NOTE } from '../lib/contact';
+import { ESTIMATE_APPROVAL_NOTE, ESTIMATE_DISCOUNT_NOTE, PHONE_DISPLAY, PHONE_TEL_HREF } from '../lib/contact';
 
 export function JunkRemovalPricingPage() {
   return (
     <>
       <SEOHead
         title="Junk Removal Pricing | Bare Acre Hauling | Molalla, OR"
-        description="Simple, transparent junk removal pricing. Volume-based rates starting at $150. Full-service or cleanout packages. No hidden fees. Serving Molalla and Clackamas County, OR."
-        canonicalUrl="https://bareacrehauling.com/junk-removal-pricing"
-        keywords="junk removal pricing Molalla, junk hauling cost Oregon, appliance removal price, estate cleanout pricing, Bare Acre Hauling"
+        description="Junk removal pricing for Molalla and Clackamas County, OR. Single items from $150. Text a photo for your exact price. You approve the price before we load."
+        canonical="https://bareacrehauling.com/pricing"
+        keywords="junk removal pricing Molalla, junk removal cost Oregon, haul away pricing Clackamas County, estate cleanout cost, debris removal estimate"
       />
 
       <div className="min-h-screen bg-gray-50">
@@ -19,63 +19,29 @@ export function JunkRemovalPricingPage() {
           <div className="max-w-7xl mx-auto">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-white hover:text-gray-200 transition-colors mb-4"
+              className="inline-flex items-center gap-2 text-white hover:text-gray-200 transition-colors mb-6"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to Home
             </Link>
-            <div className="flex items-center justify-between">
-              <div>
-                <h1 className="text-4xl font-bold text-white mb-2">
-                  Junk Removal Pricing
-                </h1>
-                <p className="text-gray-200 text-lg mb-3">
-                  Transparent pricing based on volume and service level
-                </p>
-                <div className="bg-red-600 text-white px-4 py-2 rounded-lg inline-flex items-center gap-2 font-semibold text-sm shadow-lg">
-                  <span>🇺🇸</span>
-                  <span>{DISCOUNT_NOTE}</span>
-                </div>
-              </div>
-              <a
-                href="tel:503-874-3705"
-                className="hidden md:flex items-center gap-2 bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-colors font-semibold"
-              >
-                <Phone className="h-5 w-5" />
-                Call: 503-874-3705
-              </a>
+            <h1 className="text-4xl font-bold text-white mb-2">Junk Removal Pricing</h1>
+            <p className="text-gray-200 text-lg mb-3">
+              Single items from $150. Text a photo for your exact price.
+            </p>
+            <p className="mb-3 text-sm font-semibold text-white">{ESTIMATE_APPROVAL_NOTE}</p>
+            <div className="bg-red-600 text-white px-4 py-2 rounded-lg inline-flex items-center gap-2 font-semibold text-sm shadow-lg">
+              <span>{ESTIMATE_DISCOUNT_NOTE}</span>
             </div>
+            <a
+              href={PHONE_TEL_HREF}
+              className="mt-4 inline-flex min-h-12 items-center font-semibold text-white underline underline-offset-4"
+            >
+              Call {PHONE_DISPLAY}
+            </a>
           </div>
         </div>
 
         <JunkRemovalPricing />
-
-        <div className="py-12 px-4 bg-white">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-2xl font-bold text-slate-800 mb-4">
-              Ready to Get Started?
-            </h2>
-            <p className="text-gray-600 mb-6">
-              Get a fast quote or book your junk removal service today.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="tel:503-874-3705"
-                className="inline-block bg-green-600 text-white px-8 py-4 rounded-lg hover:bg-green-700 transition-colors font-semibold text-lg"
-              >
-                Call for Quote: 503-874-3705
-              </a>
-              <a
-                href="https://clienthub.getjobber.com/hubs/935796ca-8da1-401b-a3dd-604659dcbf70/public/requests/2258657/new"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block bg-slate-700 text-white px-8 py-4 rounded-lg hover:bg-slate-600 transition-colors font-semibold text-lg"
-              >
-                Book Online
-              </a>
-            </div>
-          </div>
-        </div>
       </div>
     </>
   );
