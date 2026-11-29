@@ -84,7 +84,7 @@ export function TermsAndConditionsPage() {
             <ul className="space-y-3 text-gray-600">
               <li className="flex items-start gap-3">
                 <span className="w-1.5 h-1.5 bg-green-500 rounded-full mt-2.5 flex-shrink-0"></span>
-                <span>We schedule a time and do our best to arrive as planned. Same-day service depends on the schedule that day.</span>
+                <span>We schedule a time and do our best to arrive as planned.</span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="w-1.5 h-1.5 bg-green-500 rounded-full mt-2.5 flex-shrink-0"></span>

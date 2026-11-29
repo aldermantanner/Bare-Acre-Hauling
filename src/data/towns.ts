@@ -506,7 +506,7 @@ export const TOWN_PAGES: TownPage[] = [
     city: 'Newberg',
     placeType: 'City',
     group: 'metro',
-    nearby: ['junk-removal-woodburn', 'junk-removal-wilsonville', 'junk-removal-tualatin'],
+    nearby: ['junk-removal-woodburn', 'junk-removal-wilsonville', 'junk-removal-tigard'],
     title: 'Junk Removal in Newberg, OR | Bare Acre Hauling',
     description:
       'Junk removal in Newberg, OR from Molalla. Furniture, appliances, garage cleanouts, yard debris, and estate cleanouts across the river on 99W. Jobs start at $150.',
@@ -516,6 +516,23 @@ export const TOWN_PAGES: TownPage[] = [
     detail:
       'Furniture, appliances, garage cleanouts, yard debris, and estate cleanouts. Text a photo and we\'ll send a price.',
     hero: LUMBER,
+  },
+  {
+    slug: 'junk-removal-tigard',
+    photoKey: 'truck-and-trailer',
+    city: 'Tigard',
+    placeType: 'City',
+    group: 'metro',
+    nearby: ['junk-removal-tualatin', 'junk-removal-newberg', 'junk-removal-wilsonville'],
+    title: 'Junk Removal in Tigard, OR | Bare Acre Hauling',
+    description:
+      'Junk removal in Tigard, OR from a Molalla-based, veteran-owned crew. Furniture, appliances, garage cleanouts, and yard debris. Jobs start at $150. You approve the price before we load.',
+    h1: 'Junk Removal in Tigard, OR',
+    lead:
+      'Tigard is west of Tualatin, on the Washington County side of the Willamette. From Molalla we come up through Wilsonville and Tualatin.',
+    detail:
+      'Furniture, appliances, garage cleanouts, and yard debris. Text a photo and we\'ll send a price.',
+    hero: TRUCK,
   },
 ];
 

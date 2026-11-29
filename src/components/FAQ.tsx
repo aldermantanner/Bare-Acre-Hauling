@@ -17,8 +17,8 @@ const faqs: FAQItem[] = [
     answer: 'Jobs start at $150. You approve the price before we load. Text a photo of the junk and we will reply with a price for that job.'
   },
   {
-    question: 'Do you do same-day junk removal?',
-    answer: 'Yes, same-day service is often available depending on schedule. Call or text us at 503-874-3705 and we\'ll do our best to get to you quickly.'
+    question: 'How soon can you come?',
+    answer: 'We schedule as soon as we can. Text a photo for a quick price.'
   },
   {
     question: 'Do I need to be home during the junk removal?',
@@ -26,7 +26,7 @@ const faqs: FAQItem[] = [
   },
   {
     question: 'What areas do you serve?',
-    answer: 'We serve Molalla and surrounding communities throughout Clackamas and Marion Counties, including Canby, Oregon City, Woodburn, Silverton, Estacada, Wilsonville, West Linn, Lake Oswego, Gladstone, Milwaukie, Sandy, Salem, and Keizer. Contact us to confirm service to your specific area.'
+    answer: 'We serve Molalla and surrounding communities throughout Clackamas, Marion, Washington, and Yamhill Counties, including Canby, Oregon City, Woodburn, Silverton, Estacada, Wilsonville, West Linn, Lake Oswego, Gladstone, Milwaukie, Sandy, Salem, Keizer, Tigard, Tualatin, and Newberg. Contact us to confirm service to your specific area.'
   },
   {
     question: 'Do you remove appliances?',

@@ -18,12 +18,16 @@ export function Logo({
 }: LogoProps) {
   return (
     <picture className="inline-flex shrink-0">
-      <source srcSet="/logo.webp" type="image/webp" />
+      <source
+        srcSet="/logo-80.webp 80w, /logo-160.webp 160w"
+        sizes="48px"
+        type="image/webp"
+      />
       <img
         src="/logo.png"
         alt={alt}
-        width={320}
-        height={320}
+        width={80}
+        height={80}
         className={className}
         loading={loading}
         decoding="async"

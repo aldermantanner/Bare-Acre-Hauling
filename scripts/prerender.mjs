@@ -111,6 +111,13 @@ try {
       await page.waitForSelector('h1', { timeout: 15000 });
       await page.waitForSelector('link[rel="canonical"]', { state: 'attached', timeout: 15000 });
       await page.waitForSelector('script[type="application/ld+json"]', { state: 'attached', timeout: 15000 });
+      // The call bar is portaled to document.body. Saving it would leave a
+      // second bar behind when React mounts another one on load.
+      await page.evaluate(() => {
+        document.querySelectorAll('body > nav[aria-label="Call or text Bare Acre Hauling"]').forEach((el) => {
+          el.remove();
+        });
+      });
       let html = await page.content();
       html = html.replaceAll(origin, '');
       const file = outputFile(route);

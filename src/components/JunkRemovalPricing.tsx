@@ -3,7 +3,6 @@ import {
   Archive,
   Building2,
   Check,
-  ChevronDown,
   Home,
   Leaf,
   MessageSquare,
@@ -13,9 +12,12 @@ import {
   X,
 } from 'lucide-react';
 import { QuoteActions } from './QuoteActions';
+import { Photo } from './Photo';
+import { TESTIMONIALS } from '../data/testimonials';
 import {
   BALLPARK_NOTE,
   DISCOUNT_NOTE,
+  GOOGLE_REVIEW_URL,
   HEAVY_MATERIAL_NOTE,
   PHONE_DISPLAY,
   PHONE_SMS_HREF,
@@ -90,13 +92,13 @@ const METRO_GARBAGE_PER_TON = 176.7;
 const METRO_GARBAGE_MINIMUM_FEE = 51;
 const METRO_MINIMUM_LOAD_POUNDS = 240;
 const METRO_PUBLIC_TRANSACTION_FEE = 30;
-const METRO_CLEAN_YARD_DEBRIS_PER_TON = 56;
-const METRO_CLEAN_YARD_DEBRIS_MINIMUM_FEE = 37;
-const METRO_CLEAN_WOOD_PER_TON = 97.13;
-const METRO_CLEAN_WOOD_MINIMUM_FEE = 42;
+// Clean yard debris ($56/ton, $37 minimum) and clean wood ($97.13/ton,
+// $42 minimum) are published rates for sorted loads. This calculator
+// prices household junk on the garbage rate above, so those rates are
+// not applied here.
 
 /**
- * Add-on fees are dollars of cost, added before the margin.
+ * Add-on fees are dollars of cost, added before markup.
  * null means there is no published fee, so the box does not change the
  * range. The button then says the cost is confirmed on the quote.
  *
@@ -218,6 +220,7 @@ const TOWN_TRIPS: Record<string, { oneTrailer: DriveLeg; twoTrailers: DriveLeg }
   Tualatin: { oneTrailer: { miles: 56, minutes: 86 }, twoTrailers: { miles: 79.8, minutes: 124 } },
   'Lake Oswego': { oneTrailer: { miles: 48.5, minutes: 88 }, twoTrailers: { miles: 63, minutes: 123 } },
   Newberg: { oneTrailer: { miles: 70.3, minutes: 109 }, twoTrailers: { miles: 118.3, minutes: 188 } },
+  Tigard: { oneTrailer: { miles: 63.2, minutes: 96 }, twoTrailers: { miles: 94.2, minutes: 144 } },
   Barlow: { oneTrailer: { miles: 44.1, minutes: 72 }, twoTrailers: { miles: 68.1, minutes: 115 } },
   Boring: { oneTrailer: { miles: 61.2, minutes: 103 }, twoTrailers: { miles: 89.2, minutes: 154 } },
   Damascus: { oneTrailer: { miles: 55.3, minutes: 94 }, twoTrailers: { miles: 77.3, minutes: 136 } },
@@ -290,12 +293,12 @@ const TOWN_GROUPS: { county: string; towns: string[] }[] = [
   },
   {
     county: 'Yamhill and Washington',
-    towns: ['Newberg', 'Tualatin'],
+    towns: ['Newberg', 'Tigard', 'Tualatin'],
   },
 ].map((group) => ({
   county: group.county,
   towns: group.towns
-    .filter((city) => city.toLowerCase() !== 'portland' && TOWN_TRIPS[city])
+    .filter((city) => TOWN_TRIPS[city])
     .sort((a, b) => a.localeCompare(b)),
 }));
 
@@ -319,20 +322,12 @@ function roundToStep(amount: number, step: number): number {
   return Math.round(amount / step) * step;
 }
 
-function money(amount: number): string {
-  return amount.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
-}
-
 function moneyWhole(amount: number): string {
   return amount.toLocaleString('en-US', {
     style: 'currency',
     currency: 'USD',
     maximumFractionDigits: 0,
   });
-}
-
-function formatMiles(miles: number): string {
-  return Number.isInteger(miles) ? String(miles) : miles.toFixed(1);
 }
 
 type PricedQuote = {
@@ -354,7 +349,6 @@ type PricedQuote = {
   pounds: number;
   sizedByPiece: boolean;
   subtotal: number;
-  margin: number;
   withMargin: number;
   total: number;
   hitMinimum: boolean;
@@ -394,8 +388,7 @@ function priceQuote(town: string, load: LoadSize, addOnCost: number): PricedQuot
   const dump = dumpFee(tons, load.dumpTrips);
   const addOns = cents(addOnCost);
   const subtotal = cents(drive + labor + dump.fee + addOns);
-  const margin = cents(subtotal * PROFIT_MARGIN);
-  const withMargin = cents(subtotal + margin);
+  const withMargin = cents(subtotal * (1 + PROFIT_MARGIN));
   const total = Math.max(withMargin, MINIMUM_PRICE);
   const low = Math.max(MINIMUM_PRICE, roundToStep(total * (1 - RANGE_SPREAD), ROUND_TO_DOLLARS));
   let high = roundToStep(total * (1 + RANGE_SPREAD), ROUND_TO_DOLLARS);
@@ -420,18 +413,12 @@ function priceQuote(town: string, load: LoadSize, addOnCost: number): PricedQuot
     dumpIsMinimum: dump.minimum,
     addOns,
     subtotal,
-    margin,
     withMargin,
     total,
     hitMinimum: withMargin < MINIMUM_PRICE,
     low,
     high,
   };
-}
-
-function formatCrewTime(hours: number): string {
-  if (hours < 1) return `${Math.round(hours * 60)} min`;
-  return `${hours} hr`;
 }
 
 function rangeLabel(quote: PricedQuote): string {
@@ -449,15 +436,6 @@ const serviceTypes = [
 ];
 
 const RESULT_FINE_PRINT = 'Ballpark only. You approve the price before we load.';
-
-function Line({ label, value, strong = false }: { label: string; value: string; strong?: boolean }) {
-  return (
-    <div className={`flex items-start justify-between gap-4 py-1 ${strong ? 'font-bold text-slate-900' : 'text-slate-700'}`}>
-      <span>{label}</span>
-      <span className="shrink-0 tabular-nums">{value}</span>
-    </div>
-  );
-}
 
 export function JunkRemovalPricing() {
   const townFieldId = useId();
@@ -538,74 +516,39 @@ export function JunkRemovalPricing() {
               </p>
             )}
 
-            <details className="group rounded-2xl border border-slate-200 bg-slate-50">
-              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-4 font-bold text-slate-800 [&::-webkit-details-marker]:hidden">
-                How we got this
-                <ChevronDown className="h-5 w-5 shrink-0 text-slate-500 transition-transform group-open:rotate-180" aria-hidden="true" />
-              </summary>
-              <div className="space-y-4 border-t border-slate-200 px-4 py-4 text-sm">
-                <div>
-                  <p className="font-bold text-slate-900">Drive · {money(quote.drive)}</p>
-                  <p className="mt-1 text-slate-600">
-                    {formatMiles(quote.miles)} miles, {quote.minutes} minutes. {quote.route}
-                  </p>
-                  <Line label={`Fuel, ${formatMiles(quote.miles)} mi at ${TRUCK_MPG} mpg`} value={money(quote.fuel)} />
-                  <Line label={`Wear, ${formatMiles(quote.miles)} mi × ${money(VEHICLE_WEAR_PER_MILE)}`} value={money(quote.wear)} />
-                  <Line label={`Drive time, ${quote.minutes} min × ${money(DRIVE_TIME_COST_PER_MINUTE)}`} value={money(quote.driveTime)} />
-                </div>
-                <div>
-                  <p className="font-bold text-slate-900">Labor · {money(quote.labor)}</p>
-                  <Line
-                    label={`${WORKERS} people × ${formatCrewTime(quote.laborHours)} at ${money(LABOR_RATE_PER_HOUR)}/hr`}
-                    value={money(quote.labor)}
-                  />
-                </div>
-                <div>
-                  <p className="font-bold text-slate-900">Dump and disposal · {money(quote.dump)}</p>
-                  <p className="mt-1 text-slate-600">
-                    {quote.sizedByPiece
-                      ? `${quote.cubicYardsLabel}. About ${Math.round(quote.pounds)} lb.`
-                      : `${quote.cubicYardsLabel} of household junk, about ${quote.tons.toFixed(2)} tons at ${HOUSEHOLD_JUNK_POUNDS_PER_CUBIC_YARD} lb per cubic yard.`}
-                    {quote.dumpTrips > 1 ? ' Two dump runs.' : ' One dump run.'}
-                  </p>
-                  {quote.dumpIsMinimum ? (
-                    <Line
-                      label={`${moneyWhole(METRO_GARBAGE_MINIMUM_FEE)} minimum × ${quote.dumpTrips}`}
-                      value={money(quote.dump)}
-                    />
-                  ) : (
-                    <>
-                      <Line
-                        label={`${quote.tons.toFixed(2)} tons × ${money(METRO_GARBAGE_PER_TON)}`}
-                        value={money(cents(quote.tons * METRO_GARBAGE_PER_TON))}
-                      />
-                      <Line
-                        label={`Transaction fee × ${quote.dumpTrips}`}
-                        value={money(cents(METRO_PUBLIC_TRANSACTION_FEE * quote.dumpTrips))}
-                      />
-                    </>
-                  )}
-                </div>
-                {quote.addOns > 0 && <Line label="Add-ons" value={money(quote.addOns)} strong />}
-                <div className="border-t border-slate-200 pt-3">
-                  <Line label="Costs" value={money(quote.subtotal)} />
-                  <Line label={`Margin (${Math.round(PROFIT_MARGIN * 100)}%)`} value={money(quote.margin)} />
-                  <Line label="Working total" value={money(quote.total)} strong />
-                  <p className="pt-2 text-slate-600">
-                    The range is 10% under to 10% over that total, rounded to the nearest $5.
-                    {quote.hitMinimum ? ` The ${moneyWhole(MINIMUM_PRICE)} minimum is the floor.` : ''}
-                  </p>
-                </div>
-                <p className="text-xs leading-relaxed text-slate-500">
-                  Diesel is the AAA Oregon average of ${OREGON_DIESEL_PRICE_PER_GALLON.toFixed(4)} a gallon as of November 21, 2026.
-                  Mixed household junk uses the garbage disposal rate. Sorted clean yard debris is {money(METRO_CLEAN_YARD_DEBRIS_PER_TON)} a ton
-                  (minimum {moneyWhole(METRO_CLEAN_YARD_DEBRIS_MINIMUM_FEE)}) and clean wood is {money(METRO_CLEAN_WOOD_PER_TON)} a ton
-                  (minimum {moneyWhole(METRO_CLEAN_WOOD_MINIMUM_FEE)}) when it is kept separate. A mixed load is priced as garbage.
-                </p>
-              </div>
-            </details>
           </>
         )}
+
+        <figure>
+          <Photo
+            webp="/work/yard-cleanup-before-600.webp"
+            jpg="/work/yard-cleanup-before-600.jpg"
+            webpSrcSet="/work/yard-cleanup-before-600.webp 600w, /work/yard-cleanup-before-1200.webp 1200w"
+            jpgSrcSet="/work/yard-cleanup-before-600.jpg 600w, /work/yard-cleanup-before-1200.jpg 1200w"
+            sizes="(min-width: 1024px) 360px, 100vw"
+            alt="Pile of yard debris and scrap wood in front of a white truck and dump trailer"
+            width={1200}
+            height={1600}
+            pictureClassName="block overflow-hidden rounded-2xl"
+            className="aspect-[4/3] w-full object-cover object-[center_62%]"
+          />
+          <figcaption className="mt-2 text-sm text-slate-600">Yard debris and scrap wood cleanup</figcaption>
+        </figure>
+
+        {TESTIMONIALS.map((review) => (
+          <figure key={review.id} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+            <blockquote className="text-sm leading-relaxed text-slate-800">“{review.review_text}”</blockquote>
+            <figcaption className="mt-2 text-sm font-semibold text-slate-600">{review.customer_name}</figcaption>
+            <a
+              href={GOOGLE_REVIEW_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-slate-800 underline underline-offset-4 hover:text-green-800"
+            >
+              See our Google reviews
+            </a>
+          </figure>
+        ))}
 
         <div className="grid grid-cols-1 gap-3">
           <a

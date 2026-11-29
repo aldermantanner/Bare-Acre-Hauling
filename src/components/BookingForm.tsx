@@ -392,7 +392,7 @@ export function BookingForm() {
           <div className="space-y-3">
             {([
               ['noLift', 'No-Lift Guarantee', '+$75', 'text-blue-600', "You don't lift a thing — we load everything"],
-              ['priorityPickup', 'Priority Pickup', '+$99', 'text-purple-600', 'First available slot or same-day when available'],
+              ['priorityPickup', 'Priority Pickup', '+$99', 'text-purple-600', 'First available slot when we can fit it'],
               ['dumpFeeProtection', 'Heavy Material Allowance', '+$250', 'text-orange-600', 'Adds disposal allowance for dirt, concrete, brick, asphalt, or roofing; full loads may exceed 2 tons'],
             ] as const).map(([key, label, price, color, desc]) => (
               <label key={key} className="flex items-start gap-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-gray-300 transition-all">

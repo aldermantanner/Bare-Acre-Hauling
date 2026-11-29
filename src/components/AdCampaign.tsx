@@ -14,10 +14,10 @@ export function AdCampaign() {
           </div>
           <h1 className="text-5xl md:text-6xl font-extrabold text-slate-900 mb-6 leading-tight">
             Need Junk Hauled?<br />
-            <span className="text-green-600">We Show Up Today</span>
+            <span className="text-green-600">We Haul It Away</span>
           </h1>
           <p className="text-2xl text-gray-700 mb-8 max-w-3xl mx-auto">
-            {MINIMUM_PRICE_NOTE} Serving Molalla and surrounding areas, with same-day service often available.
+            {MINIMUM_PRICE_NOTE} Serving Molalla and surrounding areas.
           </p>
           <div className="mb-6 flex justify-center">
             <QuoteActions tone="on-light" align="center" />
@@ -32,9 +32,9 @@ export function AdCampaign() {
             <div className="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto">
               <Clock className="h-8 w-8 text-green-600" />
             </div>
-            <h3 className="text-2xl font-bold text-slate-900 mb-3 text-center">Same-Day Service</h3>
+            <h3 className="text-2xl font-bold text-slate-900 mb-3 text-center">We Schedule</h3>
             <p className="text-gray-600 text-center text-lg">
-              Call before noon and our crew can be at your door the same day
+              We schedule as soon as we can. Text a photo for a quick price.
             </p>
           </div>
           <div className="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-shadow border-2 border-transparent hover:border-green-500">
@@ -95,11 +95,11 @@ export function AdCampaign() {
               <p className="text-xl text-gray-300">Out of Molalla, OR</p>
             </div>
             <div>
-              <div className="text-5xl font-extrabold text-green-400 mb-2">Same Day</div>
-              <p className="text-xl text-gray-300">Service Available</p>
+              <div className="text-5xl font-extrabold text-green-400 mb-2">$150</div>
+              <p className="text-xl text-gray-300">Jobs start at $150</p>
             </div>
             <div>
-              <div className="text-3xl font-extrabold text-green-400 mb-2 md:text-4xl">7:00 AM–8:00 PM</div>
+              <div className="text-3xl font-extrabold text-green-400 mb-2 md:text-4xl">7:00 AM–7:00 PM</div>
               <p className="text-xl text-gray-300">Every day</p>
             </div>
           </div>
