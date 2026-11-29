@@ -4,6 +4,22 @@ export const PHONE_TEL_HREF = 'tel:503-874-3705';
 export const SMS_QUOTE_BODY = "Hi, I'd like a junk removal quote. Here's a photo:";
 export const PHONE_SMS_HREF = `sms:503-874-3705?body=${encodeURIComponent(SMS_QUOTE_BODY)}`;
 
+/** Digits only. iOS Messages drops a body that uses ?body= and keeps ?&body=. */
+const SMS_IOS_NUMBER = '5038743705';
+
+export const ESTIMATE_DISCOUNT_NOTE =
+  'Veterans, first responders, police, and first-time customers get 10% off.';
+
+export const ESTIMATE_APPROVAL_NOTE = 'You approve the price before we load.';
+
+export const ONSITE_QUOTE_NOTE = 'For bigger projects we can come out and give an onsite quote.';
+
+/** Prefills the town and load size. Uses the iOS-safe sms:5038743705?&body= form. */
+export function photoQuoteSmsHref(town: string, loadPhrase: string): string {
+  const body = `Hi, I'd like a junk removal quote for ${loadPhrase} in ${town}. Here's a photo:`;
+  return `sms:${SMS_IOS_NUMBER}?&body=${encodeURIComponent(body)}`;
+}
+
 export const JOBBER_REQUEST_URL =
   'https://clienthub.getjobber.com/hubs/935796ca-8da1-401b-a3dd-604659dcbf70/public/requests/2258657/new';
 

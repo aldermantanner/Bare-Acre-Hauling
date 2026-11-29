@@ -1,6 +1,7 @@
 import { BadgeCheck, Clock, MapPin, Shield } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 import { AdLandingActions, AdLandingShell, CustomerReviews } from '../components/AdLandingChrome';
+import { JunkRemovalPricing } from '../components/JunkRemovalPricing';
 import { Photo } from '../components/Photo';
 import { AD_HOURS_LINE, AFTER_HOURS_NOTE, PHONE_DISPLAY } from '../lib/contact';
 
@@ -101,6 +102,10 @@ export function AdLandingPage() {
               </p>
             </div>
           </div>
+        </section>
+
+        <section className="border-b border-stone-200 bg-stone-50 px-4 py-6" aria-label="See your estimate">
+          <JunkRemovalPricing compact />
         </section>
 
         <section className="border-b border-stone-200 bg-white px-4 py-5" aria-label="Why people call Bare Acre Hauling">
