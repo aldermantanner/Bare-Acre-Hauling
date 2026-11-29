@@ -2,7 +2,8 @@ import { BadgeCheck, Clock, MapPin, Shield } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 import { AdLandingActions, AdLandingShell, CustomerReviews } from '../components/AdLandingChrome';
 import { Photo } from '../components/Photo';
-import { AD_HOURS_LINE, AFTER_HOURS_NOTE, PHONE_DISPLAY } from '../lib/contact';
+import { YardCleanupPhotos } from '../components/YardCleanupPhotos';
+import { AFTER_HOURS_NOTE, HOURS_LINE, PHONE_DISPLAY } from '../lib/contact';
 
 const HAUL_ITEMS = [
   { title: 'Brush', text: 'Shrubs, hedge trimmings, and brush piles from the yard.' },
@@ -38,7 +39,7 @@ const TRUST = [
   { icon: Shield, label: 'Veteran-owned' },
   { icon: BadgeCheck, label: 'You approve the price' },
   { icon: MapPin, label: 'Clackamas County' },
-  { icon: Clock, label: AD_HOURS_LINE },
+  { icon: Clock, label: HOURS_LINE },
 ];
 
 const STEPS = [
@@ -70,10 +71,11 @@ export function YardDebrisPage() {
     >
       <section className="bg-slate-900 text-white">
         <div className="mx-auto grid max-w-6xl lg:grid-cols-2 lg:items-stretch">
-          <div className="relative h-32 sm:h-72 lg:h-auto lg:min-h-[560px]">
+          <div className="relative h-72 sm:h-80 lg:h-auto lg:min-h-[560px]">
             <Photo
               webp="/towns/yard-debris.webp"
               jpg="/towns/yard-debris.jpg"
+              webpSrcSet="/towns/yard-debris-640.webp 640w, /towns/yard-debris.webp 1000w"
               sizes="(min-width: 1024px) 50vw, 100vw"
               alt="Dump trailer loaded with yard debris, brush, branches, and leaves"
               width={1000}
@@ -164,6 +166,20 @@ export function YardDebrisPage() {
             pictureClassName="mx-auto mt-5 block w-full max-w-md overflow-hidden rounded-2xl shadow-lg"
             className="aspect-[3/4] w-full object-cover object-center"
           />
+        </div>
+      </section>
+
+      <section className="bg-stone-50 px-4 py-8" aria-labelledby="cleared-heading">
+        <div className="mx-auto max-w-5xl">
+          <h2 id="cleared-heading" className="text-center text-2xl font-bold text-slate-900 sm:text-3xl">
+            A yard we cleared
+          </h2>
+          <p className="mx-auto mt-2 max-w-xl text-center text-slate-600">
+            Yard debris and scrap wood cleanup. You approve the price before anything is loaded.
+          </p>
+          <div className="mt-5">
+            <YardCleanupPhotos showCombo />
+          </div>
         </div>
       </section>
 

@@ -18,7 +18,7 @@ import {
 function useAdLandingNoIndex() {
   useEffect(() => {
     // Prerender serves the homepage shell to later routes, so homepage JSON-LD
-    // can sit in <head> until this page mounts. That FAQ claims same-day service.
+    // can sit in <head> until this page mounts. Drop it so this page does not inherit it.
     for (const id of ['faq-schema', 'service-schema', 'review-schema']) {
       document.getElementById(id)?.remove();
     }

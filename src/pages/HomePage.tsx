@@ -7,6 +7,7 @@ import { ServiceSchema } from '../components/ServiceSchema';
 import { ReviewSchema } from '../components/ReviewSchema';
 import { BreadcrumbSchema } from '../components/BreadcrumbSchema';
 import { Photo } from '../components/Photo';
+import { YardCleanupPhotos } from '../components/YardCleanupPhotos';
 import { QuoteActions } from '../components/QuoteActions';
 import { DISCOUNT_NOTE, GOOGLE_REVIEW_URL, MINIMUM_PRICE_NOTE, PHONE_DISPLAY } from '../lib/contact';
 import { TOWN_GROUPS, TOWN_PAGES, townPath } from '../data/towns';
@@ -75,7 +76,7 @@ export function HomePage() {
     <div className="min-h-screen bg-gray-50">
       <SEOHead
         title="Bare Acre Hauling | Junk Removal in Molalla, OR"
-        description="Veteran-owned junk removal in Molalla, OR. Text a photo for a quote. Jobs start at $150. You approve the price before we load. Open 7:00 AM to 8:00 PM every day. Call 503-874-3705."
+        description="Veteran-owned junk removal in Molalla, OR. Text a photo for a quote. Jobs start at $150. You approve the price before we load. Open 7:00 AM to 7:00 PM every day. Call 503-874-3705."
         canonical="https://bareacrehauling.com/"
       />
       <FAQSchema />
@@ -86,7 +87,7 @@ export function HomePage() {
       {/* Hero Section */}
       <section className="bg-slate-800">
         <div className="mx-auto grid max-w-7xl lg:grid-cols-2 lg:min-h-[640px]">
-          <div className="relative h-28 sm:h-72 lg:order-2 lg:h-auto lg:min-h-full">
+          <div className="relative h-72 sm:h-80 lg:order-2 lg:h-auto lg:min-h-full">
             <Photo
               webp="/crew-loading.webp"
               jpg="/crew-loading.jpg"
@@ -118,6 +119,27 @@ export function HomePage() {
               {DISCOUNT_NOTE}
             </p>
             <QuoteActions tone="on-dark" />
+            <div id="reviews" className="mt-6 grid scroll-mt-24 gap-3">
+              <div className="rounded-2xl bg-white/95 p-4 text-slate-800 shadow-lg">
+                <div className="mb-2 flex gap-0.5" aria-hidden="true">
+                  {[...Array(5)].map((_, i) => (
+                    <svg key={i} className="h-4 w-4 fill-current text-amber-400" viewBox="0 0 20 20">
+                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                  ))}
+                </div>
+                <p className="text-sm italic leading-snug text-slate-700">"Quick, efficient service made junk removal easy. Their top-notch customer service is highly recommended!"</p>
+                <p className="mt-2 text-sm font-semibold text-slate-500">— Alex M., Molalla OR</p>
+                <a
+                  href={GOOGLE_REVIEW_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex min-h-11 items-center text-sm font-bold text-slate-800 underline underline-offset-4 hover:text-green-800"
+                >
+                  See our Google reviews
+                </a>
+              </div>
+            </div>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 href="https://www.facebook.com/bareacrehauling"
@@ -161,8 +183,8 @@ export function HomePage() {
               <div className="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-3">
                 <Shield className="h-8 w-8 text-green-600" />
               </div>
-              <div className="font-bold text-slate-800 text-lg">Fully Insured</div>
-              <div className="text-sm text-gray-500">Licensed & Bonded</div>
+              <div className="font-bold text-slate-800 text-lg">You approve the price</div>
+              <div className="text-sm text-gray-500">Before we load</div>
             </div>
             <div className="text-center">
               <div className="inline-flex items-center justify-center w-16 h-16 bg-yellow-100 rounded-full mb-3">
@@ -175,8 +197,8 @@ export function HomePage() {
               <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-3">
                 <CheckCircle className="h-8 w-8 text-blue-600" />
               </div>
-              <div className="font-bold text-slate-800 text-lg">Same Day</div>
-              <div className="text-sm text-gray-500">Available</div>
+              <div className="font-bold text-slate-800 text-lg">7 AM to 7 PM</div>
+              <div className="text-sm text-gray-500">Every day</div>
             </div>
           </div>
         </div>
@@ -221,87 +243,12 @@ export function HomePage() {
           <div className="mb-8 text-center sm:mb-12">
             <span className="inline-block bg-green-100 text-green-700 text-sm font-semibold px-4 py-1.5 rounded-full mb-4 uppercase tracking-wide">Real Results</span>
             <h2 className="text-4xl font-bold text-slate-800 mb-4">See the Difference We Make</h2>
-            <p className="text-lg text-gray-600 max-w-xl mx-auto">One visit. One crew. A completely cleared space — same day.</p>
+            <p className="text-lg text-gray-600 max-w-xl mx-auto">Yard debris and scrap wood, hauled away.</p>
           </div>
 
-          {/* Photo pair */}
-          <div className="mb-10 grid h-64 grid-cols-2 gap-2 overflow-hidden rounded-2xl shadow-2xl sm:h-80 sm:gap-4 md:h-[420px]">
-            {/* Before */}
-            <div className="relative overflow-hidden">
-              <Photo
-                webp="/before-real.webp"
-                jpg="/before-real.jpg"
-                alt="Driveway covered in junk and debris before removal"
-                width={1200}
-                height={900}
-                pictureClassName="absolute inset-0"
-                className="h-full w-full object-cover object-[center_30%]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-              <div className="absolute top-5 left-5">
-                <span className="rounded-lg bg-red-600 px-2 py-1 text-xs font-bold uppercase tracking-wide text-white shadow-lg sm:px-4 sm:py-2 sm:text-sm sm:tracking-widest">Before</span>
-              </div>
-              <div className="absolute bottom-5 left-5 right-5">
-                <p className="text-sm font-semibold leading-snug text-white drop-shadow-lg sm:text-base">Driveway packed with scrap, debris, and junk</p>
-              </div>
-            </div>
-
-            {/* After */}
-            <div className="relative overflow-hidden">
-              <Photo
-                webp="/after.webp"
-                jpg="/after.jpg"
-                alt="Clean cleared driveway after junk removal"
-                width={1050}
-                height={1400}
-                pictureClassName="absolute inset-0"
-                className="h-full w-full object-cover object-center"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/5 to-transparent" />
-              <div className="absolute top-5 right-5">
-                <span className="rounded-lg bg-green-600 px-2 py-1 text-xs font-bold uppercase tracking-wide text-white shadow-lg sm:px-4 sm:py-2 sm:text-sm sm:tracking-widest">After</span>
-              </div>
-              <div className="absolute bottom-5 left-5 right-5">
-                <p className="text-sm font-semibold leading-snug text-white drop-shadow-lg sm:text-base">Completely cleared — same day</p>
-              </div>
-            </div>
+          <div className="mb-10">
+            <YardCleanupPhotos showCombo />
           </div>
-
-          {/* One real customer note, plus a way to leave a Google review. No extra ratings. */}
-          <div id="reviews" className="grid scroll-mt-24 items-stretch gap-4 md:grid-cols-2">
-            <div className="flex flex-col items-center gap-4 rounded-2xl bg-slate-50 p-6 shadow-sm sm:flex-row">
-              <div
-                className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-4 border-white bg-slate-700 text-xl font-bold text-white shadow-md"
-                aria-hidden="true"
-              >
-                AM
-              </div>
-              <div className="flex-1 text-center sm:text-left">
-                <div className="mb-2 flex justify-center gap-0.5 sm:justify-start">
-                  {[...Array(5)].map((_, i) => (
-                    <svg key={i} className="h-5 w-5 fill-current text-amber-400" viewBox="0 0 20 20">
-                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                    </svg>
-                  ))}
-                </div>
-                <p className="mb-1 text-base italic text-slate-700">"Quick, efficient service made junk removal easy. Their top-notch customer service is highly recommended!"</p>
-                <p className="text-sm font-semibold text-slate-500">— Alex M., Molalla OR</p>
-              </div>
-            </div>
-            <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-gray-200 bg-white p-6 text-center shadow-sm">
-              <h3 className="text-lg font-bold text-slate-800">Had us out?</h3>
-              <p className="text-sm text-gray-600">A Google review helps the next person in town find us.</p>
-              <a
-                href={GOOGLE_REVIEW_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center justify-center rounded-lg border-2 border-slate-800 px-5 py-3 text-base font-bold text-slate-800 transition-colors hover:bg-slate-800 hover:text-white"
-              >
-                Leave us a Google review
-              </a>
-            </div>
-          </div>
-
         </div>
       </section>
 
@@ -320,7 +267,7 @@ export function HomePage() {
           <div>
             <h2 id="owner-heading" className="text-3xl font-bold text-slate-800">Meet the owner</h2>
             <p className="mt-4 text-base leading-relaxed text-slate-700">
-              Tanner Alderman owns and runs Bare Acre Hauling, a local veteran-owned business based in Molalla. He served in the U.S. military from 2015 to 2021. He and his crew are licensed, bonded, and insured, and you deal directly with him.
+              Tanner Alderman owns and runs Bare Acre Hauling, a local veteran-owned business based in Molalla. He served in the U.S. military from 2015 to 2021. You deal directly with him.
             </p>
             <div className="mt-6">
               <QuoteActions tone="on-light" />
@@ -391,7 +338,7 @@ export function HomePage() {
         <div className="max-w-4xl mx-auto text-center text-white">
           <h2 className="text-2xl md:text-3xl font-bold mb-2">Ready to Reclaim Your Space?</h2>
           <p className="text-base md:text-lg opacity-90 mb-5">
-            Free quotes by text. We usually reply within a few hours during business hours. Same-day service often available.
+            Free quotes by text. We usually reply within a few hours during business hours. You approve the price before we load.
           </p>
           <div className="flex justify-center">
             <QuoteActions tone="on-dark" align="center" />

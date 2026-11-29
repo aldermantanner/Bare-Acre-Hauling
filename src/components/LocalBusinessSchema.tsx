@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { TOWN_PAGES } from '../data/towns';
 
-export function LocalBusinessSchema({ closes = '20:00' }: { closes?: string }) {
+export function LocalBusinessSchema({ closes = '19:00' }: { closes?: string }) {
   useEffect(() => {
     const schema = {
       "@context": "https://schema.org",

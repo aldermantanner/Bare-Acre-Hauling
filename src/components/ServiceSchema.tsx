@@ -98,9 +98,7 @@ export function ServiceSchema() {
         ]
       },
       "additionalProperty": [
-        { "@type": "PropertyValue", "name": "Veteran Owned", "value": "true" },
-        { "@type": "PropertyValue", "name": "Same Day Service", "value": "true" },
-        { "@type": "PropertyValue", "name": "Licensed and Insured", "value": "true" }
+        { "@type": "PropertyValue", "name": "Veteran Owned", "value": "true" }
       ]
     };
 

@@ -24,7 +24,12 @@ const CITIES = [
   'Tigard',
   'Tualatin',
   'Newberg',
-  'Salem area',
+  'Salem',
+  'Woodburn',
+  'Silverton',
+  'Mt. Angel',
+  'Aurora',
+  'Hubbard',
 ];
 
 const TRUST = [

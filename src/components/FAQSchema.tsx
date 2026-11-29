@@ -25,10 +25,10 @@ export function FAQSchema() {
         },
         {
           "@type": "Question",
-          "name": "Do you offer same-day junk removal?",
+          "name": "How soon can you come?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, same-day service is often available depending on our schedule. Call or text us at 503-874-3705 and we'll do our best to get to you quickly."
+            "text": "We schedule as soon as we can. Text a photo for a quick price."
           }
         },
         {
@@ -36,7 +36,7 @@ export function FAQSchema() {
           "name": "What areas do you serve?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We serve Molalla and surrounding communities throughout Clackamas and Marion Counties, including Canby, Oregon City, Woodburn, Silverton, Estacada, Wilsonville, West Linn, Lake Oswego, Gladstone, Milwaukie, Sandy, Salem, and Keizer."
+            "text": "We serve Molalla and surrounding communities throughout Clackamas, Marion, Washington, and Yamhill Counties, including Canby, Oregon City, Woodburn, Silverton, Estacada, Wilsonville, West Linn, Lake Oswego, Gladstone, Milwaukie, Sandy, Salem, Keizer, Tigard, Tualatin, and Newberg."
           }
         },
         {

@@ -41,7 +41,7 @@ function useTownSchema(town: TownPage) {
           '@type': 'OpeningHoursSpecification',
           dayOfWeek: [...BUSINESS_DAYS],
           opens: '07:00',
-          closes: '20:00',
+          closes: '19:00',
         },
         areaServed: {
           '@type': town.placeType,
