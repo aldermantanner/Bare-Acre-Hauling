@@ -17,6 +17,8 @@ type QuoteActionsProps = {
   equalActions?: boolean;
   /** The Jobber request link. Turn off when the pair is repeated down a page. */
   showRequestForm?: boolean;
+  /** Forest and ember buttons for the redesigned pages. Default keeps the older green buttons. */
+  appearance?: 'default' | 'premium';
 };
 
 export function QuoteActions({
@@ -27,6 +29,7 @@ export function QuoteActions({
   afterPrimary,
   equalActions = false,
   showRequestForm = true,
+  appearance = 'default',
 }: QuoteActionsProps) {
   const secondary =
     tone === 'on-dark'
@@ -39,16 +42,31 @@ export function QuoteActions({
   const tertiary =
     tone === 'on-dark' ? 'text-slate-200 hover:text-white' : 'text-slate-600 hover:text-slate-900';
   const alignment = align === 'center' ? 'mx-auto' : '';
-  const primaryClass =
-    'inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-green-800 px-6 py-4 text-lg font-bold text-white shadow-lg transition-colors hover:bg-green-900';
-  const callPrimaryClass =
-    'inline-flex min-h-16 items-center justify-center gap-3 rounded-lg bg-green-800 px-6 py-5 text-xl font-bold text-white shadow-lg transition-colors hover:bg-green-900';
-  const secondaryClass = `inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 py-3.5 text-base font-semibold shadow transition-colors ${secondary}`;
-  const demotedClass = `inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 py-3.5 text-base font-semibold transition-colors ${demoted}`;
-  const equalTextClass =
-    'inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-green-800 px-2 py-3 text-center text-sm font-bold leading-tight text-white shadow-md transition-colors hover:bg-green-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700 sm:px-3 sm:text-base';
-  const equalCallClass =
-    tone === 'on-dark'
+  const premium = appearance === 'premium';
+  const primaryClass = premium
+    ? 'inline-flex min-h-12 items-center justify-center gap-2 bg-ember px-6 py-4 text-lg font-bold text-white transition-colors hover:bg-ember-deep'
+    : 'inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-green-800 px-6 py-4 text-lg font-bold text-white shadow-lg transition-colors hover:bg-green-900';
+  const callPrimaryClass = premium
+    ? 'inline-flex min-h-16 items-center justify-center gap-3 bg-ember px-6 py-5 text-xl font-bold text-white transition-colors hover:bg-ember-deep'
+    : 'inline-flex min-h-16 items-center justify-center gap-3 rounded-lg bg-green-800 px-6 py-5 text-xl font-bold text-white shadow-lg transition-colors hover:bg-green-900';
+  const secondaryClass = premium
+    ? `inline-flex min-h-12 items-center justify-center gap-2 px-6 py-3.5 text-base font-semibold transition-colors ${
+        tone === 'on-dark' ? 'bg-cream text-ink hover:bg-white' : 'bg-forest text-cream hover:bg-forest-mid'
+      }`
+    : `inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 py-3.5 text-base font-semibold shadow transition-colors ${secondary}`;
+  const demotedClass = premium
+    ? `inline-flex min-h-12 items-center justify-center gap-2 border px-6 py-3.5 text-base font-semibold transition-colors ${
+        tone === 'on-dark' ? 'border-cream/50 text-cream hover:bg-cream/10' : 'border-forest text-forest hover:bg-cream-deep'
+      }`
+    : `inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 py-3.5 text-base font-semibold transition-colors ${demoted}`;
+  const equalTextClass = premium
+    ? 'inline-flex min-h-14 w-full items-center justify-center gap-2 bg-ember px-2 py-3 text-center text-sm font-bold leading-tight text-white transition-colors hover:bg-ember-deep sm:px-3 sm:text-base'
+    : 'inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-green-800 px-2 py-3 text-center text-sm font-bold leading-tight text-white shadow-md transition-colors hover:bg-green-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700 sm:px-3 sm:text-base';
+  const equalCallClass = premium
+    ? tone === 'on-dark'
+      ? 'inline-flex min-h-14 w-full items-center justify-center gap-2 bg-cream px-2 py-3 text-center text-sm font-bold leading-tight text-ink transition-colors hover:bg-white sm:px-3 sm:text-base'
+      : 'inline-flex min-h-14 w-full items-center justify-center gap-2 bg-forest px-2 py-3 text-center text-sm font-bold leading-tight text-cream transition-colors hover:bg-forest-mid sm:px-3 sm:text-base'
+    : tone === 'on-dark'
       ? 'inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-white px-2 py-3 text-center text-sm font-bold leading-tight text-slate-900 shadow-md transition-colors hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-3 sm:text-base'
       : 'inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-slate-800 px-2 py-3 text-center text-sm font-bold leading-tight text-white shadow-md transition-colors hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-800 sm:px-3 sm:text-base';
 

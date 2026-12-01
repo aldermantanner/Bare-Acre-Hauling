@@ -1,0 +1,174 @@
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../../node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-700-normal.woff2") format("woff2");
+}
+
+.premium-shell {
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  background: #f5f1e8;
+  color: #241f1a;
+}
+
+.premium-shell h1,
+.premium-shell h2 {
+  font-family: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.96;
+  text-transform: uppercase;
+}
+
+.premium-shell .font-display {
+  font-family: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.96;
+}
+
+.premium-shell :focus-visible {
+  outline: 2px solid #b84312;
+  outline-offset: 3px;
+}
+
+.premium-shell [id] {
+  scroll-margin-top: 5.25rem;
+}
+
+.premium-shell footer {
+  background-color: #1f3d2b;
+  color: #e7e1d4;
+}
+
+.premium-shell footer a {
+  color: #f5f1e8;
+}
+
+.premium-shell footer a:hover {
+  color: #ffffff;
+}
+
+@keyframes bah-rise {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes bah-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .how-step {
+    opacity: 0.38;
+  }
+
+  .how-step.is-active {
+    opacity: 1;
+  }
+
+  .how-photo {
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .how-photo.is-active {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rise {
+      animation: bah-rise 0.7s ease both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+  }
+
+  .bah-item {
+    animation: bah-pop 0.28s ease;
+  }
+
+  .gauge-fill {
+    transition: width 0.35s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scrub {
+    height: 100vh !important;
+  }
+
+  .hero-first {
+    opacity: 0 !important;
+  }
+
+  .hero-second {
+    opacity: 1 !important;
+  }
+
+  .how-pin {
+    height: auto !important;
+  }
+
+  .how-sticky {
+    position: relative !important;
+    top: auto !important;
+    display: block !important;
+    height: auto !important;
+  }
+
+  .how-step {
+    opacity: 1 !important;
+  }
+
+  .how-photo {
+    position: relative !important;
+    opacity: 1 !important;
+    inset: auto !important;
+  }
+
+  .bah-item,
+  .gauge-fill,
+  .rise {
+    animation: none !important;
+    transition: none !important;
+  }
+}

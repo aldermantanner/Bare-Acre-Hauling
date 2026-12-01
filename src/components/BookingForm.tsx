@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { Calendar, MapPin, Phone, Mail, User, MessageSquare, CheckCircle, Camera, Info, X } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { DISCOUNT_NOTE } from '../lib/contact';
+import { CLEANOUT_SPECIAL_PRICE, VOLUME_PRICING, type JunkVolume } from '../lib/pricing';
 import { Link } from 'react-router-dom';
 
 type JunkServiceLevel = 'full_service' | 'cleanout_special';
-type JunkVolume = '1-2' | '3-4' | '5-6' | '7-9';
 
 export function BookingForm() {
   const [formData, setFormData] = useState({
@@ -40,17 +40,10 @@ export function BookingForm() {
     if (junkAddOns.dumpFeeProtection) addOnCost += 250;
 
     if (junkServiceLevel === 'cleanout_special') {
-      return { min: 799 + addOnCost, max: 799 + addOnCost, isFixed: true };
+      return { min: CLEANOUT_SPECIAL_PRICE + addOnCost, max: CLEANOUT_SPECIAL_PRICE + addOnCost, isFixed: true };
     }
 
-    const volumePricing: Record<JunkVolume, { min: number; max: number }> = {
-      '1-2': { min: 150, max: 225 },
-      '3-4': { min: 275, max: 375 },
-      '5-6': { min: 425, max: 550 },
-      '7-9': { min: 625, max: 750 },
-    };
-
-    const estimate = volumePricing[junkVolume];
+    const estimate = VOLUME_PRICING[junkVolume];
 
     return { min: estimate.min + addOnCost, max: estimate.max + addOnCost, isFixed: false };
   };
@@ -285,7 +278,7 @@ export function BookingForm() {
             >
               <div className="font-semibold text-gray-900 mb-1">Best</div>
               <div className="text-xs text-gray-600 mb-2">Cleanout Special</div>
-              <div className="text-sm text-gray-700">Full load, $799</div>
+              <div className="text-sm text-gray-700">Full load, ${CLEANOUT_SPECIAL_PRICE}</div>
             </button>
           </div>
         </div>

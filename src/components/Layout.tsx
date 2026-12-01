@@ -1,21 +1,24 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Phone, Menu, X, Facebook, Mail, MapPin, MessageSquare } from 'lucide-react';
+import { Phone, Menu, X, Facebook, MessageSquare } from 'lucide-react';
 import { Logo } from './Logo';
 import { LocalBusinessSchema } from './LocalBusinessSchema';
 import { HoursNote } from './HoursNote';
 import { GOOGLE_REVIEW_URL, JOBBER_CLIENT_LOGIN_URL, JOBBER_REQUEST_URL, PHONE_DISPLAY, PHONE_SMS_HREF, PHONE_TEL_HREF } from '../lib/contact';
+import { isPremiumPath } from '../lib/paths';
+import { SiteHeader } from './premium/SiteHeader';
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
   const location = useLocation();
 
-  const isHomePage = location.pathname === '/';
+  const onPremium = isPremiumPath(location.pathname);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className={onPremium ? 'premium-shell min-h-screen bg-cream text-ink' : 'min-h-screen bg-gray-50'}>
       <LocalBusinessSchema />
+      {onPremium ? <SiteHeader /> : (
       <header className="sticky top-0 z-50 bg-slate-800 pt-[env(safe-area-inset-top)] shadow-lg">
         <nav className="max-w-7xl mx-auto px-6 lg:px-12 py-5">
           <div className="flex items-center justify-between gap-12">
@@ -171,46 +174,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
           )}
         </nav>
       </header>
+      )}
 
       <main>{children}</main>
-
-      {isHomePage && (
-        <section id="contact" className="bg-gradient-to-br from-slate-700 to-slate-800 px-4 py-12 text-white sm:px-6 sm:py-16 lg:px-8">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-4xl font-bold mb-6">Ready to Get Started?</h2>
-            <p className="mb-8 text-xl opacity-90">
-              Contact Bare Acre Hauling today for fast, professional junk removal in Molalla and surrounding areas.
-            </p>
-            <div className="grid md:grid-cols-3 gap-8 text-left">
-              <div className="flex items-start space-x-4">
-                <Phone className="h-6 w-6 mt-1 flex-shrink-0 text-green-400" />
-                <div>
-                  <h3 className="font-semibold text-lg mb-2">Call or Text</h3>
-                  <a href={PHONE_TEL_HREF} className="hover:text-green-400 transition-colors text-xl font-semibold">{PHONE_DISPLAY}</a>
-                  <a href={PHONE_SMS_HREF} className="block mt-1 text-green-300 hover:text-green-200 font-medium">Text a photo for a quote</a>
-                  <div className="mt-3">
-                    <HoursNote tone="on-dark" />
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-start space-x-4">
-                <Mail className="h-6 w-6 mt-1 flex-shrink-0 text-green-400" />
-                <div>
-                  <h3 className="font-semibold text-lg mb-2">Email Us</h3>
-                  <a href="mailto:BareAcreHauling@outlook.com" className="hover:text-green-400 transition-colors">BareAcreHauling@outlook.com</a>
-                </div>
-              </div>
-              <div className="flex items-start space-x-4">
-                <MapPin className="h-6 w-6 mt-1 flex-shrink-0 text-green-400" />
-                <div>
-                  <h3 className="font-semibold text-lg mb-2">Based in</h3>
-                  <p>Molalla, OR<br />& Surrounding Areas</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
 
       <footer className="bg-slate-900 text-gray-400 py-8 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto text-center">

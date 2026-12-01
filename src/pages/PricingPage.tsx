@@ -14,34 +14,20 @@ export function PricingPage() {
         keywords="junk removal pricing Molalla, junk removal cost Oregon, haul away pricing Clackamas County, estate cleanout cost, debris removal estimate"
       />
 
-      <div className="min-h-screen bg-gray-50">
-        <div className="bg-gradient-to-br from-slate-700 via-slate-600 to-slate-800 py-8 px-4">
-          <div className="max-w-7xl mx-auto">
-            <Link
-              to="/"
-              className="inline-flex items-center gap-2 text-white hover:text-gray-200 transition-colors mb-6"
-            >
+      <div>
+        <div className="bg-forest px-4 py-12 text-cream sm:px-6">
+          <div className="mx-auto max-w-3xl">
+            <Link to="/" className="inline-flex min-h-11 items-center gap-2 text-cream hover:text-white">
               <ArrowLeft className="h-4 w-4" />
               Back to Home
             </Link>
-
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-              <div>
-                <h1 className="text-4xl font-bold text-white mb-2">Junk Removal Pricing</h1>
-                <p className="text-gray-200 text-lg mb-3">
-                  Single items from $150. Text a photo for your exact price.
-                </p>
-                <p className="mb-3 text-sm font-semibold text-white">{ESTIMATE_APPROVAL_NOTE}</p>
-                <div className="bg-red-600 text-white px-4 py-2 rounded-lg inline-flex items-center gap-2 font-semibold text-sm shadow-lg">
-                  <span>{ESTIMATE_DISCOUNT_NOTE}</span>
-                </div>
-              </div>
-            </div>
+            <h1 className="mt-6 text-5xl text-cream sm:text-6xl">Junk Removal Pricing</h1>
+            <p className="mt-4 text-lg text-[#E7E1D4]">Single items from $150. Text a photo for your exact price.</p>
+            <p className="mt-3 text-sm font-semibold text-cream">{ESTIMATE_APPROVAL_NOTE}</p>
+            <p className="mt-3 max-w-xl text-base font-semibold text-[#F3E2C4]">{ESTIMATE_DISCOUNT_NOTE}</p>
           </div>
         </div>
-
         <JunkRemovalPricing />
-
       </div>
     </>
   );
