@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { TOWN_PAGES } from '../data/towns';
+import { SINGLE_ITEM_FROM } from '../lib/pricing';
 
 export function LocalBusinessSchema({ closes = '19:00' }: { closes?: string }) {
   useEffect(() => {
@@ -75,7 +76,7 @@ export function LocalBusinessSchema({ closes = '19:00' }: { closes?: string }) {
             },
             "priceSpecification": {
               "@type": "PriceSpecification",
-              "price": "150",
+              "price": String(SINGLE_ITEM_FROM),
               "priceCurrency": "USD",
               "unitText": "minimum"
             }

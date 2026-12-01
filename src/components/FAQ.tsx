@@ -14,7 +14,7 @@ const faqs: FAQItem[] = [
   },
   {
     question: 'How much does junk removal cost?',
-    answer: 'Jobs start at $150. You approve the price before we load. Text a photo of the junk and we will reply with a price for that job.'
+    answer: 'Jobs start at $155. You approve the price before we load. Text a photo of the junk and we will reply with a price for that job.'
   },
   {
     question: 'How soon can you come?',

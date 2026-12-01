@@ -55,10 +55,15 @@ export function LoadBuilder() {
     .join(', ');
   const smsHref = phrase ? photoQuoteSmsHref('Molalla', phrase) : PHONE_SMS_HREF;
 
+  const estimateLabel = estimate
+    ? estimate.min === estimate.max
+      ? `$${estimate.min}`
+      : `$${estimate.min}–$${estimate.max}`
+    : '';
   const summary = yards <= 0
     ? `Empty trailer. Single items from $${SINGLE_ITEM_FROM}.`
     : estimate
-      ? `${yards.toFixed(1)} cubic yards, about ${Math.round(percent)} percent of a load. Estimate $${estimate.min} to $${estimate.max}.`
+      ? `${yards.toFixed(1)} cubic yards, about ${Math.round(percent)} percent of a load. Estimate ${estimateLabel}.`
       : `${yards.toFixed(1)} cubic yards. More than one trailer.`;
 
   const setCount = (id: string, delta: number) => {
@@ -170,7 +175,7 @@ export function LoadBuilder() {
             <p className="text-sm font-semibold uppercase text-[#5C564C]">Single items from ${SINGLE_ITEM_FROM}</p>
             {estimate ? (
               <p className="font-display mt-1 text-5xl text-forest">
-                ${estimate.min}–${estimate.max}
+                {estimateLabel}
               </p>
             ) : (
               <p className="mt-2 text-2xl font-semibold text-forest">

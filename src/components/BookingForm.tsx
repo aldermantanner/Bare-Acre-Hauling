@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Calendar, MapPin, Phone, Mail, User, MessageSquare, CheckCircle, Camera, Info, X } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { DISCOUNT_NOTE } from '../lib/contact';
-import { VOLUME_PRICING, type JunkVolume } from '../lib/pricing';
+import { ADDON_PRICES, VOLUME_PRICING, type JunkVolume } from '../lib/pricing';
 import { Link } from 'react-router-dom';
 
 export function BookingForm() {
@@ -32,13 +32,15 @@ export function BookingForm() {
 
   const calculateJunkRemovalEstimate = () => {
     let addOnCost = 0;
-    if (junkAddOns.noLift) addOnCost += 75;
-    if (junkAddOns.priorityPickup) addOnCost += 99;
-    if (junkAddOns.dumpFeeProtection) addOnCost += 250;
+    if (junkAddOns.noLift) addOnCost += ADDON_PRICES.noLift;
+    if (junkAddOns.priorityPickup) addOnCost += ADDON_PRICES.priorityPickup;
+    if (junkAddOns.dumpFeeProtection) addOnCost += ADDON_PRICES.dumpFeeProtection;
 
     const estimate = VOLUME_PRICING[junkVolume];
+    const min = estimate.min + addOnCost;
+    const max = estimate.max + addOnCost;
 
-    return { min: estimate.min + addOnCost, max: estimate.max + addOnCost, isFixed: false };
+    return { min, max, isFixed: min === max };
   };
 
   const uploadJunkPhotos = async (bookingId: string): Promise<string[]> => {
@@ -78,9 +80,9 @@ export function BookingForm() {
       let bookingNotes = 'Service Level: Full-Service Junk Removal\n';
       bookingNotes += `Estimated Volume: ${junkVolume} cubic yards\n`;
       if (junkMaterialType) bookingNotes += `Material Type: ${junkMaterialType}\n`;
-      if (junkAddOns.noLift) bookingNotes += `Add-on: No-Lift Guarantee (+$75)\n`;
-      if (junkAddOns.priorityPickup) bookingNotes += `Add-on: Priority Pickup (+$99)\n`;
-      if (junkAddOns.dumpFeeProtection) bookingNotes += `Add-on: Heavy Material Allowance (+$250)\n`;
+      if (junkAddOns.noLift) bookingNotes += `Add-on: No-Lift Guarantee (+$${ADDON_PRICES.noLift})\n`;
+      if (junkAddOns.priorityPickup) bookingNotes += `Add-on: Priority Pickup (+$${ADDON_PRICES.priorityPickup})\n`;
+      if (junkAddOns.dumpFeeProtection) bookingNotes += `Add-on: Dump fee protection (+$${ADDON_PRICES.dumpFeeProtection})\n`;
       if (estimate) {
         bookingNotes += estimate.isFixed
           ? `Estimated Price: $${estimate.min}\n`
@@ -246,12 +248,9 @@ export function BookingForm() {
             Estimated Volume (Truck Space) *
           </label>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-              {([
-                ['1-2', '1-2 yards', 'Small pile'],
-                ['3-4', '3-4 yards', 'Room cleanout'],
-                ['5-6', '5-6 yards', 'Bulky items'],
-                ['7-9', '7-15 yards', 'Full load'],
-              ] as const).map(([val, label, sub]) => (
+              {(Object.keys(VOLUME_PRICING) as JunkVolume[]).map((val) => {
+                const row = VOLUME_PRICING[val];
+                return (
                 <button
                   key={val}
                   type="button"
@@ -260,10 +259,11 @@ export function BookingForm() {
                     junkVolume === val ? 'border-green-600 bg-green-50' : 'border-gray-200 hover:border-gray-300'
                   }`}
                 >
-                  <div className="font-semibold text-sm">{label}</div>
-                  <div className="text-xs text-gray-600">{sub}</div>
+                  <div className="font-semibold text-sm">{row.label}</div>
+                  <div className="text-xs text-gray-600">{row.detail}</div>
                 </button>
-              ))}
+                );
+              })}
             </div>
         </div>
 
@@ -340,9 +340,9 @@ export function BookingForm() {
           <label className="block text-sm font-semibold text-gray-700 mb-3">Optional Add-Ons</label>
           <div className="space-y-3">
             {([
-              ['noLift', 'No-Lift Guarantee', '+$75', 'text-blue-600', "You don't lift a thing — we load everything"],
-              ['priorityPickup', 'Priority Pickup', '+$99', 'text-purple-600', 'First available slot when we can fit it'],
-              ['dumpFeeProtection', 'Heavy Material Allowance', '+$250', 'text-orange-600', 'Adds disposal allowance for dirt, concrete, brick, asphalt, or roofing; full loads may exceed 2 tons'],
+              ['noLift', 'No-Lift Guarantee', `+$${ADDON_PRICES.noLift}`, 'text-blue-600', "You don't lift a thing — we load everything"],
+              ['priorityPickup', 'Priority Pickup', `+$${ADDON_PRICES.priorityPickup}`, 'text-purple-600', 'First available slot when we can fit it'],
+              ['dumpFeeProtection', 'Dump fee protection', `+$${ADDON_PRICES.dumpFeeProtection}`, 'text-orange-600', 'Covers disposal costs up to 2 tons of household garbage.'],
             ] as const).map(([key, label, price, color, desc]) => (
               <label key={key} className="flex items-start gap-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-gray-300 transition-all">
                 <input

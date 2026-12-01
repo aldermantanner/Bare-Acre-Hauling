@@ -6,6 +6,7 @@ import { QuoteActions } from '../components/QuoteActions';
 import { HoursNote } from '../components/HoursNote';
 import { townBySlug, townPath, type TownPage } from '../data/towns';
 import { BUSINESS_DAYS, MINIMUM_PRICE_NOTE } from '../lib/contact';
+import { SINGLE_ITEM_FROM } from '../lib/pricing';
 
 function useTownSchema(town: TownPage) {
   useEffect(() => {
@@ -50,7 +51,7 @@ function useTownSchema(town: TownPage) {
       },
       offers: {
         '@type': 'Offer',
-        price: '150',
+        price: String(SINGLE_ITEM_FROM),
         priceCurrency: 'USD',
         description: MINIMUM_PRICE_NOTE,
       },

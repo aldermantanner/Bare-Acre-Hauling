@@ -32,7 +32,7 @@ export function HomePage() {
     <div>
       <SEOHead
         title="Bare Acre Hauling | Junk Removal in Molalla, OR"
-        description="Veteran-owned junk removal in Molalla, OR. Text a photo for a quote. Jobs start at $150. You approve the price before we load. Open 7:00 AM to 7:00 PM every day. Call 503-874-3705."
+        description="Veteran-owned junk removal in Molalla, OR. Text a photo for a quote. Jobs start at $155. You approve the price before we load. Open 7:00 AM to 7:00 PM every day. Call 503-874-3705."
         canonical="https://bareacrehauling.com/"
       />
       <FAQSchema />
