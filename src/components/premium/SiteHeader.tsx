@@ -27,10 +27,12 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#2C4A35] bg-forest pt-[env(safe-area-inset-top)] text-cream">
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 lg:px-6" aria-label="Primary">
-        <a href="/" className="flex min-w-0 items-center gap-3">
-          <Logo className="h-11 w-11 object-contain" />
-          <span className="font-display whitespace-nowrap text-[1.7rem] uppercase leading-none text-cream">Bare Acre</span>
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-4 lg:px-6" aria-label="Primary">
+        <a href="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
+          <Logo className="h-9 w-9 shrink-0 object-contain sm:h-11 sm:w-11" />
+          <span className="font-display whitespace-nowrap text-[clamp(1.05rem,4.8vw,1.7rem)] uppercase leading-none tracking-tight text-cream sm:tracking-normal">
+            Bare Acre Hauling
+          </span>
         </a>
 
         <div className="hidden items-center gap-6 lg:flex">
@@ -47,10 +49,10 @@ export function SiteHeader() {
           ))}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <a
             href={PHONE_SMS_HREF}
-            className="inline-flex min-h-11 items-center gap-2 bg-ember px-3 text-sm font-bold text-white hover:bg-ember-deep sm:px-4"
+            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 bg-ember px-2.5 text-sm font-bold text-white hover:bg-ember-deep sm:gap-2 sm:px-4"
           >
             <MessageSquare className="h-4 w-4" aria-hidden="true" />
             Text a photo
