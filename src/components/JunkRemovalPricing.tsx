@@ -10,6 +10,7 @@ import {
   PHONE_TEL_HREF,
   photoQuoteSmsHref,
 } from '../lib/contact';
+import { SINGLE_ITEM_FROM } from '../lib/pricing';
 
 type LoadChoice = {
   id: string;
@@ -121,7 +122,7 @@ export function JunkRemovalPricing({ compact = false }: { compact?: boolean }) {
         <h2 id={headingId} className="text-4xl text-forest sm:text-5xl">
           See your estimate
         </h2>
-        <p className="mt-3 text-2xl font-semibold text-ink">Single items from $150</p>
+        <p className="mt-3 text-2xl font-semibold text-ink">Single items from ${SINGLE_ITEM_FROM}</p>
         <p className="mt-1 text-base text-[#5C564C]">Text a photo for your exact price.</p>
 
         <div className="mt-5">

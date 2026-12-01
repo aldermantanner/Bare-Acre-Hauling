@@ -8,7 +8,7 @@ export function BookingPage() {
     <>
       <SEOHead
         title="Get a Junk Removal Quote | Bare Acre Hauling"
-        description="Text a photo for a junk removal quote in Molalla and Clackamas County. Jobs start at $150. You approve the price before we load. Call 503-874-3705."
+        description="Text a photo for a junk removal quote in Molalla and Clackamas County. Jobs start at $155. You approve the price before we load. Call 503-874-3705."
         canonical="https://bareacrehauling.com/booking"
       />
       <div className="bg-slate-800 px-4 py-14 sm:py-20">

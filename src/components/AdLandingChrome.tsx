@@ -187,7 +187,9 @@ function AdLandingHeader() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2">
         <div className="flex min-w-0 items-center gap-2">
           <Logo className="h-8 w-8 flex-shrink-0 object-contain" alt="" />
-          <span className="font-display truncate text-2xl uppercase leading-none">Bare Acre</span>
+          <span className="font-display whitespace-nowrap text-xl uppercase leading-none sm:text-2xl">
+            Bare Acre Hauling
+          </span>
         </div>
         <div className="hidden items-center gap-2 lg:flex">
           <a

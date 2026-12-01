@@ -2,6 +2,7 @@ import { Truck, Star, Shield, Clock, Trash2 } from 'lucide-react';
 import { QuoteActions } from './QuoteActions';
 import { HoursNote } from './HoursNote';
 import { DISCOUNT_NOTE, MINIMUM_PRICE_NOTE, QUOTE_REQUESTS_ANYTIME } from '../lib/contact';
+import { SINGLE_ITEM_FROM } from '../lib/pricing';
 
 export function AdCampaign() {
   return (
@@ -95,8 +96,8 @@ export function AdCampaign() {
               <p className="text-xl text-gray-300">Out of Molalla, OR</p>
             </div>
             <div>
-              <div className="text-5xl font-extrabold text-green-400 mb-2">$150</div>
-              <p className="text-xl text-gray-300">Jobs start at $150</p>
+              <div className="text-5xl font-extrabold text-green-400 mb-2">${SINGLE_ITEM_FROM}</div>
+              <p className="text-xl text-gray-300">Jobs start at ${SINGLE_ITEM_FROM}</p>
             </div>
             <div>
               <div className="text-3xl font-extrabold text-green-400 mb-2 md:text-4xl">7:00 AM–7:00 PM</div>

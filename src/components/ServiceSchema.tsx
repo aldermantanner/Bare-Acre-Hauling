@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { SINGLE_ITEM_FROM } from '../lib/pricing';
 
 export function ServiceSchema() {
   useEffect(() => {
@@ -53,7 +54,7 @@ export function ServiceSchema() {
               "serviceType": "Junk Removal",
               "offers": {
                 "@type": "AggregateOffer",
-                "lowPrice": "150",
+                "lowPrice": String(SINGLE_ITEM_FROM),
                 "priceCurrency": "USD",
                 "availability": "https://schema.org/InStock"
               }

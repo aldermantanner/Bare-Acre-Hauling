@@ -20,7 +20,7 @@ export function FAQSchema() {
           "name": "How much does junk removal cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Jobs start at $150. You approve the price before we load. Text a photo of the junk and we will reply with a price for that job."
+            "text": "Jobs start at $155. You approve the price before we load. Text a photo of the junk and we will reply with a price for that job."
           }
         },
         {
