@@ -1,0 +1,88 @@
+import { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { Menu, MessageSquare, X } from 'lucide-react';
+import { Logo } from '../Logo';
+import { PHONE_SMS_HREF } from '../../lib/contact';
+
+const LINKS = [
+  { href: '/#how-it-works', id: 'how-it-works', label: 'How it works' },
+  { href: '/#before-after', id: 'before-after', label: 'Before & After' },
+  { href: '/pricing', id: '', label: 'Pricing' },
+  { href: '/#faq', id: 'faq', label: 'FAQ' },
+];
+
+export function SiteHeader() {
+  const [open, setOpen] = useState(false);
+  const location = useLocation();
+
+  const go = (id: string) => (event: React.MouseEvent<HTMLAnchorElement>) => {
+    setOpen(false);
+    if (!id || location.pathname !== '/') return;
+    const el = document.getElementById(id);
+    if (!el) return;
+    event.preventDefault();
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  };
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-[#2C4A35] bg-forest pt-[env(safe-area-inset-top)] text-cream">
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 lg:px-6" aria-label="Primary">
+        <a href="/" className="flex min-w-0 items-center gap-3">
+          <Logo className="h-11 w-11 object-contain" />
+          <span className="font-display whitespace-nowrap text-[1.7rem] uppercase leading-none text-cream">Bare Acre</span>
+        </a>
+
+        <div className="hidden items-center gap-6 lg:flex">
+          {LINKS.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              onClick={go(link.id)}
+              aria-current={link.href === '/pricing' && location.pathname === '/pricing' ? 'page' : undefined}
+              className="text-[15px] font-semibold text-cream hover:text-white"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-2">
+          <a
+            href={PHONE_SMS_HREF}
+            className="inline-flex min-h-11 items-center gap-2 bg-ember px-3 text-sm font-bold text-white hover:bg-ember-deep sm:px-4"
+          >
+            <MessageSquare className="h-4 w-4" aria-hidden="true" />
+            Text a photo
+          </a>
+          <button
+            type="button"
+            className="inline-flex h-11 w-11 items-center justify-center text-cream lg:hidden"
+            aria-expanded={open}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
+      </nav>
+      {open && (
+        <div className="border-t border-[#2C4A35] px-4 py-3 lg:hidden">
+          {LINKS.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              onClick={go(link.id)}
+              className="flex min-h-11 items-center text-lg font-semibold text-cream"
+            >
+              {link.label}
+            </a>
+          ))}
+          <Link to="/service-areas" onClick={() => setOpen(false)} className="flex min-h-11 items-center text-lg font-semibold text-cream">
+            Service areas
+          </Link>
+        </div>
+      )}
+    </header>
+  );
+}

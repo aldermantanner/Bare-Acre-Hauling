@@ -66,64 +66,54 @@ export function FAQ() {
   };
 
   return (
-    <section className="bg-gray-50 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-      <div className="max-w-4xl mx-auto">
-        <h2 className="text-4xl font-bold text-center text-slate-800 mb-4">
-          Frequently Asked Questions
-        </h2>
-        <p className="mb-8 text-center text-lg text-gray-600 sm:mb-12 sm:text-xl">
-          Everything you need to know about our junk removal services
-        </p>
-        <div className="space-y-4">
-          {faqs.map((faq, index) => (
-            <div
-              key={index}
-              className="bg-white rounded-lg shadow-md overflow-hidden transition-all hover:shadow-lg"
-            >
-              <button
-                onClick={() => toggleFAQ(index)}
-                className="w-full px-6 py-5 text-left flex justify-between items-center hover:bg-gray-50 transition-colors"
-              >
-                <span className="font-semibold text-lg text-slate-800 pr-4">
-                  {faq.question}
-                </span>
-                {openIndex === index ? (
-                  <ChevronUp className="h-5 w-5 text-green-600 flex-shrink-0" />
-                ) : (
-                  <ChevronDown className="h-5 w-5 text-gray-400 flex-shrink-0" />
-                )}
-              </button>
-              {openIndex === index && (
-                <div className="px-6 pb-5 pt-2">
-                  <p className="text-gray-700 leading-relaxed">{faq.answer}</p>
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-        <div className="mt-12 text-center bg-white rounded-lg p-8 shadow-md">
-          <h3 className="text-2xl font-bold text-slate-800 mb-3">Still have questions?</h3>
-          <p className="text-gray-600 mb-6">
-            We're here to help. Call, text, or send us an email.
+    <section id="faq" className="border-t border-forest/15 bg-cream px-4 py-16 sm:px-6 lg:py-24">
+      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+        <div>
+          <h2 className="text-5xl text-forest sm:text-6xl">Questions</h2>
+          <p className="mt-4 max-w-sm text-lg text-[#3c3832]">
+            Call, text, or email if yours isn’t here.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        </div>
+        <div>
+          <div className="border-t border-forest/20">
+            {faqs.map((faq, index) => (
+              <div key={faq.question} className="border-b border-forest/20">
+                <button
+                  onClick={() => toggleFAQ(index)}
+                  className="flex min-h-14 w-full items-center justify-between gap-4 py-4 text-left"
+                  aria-expanded={openIndex === index}
+                >
+                  <span className="text-lg font-semibold text-ink">{faq.question}</span>
+                  {openIndex === index ? (
+                    <ChevronUp className="h-5 w-5 shrink-0 text-forest" />
+                  ) : (
+                    <ChevronDown className="h-5 w-5 shrink-0 text-forest" />
+                  )}
+                </button>
+                {openIndex === index && (
+                  <p className="pb-5 text-base leading-relaxed text-[#3c3832]">{faq.answer}</p>
+                )}
+              </div>
+            ))}
+          </div>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
               href={PHONE_SMS_HREF}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-green-800 px-6 py-3 font-semibold text-white transition-colors hover:bg-green-900"
+              className="inline-flex min-h-11 items-center justify-center gap-2 bg-ember px-5 py-3 font-bold text-white hover:bg-ember-deep"
             >
               <MessageSquare className="h-5 w-5" aria-hidden="true" />
               Text a photo for a quote
             </a>
             <a
               href={PHONE_TEL_HREF}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-slate-800 px-6 py-3 font-semibold text-white transition-colors hover:bg-slate-700"
+              className="inline-flex min-h-11 items-center justify-center gap-2 bg-forest px-5 py-3 font-bold text-cream hover:bg-forest-mid"
             >
               <Phone className="h-5 w-5" aria-hidden="true" />
               Call {PHONE_DISPLAY}
             </a>
             <a
               href="mailto:BareAcreHauling@outlook.com"
-              className="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-700 transition-colors hover:bg-slate-50"
+              className="inline-flex min-h-11 items-center justify-center border border-forest px-5 py-3 font-bold text-forest hover:bg-cream-deep"
             >
               Email Us
             </a>

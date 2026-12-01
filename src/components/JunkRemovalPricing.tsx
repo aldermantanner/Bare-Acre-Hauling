@@ -1,7 +1,6 @@
 import { useId, useMemo, useState } from 'react';
 import { Check, MessageSquare, Phone } from 'lucide-react';
 import { Photo } from './Photo';
-import { TESTIMONIALS } from '../data/testimonials';
 import {
   ESTIMATE_APPROVAL_NOTE,
   ESTIMATE_DISCOUNT_NOTE,
@@ -117,18 +116,18 @@ export function JunkRemovalPricing({ compact = false }: { compact?: boolean }) {
   const selectedStillListed = visibleTownGroups.some((group) => group.towns.includes(town));
 
   return (
-    <div className={compact ? 'mx-auto max-w-xl' : 'mx-auto max-w-3xl px-4 py-8 sm:py-10'}>
-      <div className={compact ? 'rounded-3xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6' : ''}>
-        <h2 id={headingId} className="text-2xl font-bold text-slate-900 sm:text-3xl">
+    <div className={compact ? 'mx-auto max-w-xl' : 'mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16'}>
+      <div>
+        <h2 id={headingId} className="text-4xl text-forest sm:text-5xl">
           See your estimate
         </h2>
-        <p className="mt-2 text-lg font-bold text-slate-900">Single items from $150</p>
-        <p className="mt-1 text-base text-slate-700">Text a photo for your exact price.</p>
+        <p className="mt-3 text-2xl font-semibold text-ink">Single items from $150</p>
+        <p className="mt-1 text-base text-[#5C564C]">Text a photo for your exact price.</p>
 
         <div className="mt-5">
           {!compact && (
             <>
-              <label htmlFor={townSearchId} className="block text-base font-bold text-slate-900">
+              <label htmlFor={townSearchId} className="block text-base font-bold text-ink">
                 Where is the junk?
               </label>
               <input
@@ -138,11 +137,11 @@ export function JunkRemovalPricing({ compact = false }: { compact?: boolean }) {
                 onChange={(event) => setTownQuery(event.target.value)}
                 placeholder="Search towns"
                 autoComplete="off"
-                className="mt-2 min-h-12 w-full rounded-2xl border-2 border-slate-200 bg-white px-4 font-semibold text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700"
+                className="mt-2 min-h-12 w-full border border-forest/30 bg-cream px-4 font-semibold text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember"
               />
             </>
           )}
-          <label htmlFor={townFieldId} className={compact ? 'block text-base font-bold text-slate-900' : 'sr-only'}>
+          <label htmlFor={townFieldId} className={compact ? 'block text-base font-bold text-ink' : 'sr-only'}>
             Where is the junk?
           </label>
           <select
@@ -152,7 +151,7 @@ export function JunkRemovalPricing({ compact = false }: { compact?: boolean }) {
               setTown(event.target.value);
               setTownQuery('');
             }}
-            className="mt-2 min-h-12 w-full rounded-2xl border-2 border-slate-200 bg-white px-4 font-semibold text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700"
+            className="mt-2 min-h-12 w-full border border-forest/30 bg-cream px-4 font-semibold text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember"
           >
             {!selectedStillListed && <option value={town}>{town}</option>}
             {visibleTownGroups.map((group) => (
@@ -166,12 +165,12 @@ export function JunkRemovalPricing({ compact = false }: { compact?: boolean }) {
             ))}
           </select>
           {!compact && townSearch && !searchHasMatch && (
-            <p className="mt-2 text-sm text-slate-600">No town matches. Text a photo and say where you are.</p>
+            <p className="mt-2 text-sm text-[#5C564C]">No town matches. Text a photo and say where you are.</p>
           )}
         </div>
 
         <fieldset className="mt-5">
-          <legend className="text-base font-bold text-slate-900">How much are we hauling?</legend>
+          <legend className="text-base font-bold text-ink">How much are we hauling?</legend>
           <div className="mt-2 grid grid-cols-2 gap-2">
             {LOAD_CHOICES.map((item) => {
               const active = loadId === item.id;
@@ -181,17 +180,17 @@ export function JunkRemovalPricing({ compact = false }: { compact?: boolean }) {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setLoadId(item.id)}
-                  className={`min-h-14 rounded-2xl border-2 px-3 py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700 ${
-                    active ? 'border-green-700 bg-green-50' : 'border-slate-200 bg-white'
+                  className={`min-h-14 border px-3 py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember ${
+                    active ? 'border-forest bg-forest' : 'border-forest/25 bg-transparent'
                   }`}
                 >
                   <span className="flex items-center justify-between gap-2">
-                    <span className={`text-sm font-bold sm:text-base ${active ? 'text-green-800' : 'text-slate-900'}`}>
+                    <span className={`text-sm font-bold sm:text-base ${active ? 'text-cream' : 'text-ink'}`}>
                       {item.label}
                     </span>
-                    {active && <Check className="h-4 w-4 shrink-0 text-green-700" aria-hidden="true" />}
+                    {active && <Check className="h-4 w-4 shrink-0 text-cream" aria-hidden="true" />}
                   </span>
-                  {!compact && <span className="mt-0.5 block text-xs text-slate-600">{item.detail}</span>}
+                  {!compact && <span className={`mt-0.5 block text-xs ${active ? 'text-[#E7E1D4]' : 'text-[#5C564C]'}`}>{item.detail}</span>}
                 </button>
               );
             })}
@@ -205,23 +204,23 @@ export function JunkRemovalPricing({ compact = false }: { compact?: boolean }) {
         <div className="mt-5 grid grid-cols-1 gap-3">
           <a
             href={smsHref}
-            className="inline-flex min-h-16 items-center justify-center gap-2 rounded-2xl bg-green-800 px-4 py-4 text-center text-xl font-extrabold text-white shadow-md hover:bg-green-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700"
+            className="inline-flex min-h-16 items-center justify-center gap-2 bg-ember px-4 py-4 text-center text-xl font-extrabold text-white hover:bg-ember-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember"
           >
             <MessageSquare className="h-6 w-6 shrink-0" aria-hidden="true" />
             Text a photo
           </a>
           <a
             href={PHONE_TEL_HREF}
-            className="inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-slate-800 px-4 py-3 text-center text-lg font-bold text-white shadow-md hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-800"
+            className="inline-flex min-h-14 items-center justify-center gap-2 bg-forest px-4 py-3 text-center text-lg font-bold text-cream hover:bg-forest-mid focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
           >
             <Phone className="h-5 w-5 shrink-0" aria-hidden="true" />
             Call {PHONE_DISPLAY}
           </a>
         </div>
 
-        <p className="mt-4 text-sm font-semibold leading-relaxed text-slate-800">{ESTIMATE_DISCOUNT_NOTE}</p>
-        <p className="mt-2 text-sm font-semibold leading-relaxed text-slate-800">{ESTIMATE_APPROVAL_NOTE}</p>
-        <p className="mt-2 text-sm leading-relaxed text-slate-700">{ONSITE_QUOTE_NOTE}</p>
+        <p className="mt-4 text-sm font-semibold leading-relaxed text-ink">{ESTIMATE_DISCOUNT_NOTE}</p>
+        <p className="mt-2 text-sm font-semibold leading-relaxed text-ink">{ESTIMATE_APPROVAL_NOTE}</p>
+        <p className="mt-2 text-sm leading-relaxed text-[#3c3832]">{ONSITE_QUOTE_NOTE}</p>
       </div>
 
       {!compact && (
@@ -236,32 +235,28 @@ export function JunkRemovalPricing({ compact = false }: { compact?: boolean }) {
               alt="Pile of yard debris and scrap wood in front of a white truck and dump trailer"
               width={1200}
               height={1600}
-              pictureClassName="block overflow-hidden rounded-2xl"
+              pictureClassName="block overflow-hidden"
               className="aspect-[4/3] w-full object-cover object-[center_62%]"
             />
-            <figcaption className="mt-2 text-sm text-slate-600">Yard debris and scrap wood cleanup</figcaption>
+            <figcaption className="mt-2 text-sm text-[#5C564C]">Yard debris and scrap wood cleanup</figcaption>
           </figure>
 
-          {TESTIMONIALS.map((review) => (
-            <figure key={review.id} className="mt-4 rounded-2xl border border-slate-200 bg-white p-4">
-              <blockquote className="text-sm leading-relaxed text-slate-800">“{review.review_text}”</blockquote>
-              <figcaption className="mt-2 text-sm font-semibold text-slate-600">{review.customer_name}</figcaption>
-              <a
-                href={GOOGLE_REVIEW_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-slate-800 underline underline-offset-4 hover:text-green-800"
-              >
-                See our Google reviews
-              </a>
-            </figure>
-          ))}
+          <p className="mt-6">
+            <a
+              href={GOOGLE_REVIEW_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center text-sm font-bold text-ink underline underline-offset-4 hover:text-ember-deep"
+            >
+              See our Google reviews
+            </a>
+          </p>
 
           <div className="mt-8">
-            <h3 className="text-lg font-bold text-slate-900">What we haul</h3>
-            <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <h3 className="font-display text-3xl uppercase text-forest">What we haul</h3>
+            <ul className="mt-3 border-t border-forest/15 sm:columns-2">
               {HAUL_ITEMS.map((item) => (
-                <li key={item} className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800">
+                <li key={item} className="border-b border-forest/15 py-3 text-sm font-semibold text-ink">
                   {item}
                 </li>
               ))}

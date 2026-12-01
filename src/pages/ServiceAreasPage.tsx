@@ -14,32 +14,32 @@ export function ServiceAreasPage() {
         canonical="https://bareacrehauling.com/service-areas"
         keywords="junk removal Molalla, junk removal service area, Clackamas County junk removal, Marion County junk removal"
       />
-      <div className="bg-slate-800 px-4 py-12 text-white sm:px-6">
+      <div className="bg-forest px-4 py-14 text-cream sm:px-6">
         <div className="mx-auto max-w-3xl">
-          <p className="text-sm font-semibold uppercase tracking-wide text-green-300">Based in Molalla</p>
-          <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Towns we haul in</h1>
-          <p className="mt-4 text-lg leading-relaxed text-slate-200">
+          <p className="text-sm font-semibold text-[#E7E1D4]">Based in Molalla</p>
+          <h1 className="mt-2 text-5xl text-cream sm:text-6xl">Towns we haul in</h1>
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-[#E7E1D4]">
             We're based in Molalla and we haul in the towns below. Text a photo of what you've got and we'll send a price.
           </p>
           <p className="mt-4 font-semibold">{MINIMUM_PRICE_NOTE}</p>
           <div className="mt-6">
-            <QuoteActions tone="on-dark" />
+            <QuoteActions tone="on-dark" appearance="premium" />
           </div>
         </div>
       </div>
-      <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+      <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
         {TOWN_GROUPS.map((group) => {
           const towns = TOWN_PAGES.filter((town) => town.group === group.id);
           return (
-            <section key={group.id} className="mb-10">
-              <h2 className="text-2xl font-bold text-slate-800">{group.title}</h2>
-              <p className="mt-1 text-slate-600">{group.note}</p>
-              <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <section key={group.id} className="mb-12">
+              <h2 className="text-4xl text-forest">{group.title}</h2>
+              <p className="mt-2 text-[#5C564C]">{group.note}</p>
+              <ul className="mt-3 border-t border-forest/15">
                 {towns.map((town) => (
-                  <li key={town.slug}>
+                  <li key={town.slug} className="border-b border-forest/15">
                     <Link
                       to={townPath(town.slug)}
-                      className="flex min-h-11 items-center rounded-lg border border-gray-200 bg-white px-4 py-3 font-semibold text-slate-800 hover:border-green-600 hover:text-green-700"
+                      className="flex min-h-12 items-center text-lg font-semibold text-ink hover:text-ember-deep"
                     >
                       Junk removal in {town.city}
                     </Link>
@@ -51,7 +51,7 @@ export function ServiceAreasPage() {
         })}
         <HoursNote />
         <p className="mt-6">
-          <Link to="/pricing" className="font-semibold text-slate-700 underline underline-offset-2">
+          <Link to="/pricing" className="font-semibold text-ember-deep underline decoration-ember/40 underline-offset-4">
             See the pricing calculator
           </Link>
         </p>

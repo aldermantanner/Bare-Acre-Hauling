@@ -3,7 +3,6 @@ import { MessageSquare, Phone } from 'lucide-react';
 import { Logo } from './Logo';
 import { QuoteActions } from './QuoteActions';
 import { LocalBusinessSchema } from './LocalBusinessSchema';
-import { TESTIMONIALS } from '../data/testimonials';
 import {
   AD_HOURS_CLOSES,
   AD_HOURS_LINE,
@@ -49,7 +48,7 @@ function DiscountLine({ tone }: { tone: 'on-dark' | 'on-light' }) {
   return (
     <p
       className={`text-pretty text-center text-sm font-semibold leading-snug sm:text-base ${
-        tone === 'on-dark' ? 'text-amber-200' : 'text-slate-800'
+        tone === 'on-dark' ? 'text-cream' : 'text-ink'
       }`}
     >
       {DISCOUNT_NOTE}
@@ -64,7 +63,7 @@ export function GoogleReviewsLink({ tone }: { tone: 'on-dark' | 'on-light' }) {
       target="_blank"
       rel="noopener noreferrer"
       className={`inline-flex min-h-11 items-center justify-center text-center text-sm font-bold underline underline-offset-4 ${
-        tone === 'on-dark' ? 'text-white hover:text-amber-200' : 'text-slate-900 hover:text-green-800'
+        tone === 'on-dark' ? 'text-cream hover:text-white' : 'text-ink hover:text-ember-deep'
       }`}
     >
       See our Google reviews
@@ -92,13 +91,13 @@ export function HeroCallText() {
   return (
     <div className="mx-auto w-full max-w-xl">
       <div
-        className="flex w-full items-stretch overflow-hidden rounded-2xl bg-green-600 text-white shadow-xl ring-2 ring-amber-300"
+        className="flex w-full items-stretch overflow-hidden bg-ember text-white"
         role="group"
         aria-label="Call or text Bare Acre Hauling"
       >
         <a
           href={PHONE_TEL_HREF}
-          className="inline-flex min-h-[5.25rem] flex-1 flex-col items-center justify-center gap-0.5 px-3 py-3 hover:bg-green-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="inline-flex min-h-[5.25rem] flex-1 flex-col items-center justify-center gap-0.5 px-3 py-3 hover:bg-ember-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           <span className="inline-flex items-center gap-2 text-xl font-extrabold leading-none sm:text-2xl">
             <Phone className="h-6 w-6 shrink-0 sm:h-7 sm:w-7" aria-hidden="true" />
@@ -111,7 +110,7 @@ export function HeroCallText() {
         </span>
         <a
           href={PHONE_SMS_HREF}
-          className="inline-flex min-h-[5.25rem] flex-1 flex-col items-center justify-center gap-0.5 px-3 py-3 hover:bg-green-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="inline-flex min-h-[5.25rem] flex-1 flex-col items-center justify-center gap-0.5 px-3 py-3 hover:bg-ember-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           <span className="inline-flex items-center gap-2 text-xl font-extrabold leading-none sm:text-2xl">
             <MessageSquare className="h-6 w-6 shrink-0 sm:h-7 sm:w-7" aria-hidden="true" />
@@ -124,34 +123,12 @@ export function HeroCallText() {
   );
 }
 
-export function CustomerReviews({ heading, children }: { heading: string; children?: ReactNode }) {
+export function CustomerReviews({ children }: { children?: ReactNode }) {
   return (
-    <section className="px-4 py-8" aria-labelledby="review-heading">
-      <div className="mx-auto max-w-3xl">
-        <h2 id="review-heading" className="text-center text-2xl font-bold text-slate-900">
-          {heading}
-        </h2>
-        {TESTIMONIALS.length > 0 ? (
-          <ul className="mt-4 grid gap-4">
-            {TESTIMONIALS.map((review) => (
-              <li key={review.id}>
-                <figure className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-                  <blockquote className="text-lg leading-relaxed text-slate-800">
-                    “{review.review_text}”
-                  </blockquote>
-                  <figcaption className="mt-3 text-sm font-semibold text-slate-600">
-                    {review.customer_name}
-                    {review.service_label ? ` · ${review.service_label}` : ''}
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-        <div className="mt-3 text-center">
-          <GoogleReviewsLink tone="on-light" />
-        </div>
-        {children ? <div className="mt-4">{children}</div> : null}
+    <section className="bg-cream px-4 py-8" aria-label="Google reviews">
+      <div className="mx-auto flex max-w-3xl flex-col items-center gap-4">
+        <GoogleReviewsLink tone="on-light" />
+        {children}
       </div>
     </section>
   );
@@ -197,6 +174,7 @@ export function AdLandingActions({
       tone={tone}
       align="center"
       equalActions
+      appearance="premium"
       showRequestForm={showRequestForm}
       afterPrimary={afterPrimary}
     />
@@ -205,23 +183,23 @@ export function AdLandingActions({
 
 function AdLandingHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-700 bg-slate-900 pt-[env(safe-area-inset-top)] text-white">
+    <header className="sticky top-0 z-40 border-b border-forest-mid bg-forest pt-[env(safe-area-inset-top)] text-cream">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2">
         <div className="flex min-w-0 items-center gap-2">
           <Logo className="h-8 w-8 flex-shrink-0 object-contain" alt="" />
-          <span className="truncate text-sm font-bold sm:text-base">Bare Acre Hauling</span>
+          <span className="font-display truncate text-2xl uppercase leading-none">Bare Acre</span>
         </div>
         <div className="hidden items-center gap-2 lg:flex">
           <a
             href={PHONE_SMS_HREF}
-            className="inline-flex min-h-11 min-w-[11.5rem] items-center justify-center gap-2 rounded-lg bg-green-800 px-4 text-sm font-bold text-white hover:bg-green-900"
+            className="inline-flex min-h-11 min-w-[11.5rem] items-center justify-center gap-2 bg-ember px-4 text-sm font-bold text-white hover:bg-ember-deep"
           >
             <MessageSquare className="h-4 w-4" aria-hidden="true" />
             Text a photo
           </a>
           <a
             href={PHONE_TEL_HREF}
-            className="inline-flex min-h-11 min-w-[11.5rem] items-center justify-center gap-2 rounded-lg bg-white px-4 text-sm font-bold text-slate-900 hover:bg-slate-100"
+            className="inline-flex min-h-11 min-w-[11.5rem] items-center justify-center gap-2 bg-cream px-4 text-sm font-bold text-ink hover:bg-white"
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
             Call {PHONE_DISPLAY}
@@ -234,11 +212,11 @@ function AdLandingHeader() {
 
 function AdLandingFooter() {
   return (
-    <footer className="bg-slate-950 px-4 py-8 text-center text-sm text-slate-300">
-      <p className="font-semibold text-white">Bare Acre Hauling</p>
+    <footer className="bg-forest px-4 py-8 text-center text-sm text-[#E7E1D4]">
+      <p className="font-semibold text-cream">Bare Acre Hauling</p>
       <p className="mt-1">Molalla, OR</p>
       <p className="mt-2">
-        <a href={PHONE_TEL_HREF} className="text-lg font-bold text-green-400">
+        <a href={PHONE_TEL_HREF} className="text-lg font-bold text-cream">
           {PHONE_DISPLAY}
         </a>
       </p>
@@ -260,7 +238,7 @@ export function AdLandingShell({ seo, children }: { seo: ReactNode; children: Re
   useAdLandingNoIndex();
 
   return (
-    <div className="min-h-screen bg-stone-50 text-slate-800">
+    <div className="premium-shell min-h-screen bg-cream text-ink">
       <LocalBusinessSchema closes={AD_HOURS_CLOSES} />
       {seo}
       <AdLandingHeader />

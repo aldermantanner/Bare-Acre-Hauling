@@ -13,6 +13,7 @@ type PhotoProps = {
   webpSrcSet?: string;
   jpgSrcSet?: string;
   sizes?: string;
+  onLoad?: () => void;
 };
 
 export function Photo({
@@ -29,6 +30,7 @@ export function Photo({
   webpSrcSet,
   jpgSrcSet,
   sizes,
+  onLoad,
 }: PhotoProps) {
   return (
     <picture className={pictureClassName}>
@@ -44,6 +46,7 @@ export function Photo({
         style={objectPosition ? { objectPosition } : undefined}
         loading={loading}
         decoding={fetchPriority === 'high' ? 'sync' : 'async'}
+        onLoad={onLoad}
         {...(fetchPriority !== 'auto'
           ? ({ fetchpriority: fetchPriority } as { fetchpriority: 'high' | 'low' })
           : {})}
