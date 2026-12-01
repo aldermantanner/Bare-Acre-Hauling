@@ -48,52 +48,120 @@ export function TrailerCanvas({ placements, onReady }: TrailerCanvasProps) {
         renderer.domElement.remove();
       });
 
-      scene.add(new THREE.HemisphereLight(0xf5f1e8, 0x2c4a35, 1.15));
-      const sun = new THREE.DirectionalLight(0xfff4e5, 1.35);
-      sun.position.set(8, 14, 6);
+      scene.add(new THREE.HemisphereLight(0xf7f1e4, 0x1f3d2b, 0.85));
+      const sun = new THREE.DirectionalLight(0xfff6ea, 1.55);
+      sun.position.set(6, 14, 8);
       scene.add(sun);
+      const fill = new THREE.DirectionalLight(0xc9d7c4, 0.35);
+      fill.position.set(-8, 6, -6);
+      scene.add(fill);
 
       const trailer = new THREE.Group();
       scene.add(trailer);
-      const steel = new THREE.MeshStandardMaterial({ color: 0x3c443f, roughness: 0.72, metalness: 0.18 });
-      const floorMat = new THREE.MeshStandardMaterial({ color: 0x5a625c, roughness: 0.9, metalness: 0.05 });
-      disposers.push(() => {
-        steel.dispose();
-        floorMat.dispose();
-      });
+      const shared: Material[] = [];
+      const mat = (color: number, roughness: number, metalness = 0) => {
+        const material = new THREE.MeshStandardMaterial({ color, roughness, metalness });
+        shared.push(material);
+        return material;
+      };
+      const forest = mat(0x1f3d2b, 0.62, 0.08);
+      const forestDeep = mat(0x163024, 0.7, 0.05);
+      const floorMat = mat(0x4e5852, 0.55, 0.28);
+      const rail = mat(0xcfc6b4, 0.45, 0.2);
+      const chassis = mat(0x1a1e1c, 0.55, 0.35);
+      const tireMat = mat(0x17191a, 0.92);
+      const rimMat = mat(0xd9d3c6, 0.35, 0.45);
+      const tongueMat = mat(0x2a312c, 0.5, 0.3);
+      disposers.push(() => shared.forEach((material) => material.dispose()));
 
       const addBox = (w: number, h: number, d: number, x: number, y: number, z: number, material: Material) => {
         const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
         mesh.position.set(x, y, z);
         trailer.add(mesh);
         disposers.push(() => mesh.geometry.dispose());
+        return mesh;
       };
 
-      addBox(14, 0.16, 7, 0, 0.08, 0, floorMat);
-      addBox(14, 4, 0.16, 0, 2.08, -3.42, steel);
-      addBox(14, 4, 0.16, 0, 2.08, 3.42, steel);
-      addBox(0.16, 4, 7, -6.92, 2.08, 0, steel);
-      const stripe = new THREE.MeshStandardMaterial({ color: 0x1f3d2b, roughness: 0.6 });
-      disposers.push(() => stripe.dispose());
-      addBox(0.14, 3.2, 6.5, 6.9, 1.7, 0, steel);
-      addBox(14, 0.12, 0.35, 0, 3.2, -3.42, stripe);
-
-      const axleGeo = new THREE.CylinderGeometry(0.42, 0.42, 0.35, 16);
-      const tire = new THREE.MeshStandardMaterial({ color: 0x1c211e, roughness: 0.9 });
+      const shadow = new THREE.Mesh(
+        new THREE.CircleGeometry(8.2, 40),
+        new THREE.MeshBasicMaterial({ color: 0x1a211c, transparent: true, opacity: 0.16 }),
+      );
+      shadow.rotation.x = -Math.PI / 2;
+      shadow.position.set(0.4, -0.72, 0);
+      trailer.add(shadow);
       disposers.push(() => {
-        axleGeo.dispose();
-        tire.dispose();
+        shadow.geometry.dispose();
+        (shadow.material as Material).dispose();
       });
-      for (const x of [2.2, 3.6]) {
-        for (const z of [-3.7, 3.7]) {
-          const wheel = new THREE.Mesh(axleGeo, tire);
+
+      addBox(13.2, 0.14, 6.35, 0.1, 0.22, 0, floorMat);
+      addBox(13.6, 0.16, 0.18, 0, -0.05, 1.15, chassis);
+      addBox(13.6, 0.16, 0.18, 0, -0.05, -1.15, chassis);
+      for (const x of [-4, 0, 4]) addBox(0.16, 0.16, 2.5, x, -0.05, 0, chassis);
+
+      const boardYs = [0.72, 1.52, 2.32, 3.12];
+      for (const side of [-1, 1]) {
+        for (const y of boardYs) {
+          addBox(13.15, 0.62, 0.16, 0.05, y, side * 3.28, forest);
+        }
+        addBox(13.3, 0.1, 0.28, 0.05, 3.58, side * 3.28, rail);
+        for (const x of [-6.2, -3.1, 0, 3.1, 6.2]) {
+          addBox(0.14, 3.35, 0.2, x, 2.05, side * 3.22, forestDeep);
+        }
+        addBox(2.6, 0.12, 0.7, 3.3, 0.95, side * 3.55, forestDeep);
+      }
+      for (const y of boardYs) addBox(0.16, 0.62, 6.2, -6.62, y, 0, forest);
+      addBox(0.18, 0.1, 6.35, -6.62, 3.58, 0, rail);
+
+      const gate = new THREE.Group();
+      for (const y of [0.35, 1.15, 1.95]) {
+        const board = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.62, 6.15), forest);
+        board.position.set(0, y, 0);
+        gate.add(board);
+        disposers.push(() => board.geometry.dispose());
+      }
+      gate.position.set(6.72, 0.55, 0);
+      gate.rotation.z = -0.42;
+      trailer.add(gate);
+
+      const tongue = new THREE.Group();
+      const beamA = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.12, 0.16), tongueMat);
+      beamA.position.set(-9.1, 0.02, 0.42);
+      beamA.rotation.y = 0.18;
+      const beamB = beamA.clone();
+      beamB.position.z = -0.42;
+      beamB.rotation.y = -0.18;
+      tongue.add(beamA, beamB);
+      const hitch = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.28, 16), rimMat);
+      hitch.rotation.z = Math.PI / 2;
+      hitch.position.set(-11.25, 0.02, 0);
+      tongue.add(hitch);
+      trailer.add(tongue);
+      disposers.push(() => {
+        beamA.geometry.dispose();
+        hitch.geometry.dispose();
+      });
+
+      const tireGeo = new THREE.CylinderGeometry(0.62, 0.62, 0.36, 20);
+      const rimGeo = new THREE.CylinderGeometry(0.3, 0.3, 0.38, 16);
+      disposers.push(() => {
+        tireGeo.dispose();
+        rimGeo.dispose();
+      });
+      for (const x of [2.15, 3.85]) {
+        for (const z of [-3.72, 3.72]) {
+          const wheel = new THREE.Mesh(tireGeo, tireMat);
+          const rim = new THREE.Mesh(rimGeo, rimMat);
           wheel.rotation.x = Math.PI / 2;
-          wheel.position.set(x, 0.42, z);
-          trailer.add(wheel);
+          rim.rotation.x = Math.PI / 2;
+          wheel.position.set(x, 0.02, z);
+          rim.position.set(x, 0.02, z);
+          trailer.add(wheel, rim);
         }
       }
 
-      camera.lookAt(0, 1.4, 0);
+      camera.position.set(12.5, 8.2, 11.5);
+      camera.lookAt(-0.4, 1.5, 0);
 
       const boxGeo = new THREE.BoxGeometry(1, 1, 1);
       disposers.push(() => boxGeo.dispose());
@@ -117,7 +185,7 @@ export function TrailerCanvas({ placements, onReady }: TrailerCanvasProps) {
         }
         for (const item of list) {
           let mesh = meshes.get(item.id);
-          const targetY = item.y + item.h / 2;
+          const targetY = 0.3 + item.y + item.h / 2;
           if (!mesh) {
             const material = new THREE.MeshStandardMaterial({ color: item.color, roughness: 0.82 });
             materials.push(material);

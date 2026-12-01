@@ -96,7 +96,8 @@
 
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .how-step {
-    opacity: 0.38;
+    opacity: 0.72;
+    color: #f5f1e8;
   }
 
   .how-step.is-active {

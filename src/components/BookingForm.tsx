@@ -2,10 +2,8 @@ import { useState } from 'react';
 import { Calendar, MapPin, Phone, Mail, User, MessageSquare, CheckCircle, Camera, Info, X } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { DISCOUNT_NOTE } from '../lib/contact';
-import { CLEANOUT_SPECIAL_PRICE, VOLUME_PRICING, type JunkVolume } from '../lib/pricing';
+import { VOLUME_PRICING, type JunkVolume } from '../lib/pricing';
 import { Link } from 'react-router-dom';
-
-type JunkServiceLevel = 'full_service' | 'cleanout_special';
 
 export function BookingForm() {
   const [formData, setFormData] = useState({
@@ -23,7 +21,6 @@ export function BookingForm() {
   const [uploadingFiles, setUploadingFiles] = useState(false);
   const [awaitingApproval, setAwaitingApproval] = useState(false);
 
-  const [junkServiceLevel, setJunkServiceLevel] = useState<JunkServiceLevel>('full_service');
   const [junkVolume, setJunkVolume] = useState<JunkVolume>('3-4');
   const [junkAddOns, setJunkAddOns] = useState({
     noLift: false,
@@ -38,10 +35,6 @@ export function BookingForm() {
     if (junkAddOns.noLift) addOnCost += 75;
     if (junkAddOns.priorityPickup) addOnCost += 99;
     if (junkAddOns.dumpFeeProtection) addOnCost += 250;
-
-    if (junkServiceLevel === 'cleanout_special') {
-      return { min: CLEANOUT_SPECIAL_PRICE + addOnCost, max: CLEANOUT_SPECIAL_PRICE + addOnCost, isFixed: true };
-    }
 
     const estimate = VOLUME_PRICING[junkVolume];
 
@@ -82,11 +75,7 @@ export function BookingForm() {
 
     try {
       const estimate = calculateJunkRemovalEstimate();
-      const serviceLevelNames = {
-        full_service: 'Full-Service Junk Removal',
-        cleanout_special: 'Cleanout Special',
-      };
-      let bookingNotes = `Service Level: ${serviceLevelNames[junkServiceLevel]}\n`;
+      let bookingNotes = 'Service Level: Full-Service Junk Removal\n';
       bookingNotes += `Estimated Volume: ${junkVolume} cubic yards\n`;
       if (junkMaterialType) bookingNotes += `Material Type: ${junkMaterialType}\n`;
       if (junkAddOns.noLift) bookingNotes += `Add-on: No-Lift Guarantee (+$75)\n`;
@@ -254,40 +243,8 @@ export function BookingForm() {
 
         <div>
           <label className="block text-sm font-semibold text-gray-700 mb-3">
-            Choose Your Service Level *
+            Estimated Volume (Truck Space) *
           </label>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-            <button
-              type="button"
-              onClick={() => setJunkServiceLevel('full_service')}
-              className={`p-4 rounded-lg border-2 transition-all text-left relative ${
-                junkServiceLevel === 'full_service' ? 'border-green-600 bg-green-50' : 'border-gray-200 hover:border-gray-300'
-              }`}
-            >
-              <div className="absolute top-2 right-2 bg-green-600 text-white text-xs px-2 py-1 rounded">POPULAR</div>
-              <div className="font-semibold text-gray-900 mb-1">Better</div>
-              <div className="text-xs text-gray-600 mb-2">Full Service</div>
-              <div className="text-sm text-gray-700">We load everything</div>
-            </button>
-            <button
-              type="button"
-              onClick={() => setJunkServiceLevel('cleanout_special')}
-              className={`p-4 rounded-lg border-2 transition-all text-left ${
-                junkServiceLevel === 'cleanout_special' ? 'border-slate-600 bg-slate-50' : 'border-gray-200 hover:border-gray-300'
-              }`}
-            >
-              <div className="font-semibold text-gray-900 mb-1">Best</div>
-              <div className="text-xs text-gray-600 mb-2">Cleanout Special</div>
-              <div className="text-sm text-gray-700">Full load, ${CLEANOUT_SPECIAL_PRICE}</div>
-            </button>
-          </div>
-        </div>
-
-        {junkServiceLevel !== 'cleanout_special' && (
-          <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-3">
-              Estimated Volume (Truck Space) *
-            </label>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               {([
                 ['1-2', '1-2 yards', 'Small pile'],
@@ -308,8 +265,7 @@ export function BookingForm() {
                 </button>
               ))}
             </div>
-          </div>
-        )}
+        </div>
 
         <div>
           <label htmlFor="material_type" className="block text-sm font-semibold text-gray-700 mb-2">

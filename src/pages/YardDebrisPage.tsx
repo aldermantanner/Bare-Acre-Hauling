@@ -98,7 +98,7 @@ export function YardDebrisPage() {
         <p className="mx-auto mt-2 max-w-3xl text-center text-sm text-[#5C564C]">{AFTER_HOURS_NOTE}</p>
       </section>
 
-      <CustomerReviews heading="From a customer in Molalla" />
+      <CustomerReviews />
 
       <section className="bg-cream px-4 py-12" aria-labelledby="haul-heading">
         <div className="mx-auto max-w-3xl">

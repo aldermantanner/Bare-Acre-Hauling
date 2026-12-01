@@ -3,7 +3,6 @@ import { MessageSquare, Phone } from 'lucide-react';
 import { Logo } from './Logo';
 import { QuoteActions } from './QuoteActions';
 import { LocalBusinessSchema } from './LocalBusinessSchema';
-import { TESTIMONIALS } from '../data/testimonials';
 import {
   AD_HOURS_CLOSES,
   AD_HOURS_LINE,
@@ -124,34 +123,12 @@ export function HeroCallText() {
   );
 }
 
-export function CustomerReviews({ heading, children }: { heading: string; children?: ReactNode }) {
+export function CustomerReviews({ children }: { children?: ReactNode }) {
   return (
-    <section className="bg-cream px-4 py-12" aria-labelledby="review-heading">
-      <div className="mx-auto max-w-3xl">
-        <h2 id="review-heading" className="text-4xl text-forest sm:text-5xl">
-          {heading}
-        </h2>
-        {TESTIMONIALS.length > 0 ? (
-          <ul className="mt-6">
-            {TESTIMONIALS.map((review) => (
-              <li key={review.id}>
-                <figure className="border-l-4 border-forest py-1 pl-5">
-                  <blockquote className="text-2xl leading-snug text-ink">
-                    “{review.review_text}”
-                  </blockquote>
-                  <figcaption className="mt-3 text-sm font-semibold text-[#5C564C]">
-                    {review.customer_name}
-                    {review.service_label ? ` · ${review.service_label}` : ''}
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-        <div className="mt-3 text-center">
-          <GoogleReviewsLink tone="on-light" />
-        </div>
-        {children ? <div className="mt-4">{children}</div> : null}
+    <section className="bg-cream px-4 py-8" aria-label="Google reviews">
+      <div className="mx-auto flex max-w-3xl flex-col items-center gap-4">
+        <GoogleReviewsLink tone="on-light" />
+        {children}
       </div>
     </section>
   );

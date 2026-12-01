@@ -1,7 +1,6 @@
 import { useId, useMemo, useState } from 'react';
 import { Check, MessageSquare, Phone } from 'lucide-react';
 import { Photo } from './Photo';
-import { TESTIMONIALS } from '../data/testimonials';
 import {
   ESTIMATE_APPROVAL_NOTE,
   ESTIMATE_DISCOUNT_NOTE,
@@ -242,20 +241,16 @@ export function JunkRemovalPricing({ compact = false }: { compact?: boolean }) {
             <figcaption className="mt-2 text-sm text-[#5C564C]">Yard debris and scrap wood cleanup</figcaption>
           </figure>
 
-          {TESTIMONIALS.map((review) => (
-            <figure key={review.id} className="mt-6 border-l-4 border-forest py-1 pl-4">
-              <blockquote className="text-lg leading-snug text-ink">“{review.review_text}”</blockquote>
-              <figcaption className="mt-2 text-sm font-semibold text-[#5C564C]">{review.customer_name}</figcaption>
-              <a
-                href={GOOGLE_REVIEW_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-ink underline underline-offset-4 hover:text-ember-deep"
-              >
-                See our Google reviews
-              </a>
-            </figure>
-          ))}
+          <p className="mt-6">
+            <a
+              href={GOOGLE_REVIEW_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center text-sm font-bold text-ink underline underline-offset-4 hover:text-ember-deep"
+            >
+              See our Google reviews
+            </a>
+          </p>
 
           <div className="mt-8">
             <h3 className="font-display text-3xl uppercase text-forest">What we haul</h3>

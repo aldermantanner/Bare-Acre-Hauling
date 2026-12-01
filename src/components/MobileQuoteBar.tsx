@@ -58,7 +58,7 @@ export function MobileQuoteBar() {
           <div className="grid grid-cols-2 gap-2 p-2">
             <a
               href={PHONE_SMS_HREF}
-              className="inline-flex min-h-[4.25rem] flex-col items-center justify-center gap-0.5 rounded-lg bg-green-800 px-2 py-2 text-center text-sm font-bold leading-tight text-white"
+              className="inline-flex min-h-[4.25rem] flex-col items-center justify-center gap-0.5 rounded-lg bg-ember px-2 py-2 text-center text-sm font-bold leading-tight text-white"
             >
               <span className="inline-flex items-center gap-1.5">
                 <MessageSquare className="h-5 w-5 shrink-0" aria-hidden="true" />
@@ -68,7 +68,7 @@ export function MobileQuoteBar() {
             </a>
             <a
               href={PHONE_TEL_HREF}
-              className="inline-flex min-h-[4.25rem] flex-col items-center justify-center gap-0.5 rounded-lg bg-slate-800 px-2 py-2 text-center text-sm font-bold leading-tight text-white"
+              className="inline-flex min-h-[4.25rem] flex-col items-center justify-center gap-0.5 rounded-lg bg-forest px-2 py-2 text-center text-sm font-bold leading-tight text-cream"
             >
               <span className="inline-flex items-center gap-1.5">
                 <Phone className="h-5 w-5 shrink-0" aria-hidden="true" />
@@ -81,14 +81,14 @@ export function MobileQuoteBar() {
           <div className="grid grid-cols-2 gap-2 p-2">
             <a
               href={PHONE_TEL_HREF}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-slate-800 px-3 py-3 text-base font-bold text-white"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-forest bg-cream px-3 py-3 text-base font-bold text-forest"
             >
               <Phone className="h-5 w-5 shrink-0" aria-hidden="true" />
               Call
             </a>
             <a
               href={PHONE_SMS_HREF}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-green-800 px-3 py-3 text-base font-bold text-white"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-ember px-3 py-3 text-base font-bold text-white"
             >
               <MessageSquare className="h-5 w-5 shrink-0" aria-hidden="true" />
               Text a photo

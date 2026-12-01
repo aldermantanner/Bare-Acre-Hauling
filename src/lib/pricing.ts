@@ -19,9 +19,6 @@ export const VOLUME_PRICING: Record<JunkVolume, VolumePrice> = {
   '7-9': { min: 625, max: 750, label: '7-15 yards', detail: 'Full load' },
 };
 
-/** Booking form "Cleanout special / Full load". */
-export const CLEANOUT_SPECIAL_PRICE = 799;
-
 export const SINGLE_ITEM_FROM = 150;
 
 /** 7 ft × 14 ft bed × 4 ft sides, in cubic yards. */

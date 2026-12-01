@@ -4,7 +4,6 @@ import { FAQ } from '../components/FAQ';
 import { FAQSchema } from '../components/FAQSchema';
 import { SEOHead } from '../components/SEOHead';
 import { ServiceSchema } from '../components/ServiceSchema';
-import { ReviewSchema } from '../components/ReviewSchema';
 import { BreadcrumbSchema } from '../components/BreadcrumbSchema';
 import { Photo } from '../components/Photo';
 import { BeforeAfterSlider } from '../components/home/BeforeAfterSlider';
@@ -12,7 +11,7 @@ import { Hero } from '../components/home/Hero';
 import { HowItWorks } from '../components/home/HowItWorks';
 import { LoadBuilder } from '../components/home/LoadBuilder';
 import { DISCOUNT_NOTE, ESTIMATE_APPROVAL_NOTE, BALLPARK_NOTE, GOOGLE_REVIEW_URL, JOBBER_REQUEST_URL, PHONE_DISPLAY } from '../lib/contact';
-import { CLEANOUT_SPECIAL_PRICE, SINGLE_ITEM_FROM, VOLUME_PRICING } from '../lib/pricing';
+import { SINGLE_ITEM_FROM, VOLUME_PRICING } from '../lib/pricing';
 import { TOWN_GROUPS, TOWN_PAGES, townPath } from '../data/towns';
 
 const EXAMPLE_SMS_HREF = `sms:5038743705?&body=${encodeURIComponent("Hi, I've got an old couch and 6 bags of yard debris in Canby, here's a pic")}`;
@@ -38,7 +37,6 @@ export function HomePage() {
       />
       <FAQSchema />
       <ServiceSchema />
-      <ReviewSchema />
       <BreadcrumbSchema />
 
       <Hero />
@@ -158,7 +156,7 @@ export function HomePage() {
                   <td className="py-3">from ${SINGLE_ITEM_FROM}</td>
                 </tr>
                 {VOLUME_ROWS.map((row) => (
-                  <tr key={row.label} className="border-b border-forest/15">
+                  <tr key={row.label} className="border-b border-forest/15 last:border-0">
                     <th scope="row" className="py-3 pr-4 font-semibold">
                       {row.label}
                       <span className="mt-0.5 block text-sm font-normal text-[#5C564C]">{row.detail}</span>
@@ -166,13 +164,6 @@ export function HomePage() {
                     <td className="py-3 align-top">from ${row.min}</td>
                   </tr>
                 ))}
-                <tr>
-                  <th scope="row" className="py-3 pr-4 font-semibold">
-                    Cleanout special
-                    <span className="mt-0.5 block text-sm font-normal text-[#5C564C]">Full load</span>
-                  </th>
-                  <td className="py-3 align-top">${CLEANOUT_SPECIAL_PRICE}</td>
-                </tr>
               </tbody>
             </table>
             <p className="mt-4 text-sm leading-relaxed text-[#3c3832]">{BALLPARK_NOTE} {ESTIMATE_APPROVAL_NOTE}</p>
@@ -189,16 +180,16 @@ export function HomePage() {
               All service areas
             </Link>
           </div>
-          <div className="mt-8 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 space-y-8">
             {TOWN_GROUPS.map((group) => (
               <div key={group.id}>
                 <h3 className="text-sm font-semibold text-[#5C564C]">{group.title}</h3>
-                <ul className="mt-2">
+                <ul className="mt-2 grid grid-cols-2 gap-x-4 lg:grid-cols-4">
                   {TOWN_PAGES.filter((town) => town.group === group.id).map((town) => (
                     <li key={town.slug}>
                       <Link
                         to={townPath(town.slug)}
-                        className="flex min-h-11 items-center text-lg font-semibold text-forest hover:text-ember-deep"
+                        className="flex min-h-11 items-center text-base font-semibold text-forest hover:text-ember-deep"
                       >
                         {town.city}
                       </Link>

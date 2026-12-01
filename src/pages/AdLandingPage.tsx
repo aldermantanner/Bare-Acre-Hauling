@@ -101,7 +101,7 @@ export function AdLandingPage() {
         <p className="mx-auto mt-2 max-w-3xl text-center text-sm text-[#5C564C]">{AFTER_HOURS_NOTE}</p>
       </section>
 
-      <CustomerReviews heading="From a customer in Molalla">
+      <CustomerReviews>
         <AdLandingActions tone="on-light" />
       </CustomerReviews>
 

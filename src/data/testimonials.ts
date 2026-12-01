@@ -6,15 +6,5 @@ export interface Testimonial {
   service_label: string;
 }
 
-// Real customer reviews only. Add new ones here (no database needed).
-// The Supabase "testimonials" table is no longer used.
-export const TESTIMONIALS: Testimonial[] = [
-  {
-    id: 'alex-m',
-    customer_name: 'Alex M., Molalla OR',
-    rating: 5,
-    review_text:
-      'Quick, efficient service made junk removal easy. Their top-notch customer service is highly recommended!',
-    service_label: 'Junk Removal',
-  },
-];
+/** No published review quotes. The site links out to Google instead. */
+export const TESTIMONIALS: Testimonial[] = [];
