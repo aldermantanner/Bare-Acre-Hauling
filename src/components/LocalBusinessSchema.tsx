@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { TOWN_PAGES } from '../data/towns';
+import { FACEBOOK_URL, GOOGLE_PROFILE_URL, TIKTOK_URL } from '../lib/contact';
 import { SINGLE_ITEM_FROM } from '../lib/pricing';
 
 export function LocalBusinessSchema({ closes = '19:00' }: { closes?: string }) {
@@ -36,7 +37,9 @@ export function LocalBusinessSchema({ closes = '19:00' }: { closes?: string }) {
         "closes": closes
       },
       "sameAs": [
-        "https://www.facebook.com/bareacrehauling"
+        FACEBOOK_URL,
+        TIKTOK_URL,
+        GOOGLE_PROFILE_URL
       ],
       "contactPoint": {
         "@type": "ContactPoint",

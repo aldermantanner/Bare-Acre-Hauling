@@ -41,6 +41,10 @@ const VOLUME_MAX_YARDS: Record<JunkVolume, number> = {
   '7-9': 15,
 };
 
+export function formatPriceRange(row: VolumePrice): string {
+  return `$${row.min}–$${row.max}`;
+}
+
 export function estimateForYards(yards: number): (VolumePrice & { volume: JunkVolume }) | null {
   if (yards <= 0) return null;
   for (const volume of VOLUME_ORDER) {

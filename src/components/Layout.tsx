@@ -4,7 +4,7 @@ import { Phone, Menu, X, Facebook, MessageSquare } from 'lucide-react';
 import { Logo } from './Logo';
 import { LocalBusinessSchema } from './LocalBusinessSchema';
 import { HoursNote } from './HoursNote';
-import { GOOGLE_REVIEW_URL, JOBBER_CLIENT_LOGIN_URL, JOBBER_REQUEST_URL, PHONE_DISPLAY, PHONE_SMS_HREF, PHONE_TEL_HREF } from '../lib/contact';
+import { FACEBOOK_URL, GOOGLE_REVIEW_URL, JOBBER_CLIENT_LOGIN_URL, JOBBER_REQUEST_URL, PHONE_DISPLAY, PHONE_SMS_HREF, PHONE_TEL_HREF, TIKTOK_URL } from '../lib/contact';
 import { isPremiumPath } from '../lib/paths';
 import { SiteHeader } from './premium/SiteHeader';
 
@@ -244,7 +244,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
           <div className="flex items-center justify-center gap-6 mb-6">
             <a
-              href="https://www.facebook.com/bareacrehauling"
+              href={FACEBOOK_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center gap-2 text-gray-400 transition-colors hover:text-white"
@@ -254,7 +254,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <span className="text-sm">Facebook</span>
             </a>
             <a
-              href="https://www.tiktok.com/@bareacrehauling"
+              href={TIKTOK_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center gap-2 text-gray-400 transition-colors hover:text-white"

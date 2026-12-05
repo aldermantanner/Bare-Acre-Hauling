@@ -152,10 +152,10 @@ export const TOWN_PAGES: TownPage[] = [
     nearby: ['junk-removal-mulino', 'junk-removal-beavercreek', 'junk-removal-canby'],
     title: 'Junk Removal in Molalla, OR | Bare Acre Hauling',
     description:
-      'Veteran-owned junk removal based in Molalla, OR. Garage cleanouts, yard debris, rural property cleanups, and estate cleanouts. Jobs start at $155. Text a photo to 503-874-3705.',
+      'Junk removal in Molalla, OR. Furniture, appliances, yard debris, and garage cleanouts. Jobs start at $155. Text a photo.',
     h1: 'Junk Removal in Molalla, OR',
     lead:
-      'This is home. Downtown is a few minutes from the shop. OR-213 runs north toward Mulino, and OR-211 heads east and west. We do garage cleanouts, furniture and appliances, yard debris, and cleanups on the acreage outside town.',
+      'This is home. Downtown is a few minutes away. OR-213 runs north toward Mulino, and OR-211 heads east and west. We do garage cleanouts, furniture and appliances, yard debris, and cleanups on the acreage outside town.',
     detail:
       'Out by the Molalla River, the pile is often behind a shop or along a fence line. Text a photo and we\'ll send a price.',
     hero: OWNER_CUSTOMER,
@@ -169,7 +169,7 @@ export const TOWN_PAGES: TownPage[] = [
     nearby: ['junk-removal-molalla', 'junk-removal-beavercreek', 'junk-removal-oregon-city'],
     title: 'Junk Removal in Mulino, OR | Bare Acre Hauling',
     description:
-      'Junk removal in Mulino, OR from a crew based a few miles south in Molalla. Rural property cleanups, garage cleanouts, and yard debris. Jobs start at $155.',
+      'Junk removal in Mulino, OR. Furniture, appliances, yard debris, and garage cleanouts. Jobs start at $155. Text a photo.',
     h1: 'Junk Removal in Mulino, OR',
     lead:
       'Mulino is the next stop north of Molalla on OR-213, a short drive before the highway keeps going toward Oregon City. Houses sit on bigger lots, with small acreage mixed in.',
@@ -186,7 +186,7 @@ export const TOWN_PAGES: TownPage[] = [
     nearby: ['junk-removal-oregon-city', 'junk-removal-estacada', 'junk-removal-molalla'],
     title: 'Junk Removal in Beavercreek, OR | Bare Acre Hauling',
     description:
-      'Junk removal for Beavercreek, OR. Bare Acre Hauling is based in Molalla and hauls yard debris, garage cleanouts, and rural property junk. Jobs start at $155.',
+      'Junk removal in Beavercreek, OR. Furniture, appliances, yard debris, and garage cleanouts. Jobs start at $155. Text a photo.',
     h1: 'Junk Removal in Beavercreek, OR',
     lead:
       'Beavercreek is northeast of Molalla, along Beavercreek Road between Oregon City and the road out to Estacada. The places are spread out.',
@@ -203,7 +203,7 @@ export const TOWN_PAGES: TownPage[] = [
     nearby: ['junk-removal-molalla', 'junk-removal-hubbard', 'junk-removal-aurora'],
     title: 'Junk Removal in Canby, OR | Bare Acre Hauling',
     description:
-      'Veteran-owned junk removal for Canby, OR, based in Molalla. Garage cleanouts, furniture, appliances, yard debris, and estate cleanouts. Jobs start at $155. Text a photo to 503-874-3705.',
+      'Junk removal in Canby, OR. Furniture, appliances, yard debris, and garage cleanouts. Jobs start at $155. Text a photo.',
     h1: 'Junk Removal in Canby, OR',
     lead:
       'Canby is just north of us, on the 99E side of Clackamas County, between Molalla and Oregon City. Neighborhoods and acreage both.',
@@ -220,7 +220,7 @@ export const TOWN_PAGES: TownPage[] = [
     nearby: ['junk-removal-gladstone', 'junk-removal-west-linn', 'junk-removal-beavercreek'],
     title: 'Junk Removal in Oregon City, OR | Bare Acre Hauling',
     description:
-      'Junk removal in Oregon City from a Molalla-based, veteran-owned crew. Appliances, furniture, garage cleanouts, yard debris, and estate cleanouts. Jobs start at $155.',
+      'Junk removal in Oregon City, OR. Furniture, appliances, yard debris, and garage cleanouts. Jobs start at $155. Text a photo.',
     h1: 'Junk Removal in Oregon City, OR',
     lead:
       'Oregon City is north of Molalla on OR-213, where the Willamette runs and the neighborhoods climb the hill above the river. Older streets near downtown, and houses farther out.',
@@ -237,7 +237,7 @@ export const TOWN_PAGES: TownPage[] = [
     nearby: ['junk-removal-oregon-city', 'junk-removal-milwaukie', 'junk-removal-west-linn'],
     title: 'Junk Removal in Gladstone, OR | Bare Acre Hauling',
     description:
-      'Junk removal in Gladstone, OR by Bare Acre Hauling in Molalla. Garage cleanouts, appliances, furniture, and small estate cleanouts. Jobs start at $155.',
+      'Junk removal in Gladstone, OR. Furniture, appliances, yard debris, and garage cleanouts. Jobs start at $155. Text a photo.',
     h1: 'Junk Removal in Gladstone, OR',
     lead:
       'Gladstone sits between Oregon City and Milwaukie, where the Clackamas River meets the Willamette. From Molalla it is OR-213 to Oregon City, then a few more minutes.',
@@ -254,7 +254,7 @@ export const TOWN_PAGES: TownPage[] = [
     nearby: ['junk-removal-gladstone', 'junk-removal-happy-valley', 'junk-removal-lake-oswego'],
     title: 'Junk Removal in Milwaukie, OR | Bare Acre Hauling',
     description:
-      'Junk removal in Milwaukie, OR from a Molalla-based crew. Furniture, appliances, garage cleanouts, and move-outs. Jobs start at $155. You approve the price before we load.',
+      'Junk removal in Milwaukie, OR. Furniture, appliances, yard debris, and garage cleanouts. Jobs start at $155. Text a photo.',
     h1: 'Junk Removal in Milwaukie, OR',
     lead:
       'Milwaukie is up 99E, with downtown by the Willamette and neighborhoods toward OR-224. From Molalla we come up OR-213, through Oregon City, and on past Gladstone.',
@@ -271,10 +271,10 @@ export const TOWN_PAGES: TownPage[] = [
     nearby: ['junk-removal-mt-angel', 'junk-removal-molalla', 'junk-removal-salem'],
     title: 'Junk Removal in Silverton, OR | Bare Acre Hauling',
     description:
-      'Junk removal in Silverton, OR. Bare Acre Hauling drives down OR-213 from Molalla for garage cleanouts, furniture, appliances, yard debris, and estate cleanouts. Jobs start at $155.',
+      'Junk removal in Silverton, OR. Furniture, appliances, yard debris, and garage cleanouts. Jobs start at $155. Text a photo.',
     h1: 'Junk Removal in Silverton, OR',
     lead:
-      'Silverton is south of Molalla on OR-213, about twenty minutes from the shop. Older downtown, and houses out toward the Oregon Garden side of town.',
+      'Silverton is south of Molalla on OR-213, about twenty minutes south of Molalla. Older downtown, and houses out toward the Oregon Garden side of town.',
     detail:
       'Garage cleanouts, furniture, appliances, yard debris, and estate cleanouts. From Mt. Angel over to Silverton is an easy loop for us. Text a photo and we\'ll price the job.',
     hero: WOODED,
@@ -288,7 +288,7 @@ export const TOWN_PAGES: TownPage[] = [
     nearby: ['junk-removal-silverton', 'junk-removal-woodburn', 'junk-removal-hubbard'],
     title: 'Junk Removal in Mt. Angel, OR | Bare Acre Hauling',
     description:
-      'Junk removal in Mt. Angel, OR from Bare Acre Hauling in Molalla. House and garage cleanouts, furniture, and yard debris. Jobs start at $155.',
+      'Junk removal in Mt. Angel, OR. Furniture, appliances, yard debris, and garage cleanouts. Jobs start at $155. Text a photo.',
     h1: 'Junk Removal in Mt. Angel, OR',
     lead:
       'Mt. Angel is west of Silverton on OR-214, between Silverton and Woodburn. The abbey sits on the hill above a small downtown. From Molalla we take OR-213 south and cut over.',
@@ -305,10 +305,10 @@ export const TOWN_PAGES: TownPage[] = [
     nearby: ['junk-removal-hubbard', 'junk-removal-molalla', 'junk-removal-mt-angel'],
     title: 'Junk Removal in Woodburn, OR | Bare Acre Hauling',
     description:
-      'Junk removal in Woodburn, OR. Veteran-owned Bare Acre Hauling comes west on OR-211 from Molalla for furniture, appliances, garage cleanouts, and move-outs. Jobs start at $155.',
+      'Junk removal in Woodburn, OR. Furniture, appliances, yard debris, and garage cleanouts. Jobs start at $155. Text a photo.',
     h1: 'Junk Removal in Woodburn, OR',
     lead:
-      'Woodburn is west of Molalla, where OR-211 meets I-5. About twenty minutes from the shop. Downtown, 99E, and the neighborhoods around the outlet shops.',
+      'Woodburn is west of Molalla, where OR-211 meets I-5. About twenty minutes west of Molalla. Downtown, 99E, and the neighborhoods around the outlet shops.',
     detail:
       'House garages, rental move-outs, furniture and appliances by the driveway, and estate cleanouts when an older house turns over. Text a photo so we can see the pile.',
     hero: OWNER_CUSTOMER,
@@ -322,7 +322,7 @@ export const TOWN_PAGES: TownPage[] = [
     nearby: ['junk-removal-woodburn', 'junk-removal-aurora', 'junk-removal-canby'],
     title: 'Junk Removal in Hubbard, OR | Bare Acre Hauling',
     description:
-      'Junk removal in Hubbard, OR by a Molalla-based crew. Garage cleanouts, appliances, and yard debris along 99E. Jobs start at $155. You approve the price before we load.',
+      'Junk removal in Hubbard, OR. Furniture, appliances, yard debris, and garage cleanouts. Jobs start at $155. Text a photo.',
     h1: 'Junk Removal in Hubbard, OR',
     lead:
       'Hubbard is a small town on 99E, south of Aurora and north of Woodburn. From Molalla we take OR-211 west, then a short hop up the highway.',
@@ -339,7 +339,7 @@ export const TOWN_PAGES: TownPage[] = [
     nearby: ['junk-removal-hubbard', 'junk-removal-canby', 'junk-removal-wilsonville'],
     title: 'Junk Removal in Aurora, OR | Bare Acre Hauling',
     description:
-      'Junk removal in Aurora, OR from Bare Acre Hauling in Molalla. Estate cleanouts, furniture, garage loads, and yard debris. Jobs start at $155.',
+      'Junk removal in Aurora, OR. Furniture, appliances, yard debris, and garage cleanouts. Jobs start at $155. Text a photo.',
     h1: 'Junk Removal in Aurora, OR',
     lead:
       'Aurora sits on 99E, north of Hubbard and south of Canby. The old downtown has colony-era houses and antique shops along the highway, with homes on the streets behind them. From Molalla we come across to 99E.',
@@ -356,7 +356,7 @@ export const TOWN_PAGES: TownPage[] = [
     nearby: ['junk-removal-keizer', 'junk-removal-silverton', 'junk-removal-woodburn'],
     title: 'Junk Removal in Salem, OR | Bare Acre Hauling',
     description:
-      'Junk removal in Salem, OR from Bare Acre Hauling in Molalla. Furniture, appliances, garage cleanouts, yard debris, and estate cleanouts. Jobs start at $155. You approve the price before we load.',
+      'Junk removal in Salem, OR. Furniture, appliances, yard debris, and garage cleanouts. Jobs start at $155. Text a photo.',
     h1: 'Junk Removal in Salem, OR',
     lead:
       'Salem is the state capital, southwest of Molalla in Marion County. Downtown streets, then neighborhoods spread out from there.',
@@ -373,7 +373,7 @@ export const TOWN_PAGES: TownPage[] = [
     nearby: ['junk-removal-salem', 'junk-removal-woodburn', 'junk-removal-silverton'],
     title: 'Junk Removal in Keizer, OR | Bare Acre Hauling',
     description:
-      'Veteran-owned junk removal for Keizer, OR. Bare Acre Hauling is based in Molalla and hauls furniture, appliances, garage cleanouts, yard debris, and estate cleanouts. Jobs start at $155.',
+      'Junk removal in Keizer, OR. Furniture, appliances, yard debris, and garage cleanouts. Jobs start at $155. Text a photo.',
     h1: 'Junk Removal in Keizer, OR',
     lead:
       'Keizer is just north of Salem, on the Marion County side of the Willamette and west of Molalla. Mostly houses.',
@@ -390,10 +390,10 @@ export const TOWN_PAGES: TownPage[] = [
     nearby: ['junk-removal-sandy', 'junk-removal-beavercreek', 'junk-removal-molalla'],
     title: 'Junk Removal in Estacada, OR | Bare Acre Hauling',
     description:
-      'Junk removal in Estacada, OR. Bare Acre Hauling drives east from Molalla on OR-211 for garage cleanouts, yard debris, and rural property cleanups. Jobs start at $155.',
+      'Junk removal in Estacada, OR. Furniture, appliances, yard debris, and garage cleanouts. Jobs start at $155. Text a photo.',
     h1: 'Junk Removal in Estacada, OR',
     lead:
-      'Estacada is east of Molalla. OR-211 heads toward the Clackamas River, and OR-224 brings you into town. About half an hour from the shop. Downtown is small, with acreage and houses set back off the road on the way in.',
+      'Estacada is east of Molalla. OR-211 heads toward the Clackamas River, and OR-224 brings you into town. About half an hour east of Molalla. Downtown is small, with acreage and houses set back off the road on the way in.',
     detail:
       'Garage cleanouts, yard debris, and junk from shops and outbuildings. Estate cleanouts too, when a house in town is being cleared. Text a photo and we\'ll set the price.',
     hero: UNLOADING_WOOD,
@@ -407,7 +407,7 @@ export const TOWN_PAGES: TownPage[] = [
     nearby: ['junk-removal-estacada', 'junk-removal-happy-valley', 'junk-removal-molalla'],
     title: 'Junk Removal in Sandy, OR | Bare Acre Hauling',
     description:
-      'Junk removal in Sandy, OR from Molalla. Furniture, appliances, garage cleanouts, and yard debris up OR-211 to US-26. Jobs start at $155.',
+      'Junk removal in Sandy, OR. Furniture, appliances, yard debris, and garage cleanouts. Jobs start at $155. Text a photo.',
     h1: 'Junk Removal in Sandy, OR',
     lead:
       'Sandy is where OR-211 from Molalla meets US-26, at the start of the Mount Hood highway. We cover downtown and the streets off the highway.',
@@ -424,7 +424,7 @@ export const TOWN_PAGES: TownPage[] = [
     nearby: ['junk-removal-tualatin', 'junk-removal-canby', 'junk-removal-west-linn'],
     title: 'Junk Removal in Wilsonville, OR | Bare Acre Hauling',
     description:
-      'Junk removal in Wilsonville, OR. A Molalla-based, veteran-owned crew hauls furniture, appliances, and garage cleanouts. Jobs start at $155. You approve the price before we load.',
+      'Junk removal in Wilsonville, OR. Furniture, appliances, yard debris, and garage cleanouts. Jobs start at $155. Text a photo.',
     h1: 'Junk Removal in Wilsonville, OR',
     lead:
       'Wilsonville is north of Canby, where I-5 crosses the Willamette. Villebois is on the west side, older streets are closer to the river, and Wilsonville Road is the commercial strip. From Molalla we come up through Canby, about half an hour.',
@@ -441,7 +441,7 @@ export const TOWN_PAGES: TownPage[] = [
     nearby: ['junk-removal-oregon-city', 'junk-removal-lake-oswego', 'junk-removal-wilsonville'],
     title: 'Junk Removal in West Linn, OR | Bare Acre Hauling',
     description:
-      'Junk removal in West Linn, OR from Bare Acre Hauling in Molalla. Garage cleanouts, furniture, appliances, and yard debris. Jobs start at $155.',
+      'Junk removal in West Linn, OR. Furniture, appliances, yard debris, and garage cleanouts. Jobs start at $155. Text a photo.',
     h1: 'Junk Removal in West Linn, OR',
     lead:
       'West Linn is north of Oregon City along the Willamette. Bolton and the Willamette neighborhood are down by the river, and houses climb toward I-205 and OR-43. From Molalla it is OR-213 through Oregon City, about half an hour.',
@@ -458,7 +458,7 @@ export const TOWN_PAGES: TownPage[] = [
     nearby: ['junk-removal-milwaukie', 'junk-removal-sandy', 'junk-removal-west-linn'],
     title: 'Junk Removal in Happy Valley, OR | Bare Acre Hauling',
     description:
-      'Junk removal in Happy Valley, OR. Bare Acre Hauling comes north from Molalla for garage cleanouts, furniture, appliances, and yard debris. Jobs start at $155.',
+      'Junk removal in Happy Valley, OR. Furniture, appliances, yard debris, and garage cleanouts. Jobs start at $155. Text a photo.',
     h1: 'Junk Removal in Happy Valley, OR',
     lead:
       'Happy Valley is east of I-205, in the newer subdivisions off Sunnyside Road and 172nd, uphill from Clackamas. From Molalla we drive north, then east of Oregon City.',
@@ -475,7 +475,7 @@ export const TOWN_PAGES: TownPage[] = [
     nearby: ['junk-removal-wilsonville', 'junk-removal-lake-oswego', 'junk-removal-newberg'],
     title: 'Junk Removal in Tualatin, OR | Bare Acre Hauling',
     description:
-      'Junk removal in Tualatin, OR from a veteran-owned crew in Molalla. Furniture, appliances, garage cleanouts, and move-outs. Jobs start at $155.',
+      'Junk removal in Tualatin, OR. Furniture, appliances, yard debris, and garage cleanouts. Jobs start at $155. Text a photo.',
     h1: 'Junk Removal in Tualatin, OR',
     lead:
       'Tualatin is northwest of Molalla on the I-5 side, past Wilsonville. Tualatin-Sherwood Road and the downtown blocks by the Tualatin River.',
@@ -492,7 +492,7 @@ export const TOWN_PAGES: TownPage[] = [
     nearby: ['junk-removal-west-linn', 'junk-removal-tualatin', 'junk-removal-milwaukie'],
     title: 'Junk Removal in Lake Oswego, OR | Bare Acre Hauling',
     description:
-      'Junk removal in Lake Oswego, OR. Bare Acre Hauling is based in Molalla and hauls furniture, appliances, garage cleanouts, and estate cleanouts. Jobs start at $155.',
+      'Junk removal in Lake Oswego, OR. Furniture, appliances, yard debris, and garage cleanouts. Jobs start at $155. Text a photo.',
     h1: 'Junk Removal in Lake Oswego, OR',
     lead:
       'Lake Oswego is northwest of Molalla. OR-43 runs along the Willamette, downtown sits by the lake, and Mountain Park is up the hill. We come up past West Linn.',
@@ -509,7 +509,7 @@ export const TOWN_PAGES: TownPage[] = [
     nearby: ['junk-removal-woodburn', 'junk-removal-wilsonville', 'junk-removal-tigard'],
     title: 'Junk Removal in Newberg, OR | Bare Acre Hauling',
     description:
-      'Junk removal in Newberg, OR from Molalla. Furniture, appliances, garage cleanouts, yard debris, and estate cleanouts across the river on 99W. Jobs start at $155.',
+      'Junk removal in Newberg, OR. Furniture, appliances, yard debris, and garage cleanouts. Jobs start at $155. Text a photo.',
     h1: 'Junk Removal in Newberg, OR',
     lead:
       'Newberg is west of the Willamette in Yamhill County, on OR-99W. Downtown, and the streets up the hill toward George Fox. From Molalla we head west toward Woodburn and across, or up through Wilsonville.',
@@ -526,7 +526,7 @@ export const TOWN_PAGES: TownPage[] = [
     nearby: ['junk-removal-tualatin', 'junk-removal-newberg', 'junk-removal-wilsonville'],
     title: 'Junk Removal in Tigard, OR | Bare Acre Hauling',
     description:
-      'Junk removal in Tigard, OR from a Molalla-based, veteran-owned crew. Furniture, appliances, garage cleanouts, and yard debris. Jobs start at $155. You approve the price before we load.',
+      'Junk removal in Tigard, OR. Furniture, appliances, yard debris, and garage cleanouts. Jobs start at $155. Text a photo.',
     h1: 'Junk Removal in Tigard, OR',
     lead:
       'Tigard is west of Tualatin, on the Washington County side of the Willamette. From Molalla we come up through Wilsonville and Tualatin.',

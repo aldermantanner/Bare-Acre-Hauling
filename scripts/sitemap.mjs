@@ -1,0 +1,54 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const origin = 'https://bareacrehauling.com';
+const towns = [
+  ...fs.readFileSync(path.join(root, 'src/data/towns.ts'), 'utf8').matchAll(/slug: '([^']+)'/g),
+].map((match) => match[1]);
+
+const pages = [
+  { path: '/', changefreq: 'weekly', priority: '1.0' },
+  { path: '/pricing/', changefreq: 'weekly', priority: '0.8' },
+  { path: '/booking/', changefreq: 'weekly', priority: '0.9' },
+  { path: '/service-areas/', changefreq: 'monthly', priority: '0.8' },
+  { path: '/yard-debris/', changefreq: 'monthly', priority: '0.8' },
+  ...towns.map((slug) => ({ path: `/${slug}/`, changefreq: 'monthly', priority: '0.7' })),
+  { path: '/privacypolicy/', changefreq: 'yearly', priority: '0.3' },
+  { path: '/termsandconditions/', changefreq: 'yearly', priority: '0.3' },
+];
+
+const lastmod = new Date().toISOString().slice(0, 10);
+const body = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...pages.map((page) => {
+    const loc = page.path === '/' ? `${origin}/` : `${origin}${page.path}`;
+    return [
+      '  <url>',
+      `    <loc>${loc}</loc>`,
+      `    <lastmod>${lastmod}</lastmod>`,
+      `    <changefreq>${page.changefreq}</changefreq>`,
+      `    <priority>${page.priority}</priority>`,
+      '  </url>',
+    ].join('\n');
+  }),
+  '</urlset>',
+  '',
+].join('\n');
+
+for (const file of ['public/sitemap.xml', 'sitemap.xml']) {
+  fs.writeFileSync(path.join(root, file), body);
+}
+
+const expected = 5 + towns.length;
+if (towns.length !== 23) {
+  console.error(`Expected 23 town pages, found ${towns.length}`);
+  process.exit(1);
+}
+if (!towns.includes('junk-removal-tigard')) {
+  console.error('Sitemap is missing junk-removal-tigard');
+  process.exit(1);
+}
+console.log(`Wrote sitemap with ${expected + 2} URLs, lastmod ${lastmod}`);

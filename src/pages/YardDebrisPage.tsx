@@ -2,7 +2,7 @@ import { SEOHead } from '../components/SEOHead';
 import { AdLandingActions, AdLandingShell, CustomerReviews } from '../components/AdLandingChrome';
 import { Photo } from '../components/Photo';
 import { YardCleanupPhotos } from '../components/YardCleanupPhotos';
-import { AFTER_HOURS_NOTE, HOURS_LINE, PHONE_DISPLAY } from '../lib/contact';
+import { AFTER_HOURS_NOTE, HOURS_LINE } from '../lib/contact';
 
 const HAUL_ITEMS = [
   { title: 'Brush', text: 'Shrubs, hedge trimmings, and brush piles from the yard.' },
@@ -57,7 +57,7 @@ export function YardDebrisPage() {
       seo={
         <SEOHead
           title="Yard debris removal in Clackamas County | Bare Acre Hauling"
-          description={`Yard debris removal in Clackamas County. Brush, branches, leaves, green waste, and yard cleanouts. Veteran-owned in Molalla. Starting at $155. Text a photo or call ${PHONE_DISPLAY}. You approve the price before anything is loaded.`}
+          description="Yard debris removal in Clackamas County. Brush, branches, and yard cleanouts from Molalla. Jobs start at $155. Text a photo."
           keywords="yard debris removal, yard debris removal Clackamas County, brush removal, branch hauling, leaf cleanup, green waste removal, yard cleanout Molalla, Bare Acre Hauling"
           canonical="https://bareacrehauling.com/yard-debris"
         />

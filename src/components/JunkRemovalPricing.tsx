@@ -10,7 +10,7 @@ import {
   PHONE_TEL_HREF,
   photoQuoteSmsHref,
 } from '../lib/contact';
-import { SINGLE_ITEM_FROM } from '../lib/pricing';
+import { formatPriceRange, SINGLE_ITEM_FROM, VOLUME_PRICING, type JunkVolume } from '../lib/pricing';
 
 type LoadChoice = {
   id: string;
@@ -124,6 +124,29 @@ export function JunkRemovalPricing({ compact = false }: { compact?: boolean }) {
         </h2>
         <p className="mt-3 text-2xl font-semibold text-ink">Single items from ${SINGLE_ITEM_FROM}</p>
         <p className="mt-1 text-base text-[#5C564C]">Text a photo for your exact price.</p>
+        <table className="mt-6 w-full border-collapse text-left">
+          <caption className="sr-only">Junk removal price ranges</caption>
+          <thead>
+            <tr className="border-b-2 border-forest text-sm font-semibold text-forest">
+              <th scope="col" className="py-3 pr-4 font-semibold">Load</th>
+              <th scope="col" className="py-3 font-semibold">Estimate</th>
+            </tr>
+          </thead>
+          <tbody>
+            {(Object.keys(VOLUME_PRICING) as JunkVolume[]).map((key) => {
+              const row = VOLUME_PRICING[key];
+              return (
+                <tr key={key} className="border-b border-forest/15 last:border-0">
+                  <th scope="row" className="py-3 pr-4 font-semibold">
+                    {row.label}
+                    <span className="mt-0.5 block text-sm font-normal text-[#5C564C]">{row.detail}</span>
+                  </th>
+                  <td className="py-3 align-top">{formatPriceRange(row)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
 
         <div className="mt-5">
           {!compact && (

@@ -79,10 +79,10 @@ function App() {
           <GoogleAdsCallTracking />
           <Suspense fallback={<LoadingFallback />}>
             <Routes>
-              <Route path="/ad" element={<AdCampaignPage />} />
+              <Route path="/ad" element={<Layout><AdCampaignPage /></Layout>} />
               <Route path="/ad-landing" element={<AdLandingPage />} />
               <Route path="/yard-debris" element={<YardDebrisPage />} />
-              <Route path="/success" element={<PaymentSuccessPage />} />
+              <Route path="/success" element={<Layout><PaymentSuccessPage /></Layout>} />
               <Route path="/" element={<Layout><HomePage /></Layout>} />
               <Route path="/booking" element={<Layout><BookingPage /></Layout>} />
               <Route path="/pricing" element={<Layout><PricingPage /></Layout>} />
