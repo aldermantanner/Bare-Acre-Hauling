@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { canonicalUrl } from '../lib/paths';
 
 const SHARE_IMAGE = 'https://bareacrehauling.com/og-image.jpg';
 const SHARE_IMAGE_ALT = 'Bare Acre Hauling logo for junk removal, debris removal, and demolition';
@@ -13,6 +14,7 @@ interface SEOHeadProps {
   ogImage?: string;
   ogImageAlt?: string;
   canonical?: string;
+  robots?: string;
 }
 
 export function SEOHead({
@@ -22,10 +24,10 @@ export function SEOHead({
   ogImage = SHARE_IMAGE,
   ogImageAlt = SHARE_IMAGE_ALT,
   canonical,
+  robots,
 }: SEOHeadProps) {
   const location = useLocation();
-  const fullUrl = `https://bareacrehauling.com${location.pathname}`;
-  const canonicalUrl = canonical || fullUrl;
+  const resolvedCanonical = canonicalUrl(canonical || location.pathname);
 
   useEffect(() => {
     document.title = title;
@@ -45,7 +47,8 @@ export function SEOHead({
     updateMetaTag('keywords', keywords);
     updateMetaTag('og:title', title, true);
     updateMetaTag('og:description', description, true);
-    updateMetaTag('og:url', fullUrl, true);
+    updateMetaTag('og:url', resolvedCanonical, true);
+    if (robots) updateMetaTag('robots', robots);
     updateMetaTag('og:image', ogImage, true);
     updateMetaTag('og:image:secure_url', ogImage, true);
     updateMetaTag('og:image:type', 'image/jpeg', true);
@@ -63,8 +66,14 @@ export function SEOHead({
       canonicalLink.rel = 'canonical';
       document.head.appendChild(canonicalLink);
     }
-    canonicalLink.href = canonicalUrl;
-  }, [title, description, keywords, ogImage, ogImageAlt, fullUrl, canonicalUrl]);
+    canonicalLink.href = resolvedCanonical;
+
+    return () => {
+      if (!robots) return;
+      const meta = document.querySelector('meta[name="robots"]');
+      if (meta) meta.setAttribute('content', 'index, follow');
+    };
+  }, [title, description, keywords, ogImage, ogImageAlt, resolvedCanonical, robots]);
 
   return null;
 }

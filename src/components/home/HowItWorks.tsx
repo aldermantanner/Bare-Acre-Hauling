@@ -50,7 +50,22 @@ const STEPS = [
 export function HowItWorks() {
   const sectionRef = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const [wide, setWide] = useState(false);
+  const [wide, setWide] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches,
+  );
+
+  useEffect(() => {
+    const links = STEPS.map((step) => {
+      const link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'image';
+      link.href = step.webp;
+      link.type = 'image/webp';
+      document.head.appendChild(link);
+      return link;
+    });
+    return () => links.forEach((link) => link.remove());
+  }, []);
 
   useEffect(() => {
     const query = window.matchMedia('(min-width: 1024px)');
@@ -98,7 +113,8 @@ export function HowItWorks() {
                   objectPosition={step.objectPosition}
                   pictureClassName="mt-4 block lg:hidden"
                   className="aspect-[4/3] w-full object-cover"
-                  fetchPriority="low"
+                  loading="eager"
+                  fetchPriority="high"
                 />
               </li>
             ))}
@@ -118,7 +134,8 @@ export function HowItWorks() {
                 objectPosition={step.objectPosition}
                 pictureClassName="absolute inset-0"
                 className="h-full w-full object-cover"
-                fetchPriority="low"
+                loading="eager"
+                fetchPriority="high"
               />
             </div>
           ))}

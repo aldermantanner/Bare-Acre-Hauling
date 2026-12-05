@@ -1,36 +1,29 @@
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { SEOHead } from '../components/SEOHead';
 import { PHONE_DISPLAY, PHONE_TEL_HREF } from '../lib/contact';
 
 export function NotFoundPage() {
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = 'Page not found | Bare Acre Hauling';
-    const meta = document.createElement('meta');
-    meta.name = 'robots';
-    meta.content = 'noindex, nofollow';
-    document.head.appendChild(meta);
-    return () => {
-      document.title = previousTitle;
-      meta.remove();
-    };
-  }, []);
-
   return (
-    <div className="bg-slate-800 px-4 py-16 text-white sm:py-24">
+    <div className="bg-cream px-4 py-16 text-ink sm:py-24">
+      <SEOHead
+        title="Page not found | Bare Acre Hauling"
+        description="That page is not on the Bare Acre Hauling site. Call or text 503-874-3705 for junk removal in Molalla, OR."
+        robots="noindex, follow"
+        canonical="https://bareacrehauling.com/404/"
+      />
       <div className="mx-auto max-w-xl text-center">
-        <h1 className="text-3xl font-bold sm:text-4xl">Page not found</h1>
-        <p className="mt-4 text-lg text-slate-200">
+        <h1 className="text-4xl text-forest sm:text-5xl">Page not found</h1>
+        <p className="mt-4 text-lg text-[#3c3832]">
           That address is not a page on this site. Head home, or call us in Molalla.
         </p>
         <p className="mt-6">
-          <a href={PHONE_TEL_HREF} className="text-xl font-bold text-green-300">
+          <a href={PHONE_TEL_HREF} className="text-xl font-bold text-forest">
             {PHONE_DISPLAY}
           </a>
         </p>
         <Link
           to="/"
-          className="mt-8 inline-flex min-h-11 items-center rounded-lg bg-green-800 px-6 py-3 font-bold text-white hover:bg-green-900"
+          className="mt-8 inline-flex min-h-11 items-center bg-ember px-6 py-3 font-bold text-white hover:bg-ember-deep"
         >
           Back to home
         </Link>

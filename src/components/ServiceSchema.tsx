@@ -9,17 +9,7 @@ export function ServiceSchema() {
       "@id": "https://bareacrehauling.com/#service",
       "serviceType": "Junk Removal",
       "provider": {
-        "@type": "LocalBusiness",
-        "name": "Bare Acre Hauling",
-        "telephone": "+15038743705",
-        "email": "BareAcreHauling@outlook.com",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Molalla",
-          "addressRegion": "OR",
-          "postalCode": "97038",
-          "addressCountry": "US"
-        }
+        "@id": "https://bareacrehauling.com"
       },
       "areaServed": [
         { "@type": "City", "name": "Molalla", "containedInPlace": { "@type": "State", "name": "Oregon" } },

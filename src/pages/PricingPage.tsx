@@ -10,7 +10,7 @@ export function PricingPage() {
       <SEOHead
         title="Junk Removal Pricing | Bare Acre Hauling | Molalla, OR"
         description="Junk removal pricing for Molalla and Clackamas County, OR. Single items from $155. Text a photo for your exact price. You approve the price before we load."
-        canonical="https://www.bareacrehauling.com/pricing"
+        canonical="https://bareacrehauling.com/pricing/"
         keywords="junk removal pricing Molalla, junk removal cost Oregon, haul away pricing Clackamas County, estate cleanout cost, debris removal estimate"
       />
 

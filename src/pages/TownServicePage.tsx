@@ -5,8 +5,37 @@ import { Photo } from '../components/Photo';
 import { QuoteActions } from '../components/QuoteActions';
 import { HoursNote } from '../components/HoursNote';
 import { townBySlug, townPath, type TownPage } from '../data/towns';
-import { BUSINESS_DAYS, MINIMUM_PRICE_NOTE } from '../lib/contact';
+import { BUSINESS_DAYS, DISCOUNT_NOTE, ESTIMATE_APPROVAL_NOTE, MINIMUM_PRICE_NOTE, ONSITE_QUOTE_NOTE } from '../lib/contact';
+import { canonicalUrl } from '../lib/paths';
 import { SINGLE_ITEM_FROM } from '../lib/pricing';
+
+const HAULS = [
+  'Furniture and appliances',
+  'Yard debris',
+  'Garage and shed cleanouts',
+  'Construction debris',
+];
+
+function townFaqs(city: string) {
+  return [
+    {
+      question: `How much does junk removal in ${city} cost?`,
+      answer: `Jobs start at $155. Text a photo for a price. ${ESTIMATE_APPROVAL_NOTE}`,
+    },
+    {
+      question: `How do I get a price in ${city}?`,
+      answer: `Text a photo of what you need hauled. ${ESTIMATE_APPROVAL_NOTE}`,
+    },
+    {
+      question: `What if the ${city} job is bigger than one load?`,
+      answer: `${ONSITE_QUOTE_NOTE} ${ESTIMATE_APPROVAL_NOTE}`,
+    },
+    {
+      question: 'Who gets 10% off?',
+      answer: DISCOUNT_NOTE,
+    },
+  ];
+}
 
 function useTownSchema(town: TownPage) {
   useEffect(() => {
@@ -17,7 +46,7 @@ function useTownSchema(town: TownPage) {
       '@type': 'Service',
       name: town.h1,
       serviceType: 'Junk Removal',
-      url: `https://bareacrehauling.com/${town.slug}`,
+      url: canonicalUrl(`/${town.slug}`),
         areaServed: {
           '@type': town.placeType,
           name: town.city,
@@ -61,8 +90,27 @@ function useTownSchema(town: TownPage) {
     script.id = id;
     script.text = JSON.stringify(schema);
     document.head.appendChild(script);
+
+    const faqId = 'town-faq-schema';
+    document.getElementById(faqId)?.remove();
+    const faqSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: townFaqs(town.city).map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    };
+    const faqScript = document.createElement('script');
+    faqScript.type = 'application/ld+json';
+    faqScript.id = faqId;
+    faqScript.text = JSON.stringify(faqSchema);
+    document.head.appendChild(faqScript);
+
     return () => {
       document.getElementById(id)?.remove();
+      document.getElementById(faqId)?.remove();
     };
   }, [town]);
 }
@@ -78,7 +126,7 @@ export function TownServicePage({ town }: { town: TownPage }) {
       <SEOHead
         title={town.title}
         description={town.description}
-        canonical={`https://bareacrehauling.com/${town.slug}`}
+        canonical={canonicalUrl(`/${town.slug}`)}
         keywords={`junk removal ${town.city}, junk removal ${town.city} OR, ${town.city} junk hauling, Bare Acre Hauling`}
       />
       <article>
@@ -119,6 +167,35 @@ export function TownServicePage({ town }: { town: TownPage }) {
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,40rem)_16rem] lg:py-16">
           <div>
             <p className="text-lg leading-relaxed text-[#3c3832]">{town.detail}</p>
+            <h2 className="mt-10 text-3xl text-forest">What we haul in {town.city}</h2>
+            <ul className="mt-4 border-t border-forest/15">
+              {HAULS.map((item) => (
+                <li key={item} className="border-b border-forest/15 py-3 font-semibold text-ink">
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <figure className="mt-8">
+              <img
+                src="/work/yard-cleanup-before-600.webp"
+                alt="Pile of yard debris and scrap wood in front of a white truck and dump trailer"
+                width={600}
+                height={800}
+                className="w-full max-w-md"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption className="mt-2 text-sm text-[#5C564C]">Yard debris and scrap wood</figcaption>
+            </figure>
+            <h2 className="mt-10 text-3xl text-forest">Questions about {town.city}</h2>
+            <div className="mt-4 border-t border-forest/15">
+              {townFaqs(town.city).map((item) => (
+                <details key={item.question} className="border-b border-forest/15 py-3">
+                  <summary className="cursor-pointer text-lg font-semibold text-ink">{item.question}</summary>
+                  <p className="mt-2 text-[#3c3832]">{item.answer}</p>
+                </details>
+              ))}
+            </div>
             {town.slug === 'junk-removal-molalla' && (
               <figure className="mt-8">
                 <img

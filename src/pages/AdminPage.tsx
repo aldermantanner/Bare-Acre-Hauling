@@ -5,6 +5,7 @@ import { AdminLeads } from '../components/AdminLeads';
 import { AdminLogin } from '../components/AdminLogin';
 import { supabase } from '../lib/supabase';
 import { useNavigate } from 'react-router-dom';
+import { SEOHead } from '../components/SEOHead';
 
 export function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -37,11 +38,27 @@ export function AdminPage() {
   };
 
   if (!isAuthenticated) {
-    return <AdminLogin onLoginSuccess={() => setIsAuthenticated(true)} />;
+    return (
+      <>
+        <SEOHead
+          title="Admin sign-in | Bare Acre Hauling"
+          description="Staff sign-in for Bare Acre Hauling bookings and leads."
+          robots="noindex, nofollow"
+          canonical="https://bareacrehauling.com/admin/"
+        />
+        <AdminLogin onLoginSuccess={() => setIsAuthenticated(true)} />
+      </>
+    );
   }
 
   return (
     <div className="min-h-screen bg-gray-50 pb-6">
+      <SEOHead
+        title="Admin | Bare Acre Hauling"
+        description="Staff tools for Bare Acre Hauling bookings and leads."
+        robots="noindex, nofollow"
+        canonical="https://bareacrehauling.com/admin/"
+      />
       <div className="bg-white border-b border-gray-200 mb-4 sm:mb-6 sticky top-0 z-10 shadow-sm">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4">
           <div className="flex justify-between items-center gap-2">

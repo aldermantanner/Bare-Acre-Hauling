@@ -2,10 +2,10 @@ export const PHONE_DISPLAY = '503-874-3705';
 export const PHONE_TEL_HREF = 'tel:503-874-3705';
 
 export const SMS_QUOTE_BODY = "Hi, I'd like a junk removal quote. Here's a photo:";
-export const PHONE_SMS_HREF = `sms:503-874-3705?body=${encodeURIComponent(SMS_QUOTE_BODY)}`;
-
 /** Digits only. iOS Messages drops a body that uses ?body= and keeps ?&body=. */
 const SMS_IOS_NUMBER = '5038743705';
+/** iOS Messages drops a body that uses ?body= and keeps ?&body=. */
+export const PHONE_SMS_HREF = `sms:${SMS_IOS_NUMBER}?&body=${encodeURIComponent(SMS_QUOTE_BODY)}`;
 
 export const ESTIMATE_DISCOUNT_NOTE =
   'Veterans, first responders, police, and first-time customers get 10% off.';
@@ -27,6 +27,10 @@ export const JOBBER_CLIENT_LOGIN_URL =
   'https://clienthub.getjobber.com/client_hubs/935796ca-8da1-401b-a3dd-604659dcbf70/login/new?source=share_login';
 
 export const GOOGLE_REVIEW_URL = 'https://g.page/r/CSEQQJyBYM0QEBE/review';
+/** Profile behind the review link already used in the footer. */
+export const GOOGLE_PROFILE_URL = 'https://g.page/r/CSEQQJyBYM0QEBE';
+export const FACEBOOK_URL = 'https://www.facebook.com/bareacrehauling';
+export const TIKTOK_URL = 'https://www.tiktok.com/@bareacrehauling';
 
 export const MINIMUM_PRICE_NOTE = 'Jobs start at $155. You approve the price before we load.';
 

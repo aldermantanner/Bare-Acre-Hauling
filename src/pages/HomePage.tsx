@@ -10,8 +10,8 @@ import { BeforeAfterSlider } from '../components/home/BeforeAfterSlider';
 import { Hero } from '../components/home/Hero';
 import { HowItWorks } from '../components/home/HowItWorks';
 import { LoadBuilder } from '../components/home/LoadBuilder';
-import { DISCOUNT_NOTE, ESTIMATE_APPROVAL_NOTE, BALLPARK_NOTE, GOOGLE_REVIEW_URL, JOBBER_REQUEST_URL, PHONE_DISPLAY } from '../lib/contact';
-import { SINGLE_ITEM_FROM, VOLUME_PRICING } from '../lib/pricing';
+import { DISCOUNT_NOTE, ESTIMATE_APPROVAL_NOTE, BALLPARK_NOTE, GOOGLE_REVIEW_URL, JOBBER_REQUEST_URL, ONSITE_QUOTE_NOTE, PHONE_DISPLAY } from '../lib/contact';
+import { formatPriceRange, SINGLE_ITEM_FROM, VOLUME_PRICING } from '../lib/pricing';
 import { TOWN_GROUPS, TOWN_PAGES, townPath } from '../data/towns';
 
 const EXAMPLE_SMS_HREF = `sms:5038743705?&body=${encodeURIComponent("Hi, I've got an old couch and 6 bags of yard debris in Canby, here's a pic")}`;
@@ -161,12 +161,13 @@ export function HomePage() {
                       {row.label}
                       <span className="mt-0.5 block text-sm font-normal text-[#5C564C]">{row.detail}</span>
                     </th>
-                    <td className="py-3 align-top">from ${row.min}</td>
+                    <td className="py-3 align-top">{formatPriceRange(row)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
             <p className="mt-4 text-sm leading-relaxed text-[#3c3832]">{BALLPARK_NOTE} {ESTIMATE_APPROVAL_NOTE}</p>
+            <p className="mt-2 text-sm leading-relaxed text-[#3c3832]">{ONSITE_QUOTE_NOTE}</p>
             <p className="mt-2 text-sm font-semibold text-ink">{DISCOUNT_NOTE}</p>
           </div>
         </div>

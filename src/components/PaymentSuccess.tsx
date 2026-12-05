@@ -1,22 +1,24 @@
 import { CheckCircle } from 'lucide-react';
+import { SEOHead } from './SEOHead';
 
 export function PaymentSuccess() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 to-green-100 flex items-center justify-center p-4">
-      <div className="bg-white rounded-lg shadow-xl p-8 text-center max-w-2xl">
-        <div className="inline-block p-4 bg-green-100 rounded-full mb-4">
-          <CheckCircle className="h-16 w-16 text-green-600" />
-        </div>
-        <h1 className="text-3xl font-bold text-green-900 mb-4">Booking Confirmed!</h1>
-        <p className="text-gray-700 mb-6 text-lg">
-          Your booking request has been received successfully.
-        </p>
-        <p className="text-gray-600 mb-8">
-          We've sent a confirmation email with all the details. We'll contact you shortly to finalize arrangements and payment.
+    <div className="bg-cream px-4 py-16 text-ink sm:py-24">
+      <SEOHead
+        title="Booking confirmed | Bare Acre Hauling"
+        description="Your booking request is in. We'll reach out to confirm the details."
+        robots="noindex, follow"
+        canonical="https://bareacrehauling.com/success/"
+      />
+      <div className="mx-auto max-w-xl border border-forest/20 bg-cream-deep px-6 py-10 text-center">
+        <CheckCircle className="mx-auto h-14 w-14 text-forest" aria-hidden="true" />
+        <h1 className="mt-4 text-4xl text-forest">Booking confirmed</h1>
+        <p className="mt-4 text-lg text-[#3c3832]">
+          You're all set. We'll reach out to confirm the details.
         </p>
         <a
           href="/"
-          className="inline-block bg-green-600 text-white px-8 py-3 rounded-lg hover:bg-green-700 transition-colors font-semibold"
+          className="mt-8 inline-flex min-h-12 items-center justify-center bg-ember px-6 py-3 font-bold text-white hover:bg-ember-deep"
         >
           Return to Home
         </a>
