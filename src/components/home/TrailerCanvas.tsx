@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import type { Material, Mesh } from 'three';
+import type { Material, Mesh, Vector3 } from 'three';
 import type { Placement } from './loadItems';
 
 type TrailerCanvasProps = {
@@ -36,7 +36,6 @@ export function TrailerCanvas({ placements, onReady }: TrailerCanvasProps) {
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 80);
-      camera.position.set(16, 11, 11);
 
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
@@ -160,8 +159,46 @@ export function TrailerCanvas({ placements, onReady }: TrailerCanvasProps) {
         }
       }
 
-      camera.position.set(12.5, 8.2, 11.5);
-      camera.lookAt(-0.4, 1.5, 0);
+      // Same 3/4 view as the previous fixed camera (position 12.5, 8.2, 11.5 looking at -0.4, 1.5, 0).
+      const viewDirection = new THREE.Vector3(12.9, 6.7, 11.5).normalize();
+      const cameraX = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), viewDirection).normalize();
+      const cameraY = new THREE.Vector3().crossVectors(viewDirection, cameraX).normalize();
+      trailer.updateWorldMatrix(true, true);
+      const fitBox = new THREE.Box3().setFromObject(trailer);
+      // Sides are 4 ft off the bed (y = 0.3). Keep about 1.25 ft above them so a stack stays in frame.
+      const bedY = 0.3;
+      fitBox.max.y = Math.max(fitBox.max.y, bedY + 4 + 1.25);
+      const fitCenter = fitBox.getCenter(new THREE.Vector3());
+      const fitCorners: Vector3[] = [];
+      for (const x of [fitBox.min.x, fitBox.max.x]) {
+        for (const y of [fitBox.min.y, fitBox.max.y]) {
+          for (const z of [fitBox.min.z, fitBox.max.z]) fitCorners.push(new THREE.Vector3(x, y, z));
+        }
+      }
+      const cornerOffset = new THREE.Vector3();
+
+      const frameCamera = (width: number, height: number) => {
+        const aspect = width / Math.max(height, 1);
+        camera.aspect = aspect;
+        const margin = 0.06;
+        const tanY = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * (1 - margin);
+        const tanX = tanY * aspect;
+        let distance = 0.1;
+        let nearest = Infinity;
+        for (const corner of fitCorners) {
+          cornerOffset.subVectors(corner, fitCenter);
+          const lx = cornerOffset.dot(cameraX);
+          const ly = cornerOffset.dot(cameraY);
+          const lz = cornerOffset.dot(viewDirection);
+          if (lz < nearest) nearest = lz;
+          distance = Math.max(distance, lz + Math.abs(lx) / tanX, lz + Math.abs(ly) / tanY);
+        }
+        camera.position.copy(fitCenter).addScaledVector(viewDirection, distance);
+        camera.lookAt(fitCenter);
+        const farDepth = distance - nearest;
+        if (farDepth + 2 > camera.far) camera.far = farDepth + 5;
+        camera.updateProjectionMatrix();
+      };
 
       const boxGeo = new THREE.BoxGeometry(1, 1, 1);
       disposers.push(() => boxGeo.dispose());
@@ -237,8 +274,7 @@ export function TrailerCanvas({ placements, onReady }: TrailerCanvasProps) {
       const resize = () => {
         const width = host.clientWidth || 640;
         const height = host.clientHeight || 420;
-        camera.aspect = width / height;
-        camera.updateProjectionMatrix();
+        frameCamera(width, height);
         renderer.setSize(width, height, false);
         renderer.render(scene, camera);
       };
