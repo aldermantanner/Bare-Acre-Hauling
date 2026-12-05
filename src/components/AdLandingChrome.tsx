@@ -14,13 +14,15 @@ import {
   PHONE_TEL_HREF,
 } from '../lib/contact';
 
-function useAdLandingNoIndex() {
+function useAdLandingNoIndex(indexable = false) {
   useEffect(() => {
     // Prerender serves the homepage shell to later routes, so homepage JSON-LD
     // can sit in <head> until this page mounts. Drop it so this page does not inherit it.
     for (const id of ['faq-schema', 'service-schema', 'review-schema']) {
       document.getElementById(id)?.remove();
     }
+
+    if (indexable) return;
 
     const existing = document.querySelector('meta[name="robots"]');
     const created = !existing;
@@ -41,7 +43,7 @@ function useAdLandingNoIndex() {
         meta.setAttribute('content', previous);
       }
     };
-  }, []);
+  }, [indexable]);
 }
 
 function DiscountLine({ tone }: { tone: 'on-dark' | 'on-light' }) {
@@ -236,8 +238,8 @@ function AdLandingFooter() {
   );
 }
 
-export function AdLandingShell({ seo, children }: { seo: ReactNode; children: ReactNode }) {
-  useAdLandingNoIndex();
+export function AdLandingShell({ seo, children, indexable = false }: { seo: ReactNode; children: ReactNode; indexable?: boolean }) {
+  useAdLandingNoIndex(indexable);
 
   return (
     <div className="premium-shell min-h-screen bg-cream text-ink">

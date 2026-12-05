@@ -54,6 +54,7 @@ const STEPS = [
 export function YardDebrisPage() {
   return (
     <AdLandingShell
+      indexable
       seo={
         <SEOHead
           title="Yard debris removal in Clackamas County | Bare Acre Hauling"
