@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { DISCOUNT_NOTE, HEAVY_MATERIAL_NOTE, PHONE_DISPLAY, REPLY_TIME } from '../lib/contact';
+import { SINGLE_ITEM_FROM } from '../lib/pricing';
 
 export function FAQSchema() {
   useEffect(() => {
@@ -20,7 +21,7 @@ export function FAQSchema() {
           "name": "How much does junk removal cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Jobs start at $155. You approve the price before we load. Text a photo of the junk and we will reply with a price for that job."
+            "text": `Jobs start at $${SINGLE_ITEM_FROM}. You approve the price before we load. Text a photo of the junk and we will reply with a price for that job.`
           }
         },
         {

@@ -8,7 +8,7 @@ import {
   PHONE_SMS_HREF,
   photoQuoteSmsHref,
 } from '../../lib/contact';
-import { SINGLE_ITEM_FROM, TRAILER_CUBIC_YARDS, estimateForYards } from '../../lib/pricing';
+import { SINGLE_ITEM_FROM, TRAILER_CUBIC_YARDS, displayedYards, estimateForYards, formatPriceRange } from '../../lib/pricing';
 import { ALL_LOAD_ITEMS, LOAD_CATEGORIES, MAX_PER_ITEM, MAX_PIECES, cubicYards, packLoad } from './loadItems';
 import { TrailerStage } from './TrailerStage';
 
@@ -46,25 +46,22 @@ export function LoadBuilder() {
     () => ALL_LOAD_ITEMS.reduce((sum, item) => sum + cubicYards(item) * (counts[item.id] ?? 0), 0),
     [counts],
   );
+  const shownYards = displayedYards(yards);
   const estimate = estimateForYards(yards);
-  const percent = yards <= 0 ? 0 : (yards / TRAILER_CUBIC_YARDS) * 100;
-  const overTrailer = yards > TRAILER_CUBIC_YARDS;
+  const percent = shownYards <= 0 ? 0 : (shownYards / TRAILER_CUBIC_YARDS) * 100;
+  const overTrailer = shownYards > TRAILER_CUBIC_YARDS;
 
   const phrase = ALL_LOAD_ITEMS.filter((item) => (counts[item.id] ?? 0) > 0)
     .map((item) => `${counts[item.id]} ${item.name.toLowerCase()}`)
     .join(', ');
   const smsHref = phrase ? photoQuoteSmsHref('Molalla', phrase) : PHONE_SMS_HREF;
 
-  const estimateLabel = estimate
-    ? estimate.min === estimate.max
-      ? `$${estimate.min}`
-      : `$${estimate.min}–$${estimate.max}`
-    : '';
-  const summary = yards <= 0
-    ? `Empty trailer. Single items from $${SINGLE_ITEM_FROM}.`
+  const estimateLabel = estimate ? formatPriceRange(estimate) : '';
+  const summary = shownYards <= 0
+    ? `Empty trailer. Jobs start at $${SINGLE_ITEM_FROM}.`
     : estimate
-      ? `${yards.toFixed(1)} cubic yards, about ${Math.round(percent)} percent of a load. Estimate ${estimateLabel}.`
-      : `${yards.toFixed(1)} cubic yards. More than one trailer.`;
+      ? `${shownYards.toFixed(1)} cubic yards, about ${Math.round(percent)} percent of a load. Price ${estimateLabel}.`
+      : `${shownYards.toFixed(1)} cubic yards. ${ONSITE_QUOTE_NOTE}`;
 
   const setCount = (id: string, delta: number) => {
     setCounts((prev) => {
@@ -84,7 +81,7 @@ export function LoadBuilder() {
           <p className="text-sm font-semibold text-ember-deep">Tanner’s 7×14 dump trailer</p>
           <h2 className="mt-2 max-w-xl text-5xl text-forest sm:text-6xl">Build a load</h2>
           <p className="mt-4 max-w-xl text-lg leading-snug text-[#3c3832]">
-            Add what you’ve got. A full trailer with the 4 ft sides is about {TRAILER_CUBIC_YARDS.toFixed(1)} cubic yards. The range uses the same yard brackets as the booking form.
+            Add what you’ve got. A full trailer with the 4 ft sides is {TRAILER_CUBIC_YARDS} cubic yards. The price uses the same tiers as the booking form.
           </p>
           <div ref={stageRef} className="relative mt-8" aria-hidden="true">
             {show3d && (
@@ -98,8 +95,8 @@ export function LoadBuilder() {
           </div>
           <div className="mx-auto mt-6 max-w-xl">
             <div className="flex items-baseline justify-between gap-4 text-sm font-semibold">
-              <span>{yards.toFixed(1)} cubic yards</span>
-              <span>{yards <= 0 ? 'Empty' : `${Math.round(percent)}% of a full load`}</span>
+              <span>{shownYards.toFixed(1)} cubic yards</span>
+              <span>{shownYards <= 0 ? 'Empty' : overTrailer ? 'Over a full load' : `${Math.round(percent)}% of a full load`}</span>
             </div>
             <div
               className="mt-2 h-3 bg-cream-deep"
@@ -172,19 +169,19 @@ export function LoadBuilder() {
           <p className="sr-only" aria-live="polite">{summary}</p>
 
           <div className="mt-6 border-t border-forest/20 pt-5">
-            <p className="text-sm font-semibold uppercase text-[#5C564C]">Single items from ${SINGLE_ITEM_FROM}</p>
-            {estimate ? (
-              <p className="font-display mt-1 text-5xl text-forest">
-                {estimateLabel}
-              </p>
+            {overTrailer ? (
+              <p className="text-xl font-semibold leading-snug text-forest">{ONSITE_QUOTE_NOTE}</p>
             ) : (
-              <p className="mt-2 text-2xl font-semibold text-forest">
-                {yards <= 0 ? `From $${SINGLE_ITEM_FROM}` : 'More than one trailer'}
-              </p>
+              <>
+                <p className="text-sm font-semibold uppercase text-[#5C564C]">
+                  {estimate ? estimate.detail : `Jobs start at $${SINGLE_ITEM_FROM}`}
+                </p>
+                <p className="font-display mt-1 text-5xl text-forest">{estimate ? estimateLabel : `$${SINGLE_ITEM_FROM}`}</p>
+                {estimate && <p className="mt-1 text-sm text-[#5C564C]">{estimate.label}</p>}
+                <p className="mt-3 text-sm leading-relaxed text-[#3c3832]">{BALLPARK_NOTE}</p>
+              </>
             )}
-            <p className="mt-3 text-sm leading-relaxed text-[#3c3832]">{BALLPARK_NOTE}</p>
             <p className="mt-1 text-sm font-semibold leading-relaxed text-ink">{ESTIMATE_APPROVAL_NOTE}</p>
-            {overTrailer && <p className="mt-1 text-sm leading-relaxed text-[#3c3832]">{ONSITE_QUOTE_NOTE}</p>}
             <p className="mt-1 text-sm font-semibold leading-relaxed text-ink">{DISCOUNT_NOTE}</p>
             <a
               href={smsHref}

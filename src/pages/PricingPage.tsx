@@ -3,13 +3,14 @@ import { ArrowLeft } from 'lucide-react';
 import { JunkRemovalPricing } from '../components/JunkRemovalPricing';
 import { SEOHead } from '../components/SEOHead';
 import { ESTIMATE_APPROVAL_NOTE, ESTIMATE_DISCOUNT_NOTE } from '../lib/contact';
+import { SINGLE_ITEM_FROM } from '../lib/pricing';
 
 export function PricingPage() {
   return (
     <>
       <SEOHead
         title="Junk Removal Pricing | Bare Acre Hauling | Molalla, OR"
-        description="Junk removal pricing for Molalla and Clackamas County, OR. Single items from $155. Text a photo for your exact price. You approve the price before we load."
+        description={`Junk removal pricing for Molalla and Clackamas County, OR. Single items from $${SINGLE_ITEM_FROM}. Text a photo for your exact price. You approve the price before we load.`}
         canonical="https://bareacrehauling.com/pricing/"
         keywords="junk removal pricing Molalla, junk removal cost Oregon, haul away pricing Clackamas County, estate cleanout cost, debris removal estimate"
       />
@@ -22,7 +23,7 @@ export function PricingPage() {
               Back to Home
             </Link>
             <h1 className="mt-6 text-5xl text-cream sm:text-6xl">Junk Removal Pricing</h1>
-            <p className="mt-4 text-lg text-[#E7E1D4]">Single items from $155. Text a photo for your exact price.</p>
+            <p className="mt-4 text-lg text-[#E7E1D4]">Single items from ${SINGLE_ITEM_FROM}. Text a photo for your exact price.</p>
             <p className="mt-3 text-sm font-semibold text-cream">{ESTIMATE_APPROVAL_NOTE}</p>
             <p className="mt-3 max-w-xl text-base font-semibold text-[#F3E2C4]">{ESTIMATE_DISCOUNT_NOTE}</p>
           </div>

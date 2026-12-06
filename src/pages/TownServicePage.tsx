@@ -20,7 +20,7 @@ function townFaqs(city: string) {
   return [
     {
       question: `How much does junk removal in ${city} cost?`,
-      answer: `Jobs start at $155. Text a photo for a price. ${ESTIMATE_APPROVAL_NOTE}`,
+      answer: `Jobs start at $${SINGLE_ITEM_FROM}. Text a photo for a price. ${ESTIMATE_APPROVAL_NOTE}`,
     },
     {
       question: `How do I get a price in ${city}?`,

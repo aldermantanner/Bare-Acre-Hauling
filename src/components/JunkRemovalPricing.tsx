@@ -10,7 +10,7 @@ import {
   PHONE_TEL_HREF,
   photoQuoteSmsHref,
 } from '../lib/contact';
-import { formatPriceRange, SINGLE_ITEM_FROM, VOLUME_PRICING, type JunkVolume } from '../lib/pricing';
+import { formatPriceRange, SINGLE_ITEM_FROM, TRAILER_CUBIC_YARDS, VOLUME_ORDER, VOLUME_PRICING } from '../lib/pricing';
 
 type LoadChoice = {
   id: string;
@@ -125,26 +125,33 @@ export function JunkRemovalPricing({ compact = false }: { compact?: boolean }) {
         <p className="mt-3 text-2xl font-semibold text-ink">Single items from ${SINGLE_ITEM_FROM}</p>
         <p className="mt-1 text-base text-[#5C564C]">Text a photo for your exact price.</p>
         <table className="mt-6 w-full border-collapse text-left">
-          <caption className="sr-only">Junk removal price ranges</caption>
+          <caption className="sr-only">Junk removal prices</caption>
           <thead>
             <tr className="border-b-2 border-forest text-sm font-semibold text-forest">
               <th scope="col" className="py-3 pr-4 font-semibold">Load</th>
-              <th scope="col" className="py-3 font-semibold">Estimate</th>
+              <th scope="col" className="py-3 font-semibold">Price</th>
             </tr>
           </thead>
           <tbody>
-            {(Object.keys(VOLUME_PRICING) as JunkVolume[]).map((key) => {
+            {VOLUME_ORDER.map((key) => {
               const row = VOLUME_PRICING[key];
               return (
-                <tr key={key} className="border-b border-forest/15 last:border-0">
+                <tr key={key} className="border-b border-forest/15">
                   <th scope="row" className="py-3 pr-4 font-semibold">
-                    {row.label}
-                    <span className="mt-0.5 block text-sm font-normal text-[#5C564C]">{row.detail}</span>
+                    {row.detail}
+                    <span className="mt-0.5 block text-sm font-normal text-[#5C564C]">{row.label}</span>
                   </th>
                   <td className="py-3 align-top">{formatPriceRange(row)}</td>
                 </tr>
               );
             })}
+            <tr>
+              <th scope="row" className="py-3 pr-4 font-semibold">
+                More than a full trailer
+                <span className="mt-0.5 block text-sm font-normal text-[#5C564C]">Over {TRAILER_CUBIC_YARDS} yards</span>
+              </th>
+              <td className="py-3 align-top">Onsite quote</td>
+            </tr>
           </tbody>
         </table>
 

@@ -4,13 +4,14 @@ import { QuoteActions } from '../components/QuoteActions';
 import { HoursNote } from '../components/HoursNote';
 import { TOWN_GROUPS, TOWN_PAGES, townPath } from '../data/towns';
 import { MINIMUM_PRICE_NOTE } from '../lib/contact';
+import { SINGLE_ITEM_FROM } from '../lib/pricing';
 
 export function ServiceAreasPage() {
   return (
     <>
       <SEOHead
         title="Service Areas | Junk Removal from Molalla | Bare Acre Hauling"
-        description="Bare Acre Hauling is based in Molalla, OR and hauls junk in nearby Clackamas, Marion, and Yamhill County towns. Jobs start at $155. Text a photo to 503-874-3705."
+        description={`Bare Acre Hauling is based in Molalla, OR and hauls junk in nearby Clackamas, Marion, and Yamhill County towns. Jobs start at $${SINGLE_ITEM_FROM}. Text a photo.`}
         canonical="https://bareacrehauling.com/service-areas"
         keywords="junk removal Molalla, junk removal service area, Clackamas County junk removal, Marion County junk removal"
       />

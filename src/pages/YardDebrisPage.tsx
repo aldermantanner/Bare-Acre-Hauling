@@ -3,6 +3,7 @@ import { AdLandingActions, AdLandingShell, CustomerReviews } from '../components
 import { Photo } from '../components/Photo';
 import { YardCleanupPhotos } from '../components/YardCleanupPhotos';
 import { AFTER_HOURS_NOTE, HOURS_LINE } from '../lib/contact';
+import { SINGLE_ITEM_FROM } from '../lib/pricing';
 
 const HAUL_ITEMS = [
   { title: 'Brush', text: 'Shrubs, hedge trimmings, and brush piles from the yard.' },
@@ -58,7 +59,7 @@ export function YardDebrisPage() {
       seo={
         <SEOHead
           title="Yard debris removal in Clackamas County | Bare Acre Hauling"
-          description="Yard debris removal in Clackamas County. Brush, branches, and yard cleanouts from Molalla. Jobs start at $155. Text a photo."
+          description={`Yard debris removal in Clackamas County. Brush, branches, and yard cleanouts from Molalla. Jobs start at $${SINGLE_ITEM_FROM}. Text a photo.`}
           keywords="yard debris removal, yard debris removal Clackamas County, brush removal, branch hauling, leaf cleanup, green waste removal, yard cleanout Molalla, Bare Acre Hauling"
           canonical="https://bareacrehauling.com/yard-debris"
         />
@@ -89,7 +90,7 @@ export function YardDebrisPage() {
             <div className="mt-5">
               <AdLandingActions tone="on-dark" hero showDiscount showReviews showRequestForm />
             </div>
-            <p className="mt-3 text-sm text-[#E7E1D4]">Veteran-owned and based in Molalla. Jobs start at $155.</p>
+            <p className="mt-3 text-sm text-[#E7E1D4]">Veteran-owned and based in Molalla. Jobs start at ${SINGLE_ITEM_FROM}.</p>
           </div>
         </div>
       </section>
@@ -107,7 +108,7 @@ export function YardDebrisPage() {
           <p className="mt-2 max-w-xl text-[#3c3832]">
             Brush, branches, leaf cleanup, green waste, and yard cleanouts in Clackamas County.
           </p>
-          <p className="mt-1 text-sm text-[#5C564C]">Jobs start at $155.</p>
+          <p className="mt-1 text-sm text-[#5C564C]">Jobs start at ${SINGLE_ITEM_FROM}.</p>
           <ul className="mt-6 border-t border-forest/15">
             {HAUL_ITEMS.map((item) => (
               <li key={item.title} className="border-b border-forest/15 py-4">
@@ -209,7 +210,7 @@ export function YardDebrisPage() {
         <div className="mx-auto max-w-3xl">
           <h2 className="text-5xl text-cream">Text a photo of the yard debris, or call.</h2>
           <p className="mt-2 text-[#E7E1D4]">
-            Jobs start at $155. Brush, branches, leaves, green waste, and yard cleanouts. You approve the price before anything is loaded.
+            Jobs start at ${SINGLE_ITEM_FROM}. Brush, branches, leaves, green waste, and yard cleanouts. You approve the price before anything is loaded.
           </p>
           <div className="mt-6">
             <AdLandingActions tone="on-dark" showDiscount showReviews showRequestForm />

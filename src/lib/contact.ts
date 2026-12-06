@@ -1,3 +1,5 @@
+import { SINGLE_ITEM_FROM } from './pricing';
+
 export const PHONE_DISPLAY = '503-874-3705';
 export const PHONE_TEL_HREF = 'tel:503-874-3705';
 
@@ -32,7 +34,7 @@ export const GOOGLE_PROFILE_URL = 'https://g.page/r/CSEQQJyBYM0QEBE';
 export const FACEBOOK_URL = 'https://www.facebook.com/bareacrehauling';
 export const TIKTOK_URL = 'https://www.tiktok.com/@bareacrehauling';
 
-export const MINIMUM_PRICE_NOTE = 'Jobs start at $155. You approve the price before we load.';
+export const MINIMUM_PRICE_NOTE = `Jobs start at $${SINGLE_ITEM_FROM}. You approve the price before we load.`;
 
 export const DISCOUNT_NOTE =
   '10% off for veterans, first responders, police, and first-time customers.';

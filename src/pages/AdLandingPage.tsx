@@ -3,7 +3,8 @@ import { AdLandingActions, AdLandingShell, CustomerReviews } from '../components
 import { JunkRemovalPricing } from '../components/JunkRemovalPricing';
 import { BeforeAfterSlider } from '../components/home/BeforeAfterSlider';
 import { Photo } from '../components/Photo';
-import { AD_HOURS_LINE, AFTER_HOURS_NOTE, PHONE_DISPLAY } from '../lib/contact';
+import { AD_HOURS_LINE, AFTER_HOURS_NOTE, MINIMUM_PRICE_NOTE, PHONE_DISPLAY } from '../lib/contact';
+import { SINGLE_ITEM_FROM } from '../lib/pricing';
 
 const HAUL_ITEMS = [
   'Furniture',
@@ -56,7 +57,7 @@ export function AdLandingPage() {
       seo={
         <SEOHead
           title="Junk removal in Clackamas County | Bare Acre Hauling"
-          description={`Veteran-owned junk removal based in Molalla. Starting at $155. Text a photo for a quote, or call ${PHONE_DISPLAY}. You approve the price before we load.`}
+          description={`Veteran-owned junk removal based in Molalla. Starting at $${SINGLE_ITEM_FROM}. Text a photo for a quote, or call ${PHONE_DISPLAY}. You approve the price before we load.`}
           keywords="junk removal Clackamas County, junk removal Molalla, Bare Acre Hauling"
           canonical="https://bareacrehauling.com/ad-landing"
         />
@@ -87,7 +88,7 @@ export function AdLandingPage() {
             <div className="mt-5">
               <AdLandingActions tone="on-dark" hero showDiscount showReviews showRequestForm />
             </div>
-            <p className="mt-3 text-sm text-[#E7E1D4]">Veteran-owned and based in Molalla. Jobs start at $155.</p>
+            <p className="mt-3 text-sm text-[#E7E1D4]">Veteran-owned and based in Molalla. Jobs start at ${SINGLE_ITEM_FROM}.</p>
           </div>
         </div>
       </section>
@@ -199,7 +200,7 @@ export function AdLandingPage() {
       <section className="bg-forest px-4 py-14 text-cream">
         <div className="mx-auto max-w-3xl">
           <h2 className="text-5xl text-cream">Text a photo or call.</h2>
-          <p className="mt-2 text-[#E7E1D4]">Jobs start at $155. You approve the price before we load.</p>
+          <p className="mt-2 text-[#E7E1D4]">{MINIMUM_PRICE_NOTE}</p>
           <div className="mt-6">
             <AdLandingActions tone="on-dark" showDiscount showReviews showRequestForm />
           </div>

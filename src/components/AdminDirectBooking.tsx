@@ -404,7 +404,7 @@ export function AdminDirectBooking({ onClose, onSuccess }: AdminDirectBookingPro
                   onChange={handleInputChange}
                   step="0.01"
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
-                  placeholder="155.00"
+                  placeholder="150.00"
                 />
               </div>
               {formData.service_type !== 'junk_removal' && (
