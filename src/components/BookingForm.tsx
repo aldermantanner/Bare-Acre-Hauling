@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Calendar, MapPin, Phone, Mail, User, MessageSquare, CheckCircle, Camera, Info, X } from 'lucide-react';
 import { supabase } from '../lib/supabase';
-import { DISCOUNT_NOTE } from '../lib/contact';
-import { ADDON_PRICES, VOLUME_PRICING, type JunkVolume } from '../lib/pricing';
+import { DISCOUNT_NOTE, ONSITE_QUOTE_NOTE } from '../lib/contact';
+import { ADDON_PRICES, VOLUME_ORDER, VOLUME_PRICING, formatPriceRange, type JunkVolume } from '../lib/pricing';
 import { Link } from 'react-router-dom';
 
 export function BookingForm() {
@@ -17,7 +17,6 @@ export function BookingForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
-  const [pendingBookingId, setPendingBookingId] = useState<string | null>(null);
   const [uploadingFiles, setUploadingFiles] = useState(false);
   const [awaitingApproval, setAwaitingApproval] = useState(false);
 
@@ -36,11 +35,8 @@ export function BookingForm() {
     if (junkAddOns.priorityPickup) addOnCost += ADDON_PRICES.priorityPickup;
     if (junkAddOns.dumpFeeProtection) addOnCost += ADDON_PRICES.dumpFeeProtection;
 
-    const estimate = VOLUME_PRICING[junkVolume];
-    const min = estimate.min + addOnCost;
-    const max = estimate.max + addOnCost;
-
-    return { min, max, isFixed: min === max };
+    const tier = VOLUME_PRICING[junkVolume];
+    return { total: tier.price + addOnCost, tier };
   };
 
   const uploadJunkPhotos = async (bookingId: string): Promise<string[]> => {
@@ -78,16 +74,12 @@ export function BookingForm() {
     try {
       const estimate = calculateJunkRemovalEstimate();
       let bookingNotes = 'Service Level: Full-Service Junk Removal\n';
-      bookingNotes += `Estimated Volume: ${junkVolume} cubic yards\n`;
+      bookingNotes += `Estimated Volume: ${estimate.tier.detail} (${estimate.tier.label})\n`;
       if (junkMaterialType) bookingNotes += `Material Type: ${junkMaterialType}\n`;
       if (junkAddOns.noLift) bookingNotes += `Add-on: No-Lift Guarantee (+$${ADDON_PRICES.noLift})\n`;
       if (junkAddOns.priorityPickup) bookingNotes += `Add-on: Priority Pickup (+$${ADDON_PRICES.priorityPickup})\n`;
       if (junkAddOns.dumpFeeProtection) bookingNotes += `Add-on: Dump fee protection (+$${ADDON_PRICES.dumpFeeProtection})\n`;
-      if (estimate) {
-        bookingNotes += estimate.isFixed
-          ? `Estimated Price: $${estimate.min}\n`
-          : `Estimated Price Range: $${estimate.min}-$${estimate.max}\n`;
-      }
+      bookingNotes += `Estimated Price: $${estimate.total}\n`;
       if (formData.notes) bookingNotes += `\nAdditional Notes:\n${formData.notes}`;
 
       const hasJunkPhotos = junkPhotos.length > 0;
@@ -126,7 +118,6 @@ export function BookingForm() {
       }
 
       const { bookingId } = await response.json();
-      setPendingBookingId(bookingId);
 
       if (hasJunkPhotos) {
         try {
@@ -154,11 +145,9 @@ export function BookingForm() {
       if (hasJunkPhotos) {
         setAwaitingApproval(true);
         setSubmitStatus('success');
-        setPendingBookingId(null);
         resetForm();
       } else {
         setSubmitStatus('success');
-        setPendingBookingId(null);
         resetForm();
       }
     } catch (error) {
@@ -212,7 +201,7 @@ export function BookingForm() {
   const estimate = calculateJunkRemovalEstimate();
 
   return (
-    <div className="bg-white rounded-lg shadow-xl p-8 max-w-3xl mx-auto">
+    <div className="mx-auto w-full rounded-lg bg-white p-4 shadow-xl sm:p-8">
       <div className="bg-gradient-to-r from-red-600 to-red-700 text-white px-6 py-4 rounded-lg mb-6 text-center shadow-lg">
         <div className="flex items-center justify-center gap-2 mb-1">
           <span className="text-2xl">🇺🇸</span>
@@ -245,26 +234,33 @@ export function BookingForm() {
 
         <div>
           <label className="block text-sm font-semibold text-gray-700 mb-3">
-            Estimated Volume (Truck Space) *
+            Load size *
           </label>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-              {(Object.keys(VOLUME_PRICING) as JunkVolume[]).map((val) => {
-                const row = VOLUME_PRICING[val];
-                return (
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {VOLUME_ORDER.map((val, index) => {
+              const row = VOLUME_PRICING[val];
+              const selected = junkVolume === val;
+              const span = index === VOLUME_ORDER.length - 1 ? 'sm:col-span-2 lg:col-span-1' : '';
+              return (
                 <button
                   key={val}
                   type="button"
+                  aria-pressed={selected}
                   onClick={() => setJunkVolume(val)}
-                  className={`p-3 rounded-lg border-2 transition-all ${
-                    junkVolume === val ? 'border-green-600 bg-green-50' : 'border-gray-200 hover:border-gray-300'
+                  className={`flex min-h-16 flex-row items-center justify-between gap-3 rounded-lg border-2 p-3 text-left transition-all lg:min-h-28 lg:flex-col lg:items-start lg:justify-between ${span} ${
+                    selected ? 'border-green-600 bg-green-50' : 'border-gray-200 hover:border-gray-300'
                   }`}
                 >
-                  <div className="font-semibold text-sm">{row.label}</div>
-                  <div className="text-xs text-gray-600">{row.detail}</div>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold leading-snug text-gray-900">{row.detail}</span>
+                    <span className="mt-0.5 block text-xs text-gray-600">{row.label}</span>
+                  </span>
+                  <span className="shrink-0 text-lg font-bold tabular-nums text-green-700">{formatPriceRange(row)}</span>
                 </button>
-                );
-              })}
-            </div>
+              );
+            })}
+          </div>
+          <p className="mt-3 text-xs text-gray-600">{ONSITE_QUOTE_NOTE}</p>
         </div>
 
         <div>
@@ -479,29 +475,19 @@ export function BookingForm() {
           />
         </div>
 
-        {estimate && (
-          <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-            <div className="py-4 text-center">
-              {estimate.isFixed ? (
-                <>
-                  <p className="text-sm text-gray-600 mb-1">Estimated Price:</p>
-                  <p className="text-3xl font-bold text-green-600">${estimate.min}</p>
-                </>
-              ) : (
-                <>
-                  <p className="text-sm text-gray-600 mb-1">Estimated Price Range:</p>
-                  <p className="text-3xl font-bold text-green-600">${estimate.min} - ${estimate.max}</p>
-                </>
-              )}
-              <div className="bg-white border border-green-300 rounded-lg p-3 mt-3">
-                <p className="text-xs text-gray-700">
-                  <strong>How it works:</strong> This is an estimate based on your selections. Final pricing will be confirmed after we review your request. We usually reply within a few hours during business hours.
-                </p>
-              </div>
+        <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+          <div className="py-4 text-center">
+            <p className="text-sm text-gray-600 mb-1">Estimated price</p>
+            <p className="text-3xl font-bold text-green-600">${estimate.total}</p>
+            <p className="mt-1 text-sm text-gray-600">{estimate.tier.detail}, {estimate.tier.label}</p>
+            <div className="bg-white border border-green-300 rounded-lg p-3 mt-3">
+              <p className="text-xs text-gray-700">
+                <strong>How it works:</strong> This is an estimate based on your selections. Final pricing will be confirmed after we review your request. We usually reply within a few hours during business hours.
+              </p>
             </div>
-            <p className="text-sm text-gray-600 mt-2">* Final pricing will be provided after we review your request</p>
           </div>
-        )}
+          <p className="text-sm text-gray-600 mt-2">Final pricing will be provided after we review your request.</p>
+        </div>
 
         {submitStatus === 'error' && (
           <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-red-800">

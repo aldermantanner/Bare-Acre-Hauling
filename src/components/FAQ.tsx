@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronUp, MessageSquare, Phone } from 'lucide-react';
 import { DISCOUNT_NOTE, HEAVY_MATERIAL_NOTE, PHONE_DISPLAY, PHONE_SMS_HREF, PHONE_TEL_HREF, REPLY_TIME } from '../lib/contact';
+import { SINGLE_ITEM_FROM } from '../lib/pricing';
 
 interface FAQItem {
   question: string;
@@ -14,7 +15,7 @@ const faqs: FAQItem[] = [
   },
   {
     question: 'How much does junk removal cost?',
-    answer: 'Jobs start at $155. You approve the price before we load. Text a photo of the junk and we will reply with a price for that job.'
+    answer: `Jobs start at $${SINGLE_ITEM_FROM}. You approve the price before we load. Text a photo of the junk and we will reply with a price for that job.`
   },
   {
     question: 'How soon can you come?',

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { SINGLE_ITEM_FROM } from '../lib/pricing';
+import { FULL_LOAD_PRICE, SINGLE_ITEM_FROM } from '../lib/pricing';
 
 export function ServiceSchema() {
   useEffect(() => {
@@ -45,6 +45,7 @@ export function ServiceSchema() {
               "offers": {
                 "@type": "AggregateOffer",
                 "lowPrice": String(SINGLE_ITEM_FROM),
+                "highPrice": String(FULL_LOAD_PRICE),
                 "priceCurrency": "USD",
                 "availability": "https://schema.org/InStock"
               }

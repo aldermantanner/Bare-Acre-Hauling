@@ -1,25 +1,32 @@
 /**
- * Original yard brackets, raised about 3% and rounded to the nearest $5.
- * The load builder snaps a trailer volume onto these rows and shows the range.
+ * One price per load size. The load builder snaps a trailer volume onto these
+ * tiers. More than a full trailer is an onsite quote and has no price.
  */
-export type JunkVolume = '1-2' | '3-4' | '5-6' | '7-9';
+export type JunkVolume = '1-2' | '3-4' | '5-7' | '8-11' | '12-full';
 
 export type VolumePrice = {
-  min: number;
-  max: number;
-  /** Label used on the booking form volume button. */
+  price: number;
+  /** Yard range on buttons and tables. */
   label: string;
+  /** Load name. */
   detail: string;
 };
 
+export const VOLUME_ORDER: JunkVolume[] = ['1-2', '3-4', '5-7', '8-11', '12-full'];
+
 export const VOLUME_PRICING: Record<JunkVolume, VolumePrice> = {
-  '1-2': { min: 155, max: 230, label: '1-2 yards', detail: 'Small pile' },
-  '3-4': { min: 285, max: 385, label: '3-4 yards', detail: 'Room cleanout' },
-  '5-6': { min: 440, max: 565, label: '5-6 yards', detail: 'Bulky items' },
-  '7-9': { min: 645, max: 775, label: '7-15 yards', detail: 'Full load' },
+  '1-2': { price: 150, label: '1-2 yards', detail: 'Minimum / small pile' },
+  '3-4': { price: 275, label: '3-4 yards', detail: 'Quarter load' },
+  '5-7': { price: 450, label: '5-7 yards', detail: 'Half load' },
+  '8-11': { price: 575, label: '8-11 yards', detail: 'Three-quarter load' },
+  '12-full': { price: 675, label: '12-14.5 yards', detail: 'Full load' },
 };
 
-export const SINGLE_ITEM_FROM = 155;
+/** Minimum job. Same price as a small pile. */
+export const SINGLE_ITEM_FROM = VOLUME_PRICING['1-2'].price;
+
+/** Top published price. A full trailer. */
+export const FULL_LOAD_PRICE = VOLUME_PRICING['12-full'].price;
 
 /** Jobber add-on prices. */
 export const ADDON_PRICES = {
@@ -28,27 +35,36 @@ export const ADDON_PRICES = {
   dumpFeeProtection: 129,
 } as const;
 
-/** 7 ft × 14 ft bed × 4 ft sides, in cubic yards. */
-export const TRAILER_CUBIC_YARDS = (7 * 14 * 4) / 27;
+/**
+ * Published capacity of the 7 ft × 14 ft × 4 ft trailer.
+ * The geometric volume is (7 × 14 × 4) / 27, about 14.52, and the price stops at 14.5.
+ */
+export const TRAILER_CUBIC_YARDS = 14.5;
 
-const VOLUME_ORDER: JunkVolume[] = ['1-2', '3-4', '5-6', '7-9'];
-
-/** Upper yard count for each booking-form bracket. 7–9 is labeled 7–15 yards. */
+/** Inclusive upper yard count. Yards above a tier snap up to the next price until a full trailer. */
 const VOLUME_MAX_YARDS: Record<JunkVolume, number> = {
   '1-2': 2,
   '3-4': 4,
-  '5-6': 6,
-  '7-9': 15,
+  '5-7': 7,
+  '8-11': 11,
+  '12-full': TRAILER_CUBIC_YARDS,
 };
 
+/** Yardage shown in the load builder, rounded to a tenth so the price matches the number on screen. */
+export function displayedYards(yards: number): number {
+  return Math.round(yards * 10) / 10;
+}
+
+/** One price. The name stays so every tier display goes through this helper. */
 export function formatPriceRange(row: VolumePrice): string {
-  return `$${row.min}–$${row.max}`;
+  return `$${row.price}`;
 }
 
 export function estimateForYards(yards: number): (VolumePrice & { volume: JunkVolume }) | null {
-  if (yards <= 0) return null;
+  const shown = displayedYards(yards);
+  if (shown <= 0 || shown > TRAILER_CUBIC_YARDS) return null;
   for (const volume of VOLUME_ORDER) {
-    if (yards <= VOLUME_MAX_YARDS[volume]) {
+    if (shown <= VOLUME_MAX_YARDS[volume]) {
       return { volume, ...VOLUME_PRICING[volume] };
     }
   }

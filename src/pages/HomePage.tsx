@@ -11,12 +11,12 @@ import { Hero } from '../components/home/Hero';
 import { HowItWorks } from '../components/home/HowItWorks';
 import { LoadBuilder } from '../components/home/LoadBuilder';
 import { DISCOUNT_NOTE, ESTIMATE_APPROVAL_NOTE, BALLPARK_NOTE, GOOGLE_REVIEW_URL, JOBBER_REQUEST_URL, ONSITE_QUOTE_NOTE, PHONE_DISPLAY } from '../lib/contact';
-import { formatPriceRange, SINGLE_ITEM_FROM, VOLUME_PRICING } from '../lib/pricing';
+import { formatPriceRange, SINGLE_ITEM_FROM, TRAILER_CUBIC_YARDS, VOLUME_ORDER, VOLUME_PRICING } from '../lib/pricing';
 import { TOWN_GROUPS, TOWN_PAGES, townPath } from '../data/towns';
 
 const EXAMPLE_SMS_HREF = `sms:5038743705?&body=${encodeURIComponent("Hi, I've got an old couch and 6 bags of yard debris in Canby, here's a pic")}`;
 
-const VOLUME_ROWS = (Object.keys(VOLUME_PRICING) as Array<keyof typeof VOLUME_PRICING>).map((key) => VOLUME_PRICING[key]);
+const VOLUME_ROWS = VOLUME_ORDER.map((key) => VOLUME_PRICING[key]);
 
 const HAULS = [
   'Appliances',
@@ -32,7 +32,7 @@ export function HomePage() {
     <div>
       <SEOHead
         title="Bare Acre Hauling | Junk Removal in Molalla, OR"
-        description="Veteran-owned junk removal in Molalla, OR. Text a photo for a quote. Jobs start at $155. You approve the price before we load. Open 7:00 AM to 7:00 PM every day. Call 503-874-3705."
+        description={`Veteran-owned junk removal in Molalla, OR. Jobs start at $${SINGLE_ITEM_FROM}. Text a photo for a quote. You approve the price before we load. Call 503-874-3705.`}
         canonical="https://bareacrehauling.com/"
       />
       <FAQSchema />
@@ -130,7 +130,7 @@ export function HomePage() {
           <div>
             <h2 className="text-5xl text-forest sm:text-6xl">What a load runs</h2>
             <p className="mt-4 text-lg leading-snug text-[#3c3832]">
-              Single items from ${SINGLE_ITEM_FROM}. The other numbers are the same brackets as the booking form.
+              Jobs start at ${SINGLE_ITEM_FROM}. One price for each load size, the same tiers as the booking form.
             </p>
             <p className="mt-4 text-base leading-relaxed text-[#3c3832]">
               We haul {HAULS.slice(0, -1).join(', ').toLowerCase()}, and {HAULS[HAULS.length - 1].toLowerCase()}. If it isn’t hazardous, ask.
@@ -143,27 +143,30 @@ export function HomePage() {
           </div>
           <div className="rise">
             <table className="w-full border-collapse text-left">
-              <caption className="sr-only">Junk removal estimates from the booking form</caption>
+              <caption className="sr-only">Junk removal prices, one price per load size</caption>
               <thead>
                 <tr className="border-b-2 border-forest text-sm font-semibold text-forest">
                   <th scope="col" className="py-3 pr-4 font-semibold">Load</th>
-                  <th scope="col" className="py-3 font-semibold">Estimate</th>
+                  <th scope="col" className="py-3 font-semibold">Price</th>
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-b border-forest/15">
-                  <th scope="row" className="py-3 pr-4 font-semibold">Single item</th>
-                  <td className="py-3">from ${SINGLE_ITEM_FROM}</td>
-                </tr>
                 {VOLUME_ROWS.map((row) => (
-                  <tr key={row.label} className="border-b border-forest/15 last:border-0">
+                  <tr key={row.label} className="border-b border-forest/15">
                     <th scope="row" className="py-3 pr-4 font-semibold">
-                      {row.label}
-                      <span className="mt-0.5 block text-sm font-normal text-[#5C564C]">{row.detail}</span>
+                      {row.detail}
+                      <span className="mt-0.5 block text-sm font-normal text-[#5C564C]">{row.label}</span>
                     </th>
                     <td className="py-3 align-top">{formatPriceRange(row)}</td>
                   </tr>
                 ))}
+                <tr>
+                  <th scope="row" className="py-3 pr-4 font-semibold">
+                    More than a full trailer
+                    <span className="mt-0.5 block text-sm font-normal text-[#5C564C]">Over {TRAILER_CUBIC_YARDS} yards</span>
+                  </th>
+                  <td className="py-3 align-top">Onsite quote</td>
+                </tr>
               </tbody>
             </table>
             <p className="mt-4 text-sm leading-relaxed text-[#3c3832]">{BALLPARK_NOTE} {ESTIMATE_APPROVAL_NOTE}</p>

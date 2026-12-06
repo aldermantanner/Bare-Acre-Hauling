@@ -1,3 +1,4 @@
+import { TRAILER_CUBIC_YARDS } from '../../lib/pricing';
 import type { Placement } from './loadItems';
 
 /** Top-down 7×14 dump trailer. Phones use this; desktop uses it until the 3D view is ready. */
@@ -36,7 +37,7 @@ export function TrailerStage({ placements }: { placements: Placement[] }) {
           </div>
         </div>
       </div>
-      <p className="text-center text-sm text-[#5C564C]">7 ft wide · 14 ft long · 4 ft sides · about 14.5 cubic yards</p>
+      <p className="text-center text-sm text-[#5C564C]">7 ft wide · 14 ft long · 4 ft sides · {TRAILER_CUBIC_YARDS} cubic yards</p>
     </div>
   );
 }
