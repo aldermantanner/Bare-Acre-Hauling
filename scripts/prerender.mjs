@@ -23,6 +23,9 @@ const routes = [
   '/termsandconditions',
   '/ad-landing',
   '/yard-debris',
+  '/demolition',
+  '/hot-tub-removal',
+  '/cleanouts',
 ];
 
 function chromePath() {

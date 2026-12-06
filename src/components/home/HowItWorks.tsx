@@ -1,24 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
 import { Photo } from '../Photo';
 import { useScrub } from '../premium/useScrub';
+import { DRIVEWAY_AFTER, DRIVEWAY_BEFORE } from '../../data/jobPhotos';
 import { ONSITE_QUOTE_NOTE } from '../../lib/contact';
 
 const STEPS = [
   {
     title: 'Text us a photo',
     text: 'Send a picture of the pile, and say which town you’re in.',
-    webp: '/before-real.webp',
-    jpg: '/before-real.jpg',
-    alt: 'Driveway covered in furniture, lumber, and household junk',
-    width: 1200,
-    height: 900,
-    objectPosition: 'center 32%',
+    ...DRIVEWAY_BEFORE,
   },
   {
     title: 'We send a price',
     text: 'Tanner looks at the photo and texts a price for that load.',
     webp: '/owner-tanner.webp',
     jpg: '/owner-tanner.jpg',
+    avif: '/owner-tanner.avif',
     alt: 'Tanner Alderman, owner of Bare Acre Hauling, standing by the dump trailer',
     width: 600,
     height: 1056,
@@ -29,7 +26,9 @@ const STEPS = [
     text: 'If the price isn’t right, nothing goes on the trailer.',
     webp: '/crew-loading.webp',
     jpg: '/crew-loading.jpg',
+    avif: '/crew-loading.avif',
     webpSrcSet: '/crew-loading-640.webp 640w, /crew-loading.webp 1280w',
+    avifSrcSet: '/crew-loading-640.avif 640w, /crew-loading.avif 1280w',
     alt: 'Loading a refrigerator, mattress, and furniture onto the trailer',
     width: 1280,
     height: 853,
@@ -38,12 +37,7 @@ const STEPS = [
   {
     title: 'We haul it and clean up',
     text: 'We load the trailer and leave the spot clear.',
-    webp: '/after.webp',
-    jpg: '/after.jpg',
-    alt: 'Cleared driveway after the junk was hauled away',
-    width: 1050,
-    height: 1400,
-    objectPosition: 'center 55%',
+    ...DRIVEWAY_AFTER,
   },
 ];
 
@@ -59,8 +53,12 @@ export function HowItWorks() {
       const link = document.createElement('link');
       link.rel = 'preload';
       link.as = 'image';
-      link.href = step.webp;
-      link.type = 'image/webp';
+      link.type = 'image/avif';
+      link.href = step.avif;
+      if (step.avifSrcSet) {
+        link.imageSrcset = step.avifSrcSet;
+        link.imageSizes = '(min-width: 1024px) 56vw, 100vw';
+      }
       document.head.appendChild(link);
       return link;
     });
@@ -106,6 +104,8 @@ export function HowItWorks() {
                 <Photo
                   webp={step.webp}
                   jpg={step.jpg}
+                  avif={step.avif}
+                  avifSrcSet={step.avifSrcSet}
                   webpSrcSet={step.webpSrcSet}
                   alt={step.alt}
                   width={step.width}
@@ -127,6 +127,8 @@ export function HowItWorks() {
               <Photo
                 webp={step.webp}
                 jpg={step.jpg}
+                avif={step.avif}
+                avifSrcSet={step.avifSrcSet}
                 webpSrcSet={step.webpSrcSet}
                 alt=""
                 width={step.width}

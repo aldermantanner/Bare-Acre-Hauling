@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
 import { MessageSquare, Phone } from 'lucide-react';
+import { GoogleRatingBadge } from './GoogleRatingBadge';
 import { Logo } from './Logo';
 import { QuoteActions } from './QuoteActions';
 import { LocalBusinessSchema } from './LocalBusinessSchema';
@@ -224,6 +225,9 @@ function AdLandingFooter() {
           {PHONE_DISPLAY}
         </a>
       </p>
+      <div className="mt-1 flex justify-center">
+        <GoogleRatingBadge tone="on-dark" />
+      </div>
       <p className="mt-2">Hours: {AD_HOURS_LINE}</p>
       <p className="mt-4">
         <a href="/privacypolicy" className="underline underline-offset-2 hover:text-white">

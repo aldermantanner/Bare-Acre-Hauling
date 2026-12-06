@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { MessageSquare } from 'lucide-react';
 import { Photo } from '../Photo';
+import { GoogleRatingBadge } from '../GoogleRatingBadge';
+import { DRIVEWAY_BEFORE, TRUCK_SIGN } from '../../data/jobPhotos';
 import { DISCOUNT_NOTE, HOURS_LINE, MINIMUM_PRICE_NOTE, PHONE_SMS_HREF } from '../../lib/contact';
 
 export function Hero() {
@@ -80,21 +82,27 @@ export function Hero() {
     };
   }, []);
 
+  useEffect(() => {
+    const link = document.createElement('link');
+    link.rel = 'preload';
+    link.as = 'image';
+    link.type = 'image/avif';
+    link.href = TRUCK_SIGN.avif;
+    link.imageSrcset = TRUCK_SIGN.avifSrcSet;
+    link.imageSizes = '100vw';
+    document.head.appendChild(link);
+    return () => link.remove();
+  }, []);
+
   return (
     <section ref={sectionRef} className="hero-scrub relative h-[165vh] bg-forest text-cream" aria-label="Introduction">
       <div className="sticky top-0 h-screen overflow-hidden">
         <div ref={firstRef} className="hero-first absolute inset-0">
           <Photo
-            webp="/work/truck-and-trailer-1200.webp"
-            jpg="/work/truck-and-trailer-600.jpg"
-            webpSrcSet="/work/truck-and-trailer-600.webp 600w, /work/truck-and-trailer-800.webp 800w, /work/truck-and-trailer-1200.webp 1200w"
-            jpgSrcSet="/work/truck-and-trailer-600.jpg 600w, /work/truck-and-trailer-1200.jpg 1200w"
+            {...TRUCK_SIGN}
             sizes="100vw"
-            alt="White Bare Acre Hauling truck hitched to a dump trailer on a yard cleanup"
-            width={1200}
-            height={1600}
             pictureClassName="absolute inset-0"
-            className="h-full w-full object-cover object-[center_45%]"
+            className="h-full w-full object-cover"
             loading="eager"
             fetchPriority="high"
             onLoad={() => setShowSecond(true)}
@@ -102,14 +110,10 @@ export function Hero() {
         </div>
         <div ref={secondRef} className="hero-second absolute inset-0 opacity-0">
           {showSecond && <Photo
-            webp="/before-real.webp"
-            jpg="/before-real.jpg"
+            {...DRIVEWAY_BEFORE}
             sizes="100vw"
-            alt="Driveway covered in furniture, lumber, and household junk before removal"
-            width={1200}
-            height={900}
             pictureClassName="absolute inset-0"
-            className="h-full w-full object-cover object-[center_32%]"
+            className="h-full w-full object-cover"
             loading="lazy"
             fetchPriority="low"
           />}
@@ -123,8 +127,9 @@ export function Hero() {
               <span className="block whitespace-nowrap">from here.</span>
             </h1>
             <p className="mt-4 max-w-xl text-lg leading-snug text-cream sm:text-xl">
-              Junk and debris removal out of Molalla. Appliances, garage piles, yard debris, and cleanouts.
+              Junk, debris, and light demolition out of Molalla. Appliances, cleanouts, yard debris, sheds, and decks.
             </p>
+            <GoogleRatingBadge tone="on-dark" className="mt-3" />
             <p className="mt-3 max-w-xl text-base font-semibold text-cream">{MINIMUM_PRICE_NOTE}</p>
             <p className="mt-2 max-w-xl text-base font-semibold text-[#F3E2C4]">{DISCOUNT_NOTE}</p>
             <p className="mt-2 text-sm text-[#E7E1D4]">Hours: {HOURS_LINE}</p>

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { SEOHead } from '../components/SEOHead';
 import { AdLandingActions, AdLandingShell, CustomerReviews } from '../components/AdLandingChrome';
 import { JunkRemovalPricing } from '../components/JunkRemovalPricing';
@@ -9,10 +10,10 @@ import { SINGLE_ITEM_FROM } from '../lib/pricing';
 const HAUL_ITEMS = [
   'Furniture',
   'Appliances',
-  'Hot tubs',
   'Mattresses',
   'Yard debris',
   'Garage and estate cleanouts',
+  'Light demolition',
 ];
 
 const CITIES = [
@@ -183,6 +184,12 @@ export function AdLandingPage() {
               </li>
             ))}
           </ul>
+          <p className="mt-4 text-sm text-[#3c3832]">
+            Hot tub and other tear-downs are priced from photos or an onsite quote.{' '}
+            <Link to="/demolition" className="font-semibold text-ember-deep">Light demolition</Link>
+            {' · '}
+            <Link to="/hot-tub-removal" className="font-semibold text-ember-deep">Hot tub removal</Link>
+          </p>
 
           <h2 id="area-heading" className="mt-12 text-4xl text-forest">Service area</h2>
           <p className="mt-2 text-[#3c3832]">From Molalla through Clackamas County and into the Salem area.</p>

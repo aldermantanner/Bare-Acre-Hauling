@@ -10,11 +10,12 @@ import { BeforeAfterSlider } from '../components/home/BeforeAfterSlider';
 import { Hero } from '../components/home/Hero';
 import { HowItWorks } from '../components/home/HowItWorks';
 import { LoadBuilder } from '../components/home/LoadBuilder';
-import { DISCOUNT_NOTE, ESTIMATE_APPROVAL_NOTE, BALLPARK_NOTE, GOOGLE_REVIEW_URL, JOBBER_REQUEST_URL, ONSITE_QUOTE_NOTE, PHONE_DISPLAY } from '../lib/contact';
+import { DISCOUNT_NOTE, ESTIMATE_APPROVAL_NOTE, BALLPARK_NOTE, GOOGLE_REVIEW_URL, JOBBER_REQUEST_URL, ONSITE_QUOTE_NOTE, PHONE_DISPLAY, smsHref } from '../lib/contact';
 import { formatPriceRange, SINGLE_ITEM_FROM, TRAILER_CUBIC_YARDS, VOLUME_ORDER, VOLUME_PRICING } from '../lib/pricing';
 import { TOWN_GROUPS, TOWN_PAGES, townPath } from '../data/towns';
+import { DRIVEWAY_AFTER, DRIVEWAY_BEFORE, SIDE_YARD_AFTER, SIDE_YARD_BEFORE, SIDE_YARD_LOADING, TRUCK_SIGN } from '../data/jobPhotos';
 
-const EXAMPLE_SMS_HREF = `sms:5038743705?&body=${encodeURIComponent("Hi, I've got an old couch and 6 bags of yard debris in Canby, here's a pic")}`;
+const EXAMPLE_SMS_HREF = smsHref("Hi, I've got an old couch and 6 bags of yard debris in Canby, here's a pic");
 
 const VOLUME_ROWS = VOLUME_ORDER.map((key) => VOLUME_PRICING[key]);
 
@@ -24,6 +25,8 @@ const HAULS = [
   'Garage cleanouts',
   'House and estate cleanouts',
   'Yard debris',
+  'Light demolition',
+  'Hot tub removal',
   'Remodel leftovers',
 ];
 
@@ -31,8 +34,8 @@ export function HomePage() {
   return (
     <div>
       <SEOHead
-        title="Bare Acre Hauling | Junk Removal in Molalla, OR"
-        description={`Veteran-owned junk removal in Molalla, OR. Jobs start at $${SINGLE_ITEM_FROM}. Text a photo for a quote. You approve the price before we load. Call 503-874-3705.`}
+        title="Bare Acre Hauling | Junk Removal and Light Demolition in Molalla, OR"
+        description={`Veteran-owned junk removal and light demolition in Molalla, OR. Jobs start at $${SINGLE_ITEM_FROM}. Sheds, decks, cleanouts, and yard debris. Text a photo for a price. Call 503-874-3705.`}
         canonical="https://bareacrehauling.com/"
       />
       <FAQSchema />
@@ -42,6 +45,45 @@ export function HomePage() {
       <Hero />
       <LoadBuilder />
       <HowItWorks />
+
+      <section id="demolition" className="bg-forest px-4 py-16 text-cream sm:px-6 lg:py-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+          <div>
+            <p className="text-sm font-semibold text-[#E7E1D4]">Light demolition</p>
+            <h2 className="mt-2 text-5xl text-cream sm:text-6xl">Sheds, decks, and tear-outs.</h2>
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-[#E7E1D4]">
+              Shed tear-down, deck removal, fence removal, interior tear-outs, playsets, gazebos, and hot tubs. Text photos for a price. Bigger projects get an onsite quote. You approve the price before we start. We tear it down, load it, haul it, and sweep up.
+            </p>
+            <ul className="mt-6 grid gap-2 sm:grid-cols-2">
+              {['Shed tear-down', 'Deck removal', 'Fence removal', 'Interior tear-outs', 'Playsets and gazebos', 'Hot tub removal'].map((item) => (
+                <li key={item} className="border-b border-cream/20 py-2 font-semibold">{item}</li>
+              ))}
+            </ul>
+            <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
+              <Link to="/demolition" className="inline-flex min-h-11 items-center font-bold text-cream underline decoration-cream/40 underline-offset-4">
+                See light demolition
+              </Link>
+              <Link to="/hot-tub-removal" className="inline-flex min-h-11 items-center font-semibold text-[#E7E1D4] underline underline-offset-4">
+                Hot tub removal
+              </Link>
+              <Link to="/cleanouts" className="inline-flex min-h-11 items-center font-semibold text-[#E7E1D4] underline underline-offset-4">
+                Garage and estate cleanouts
+              </Link>
+            </p>
+          </div>
+          <figure>
+            <Photo
+              {...TRUCK_SIGN}
+              sizes="(min-width: 1024px) 32rem, 100vw"
+              pictureClassName="block"
+              className="aspect-[3/4] w-full object-cover"
+            />
+            <figcaption className="mt-2 text-sm text-[#E7E1D4]">
+              Tanner&apos;s truck and trailer on a junk haul, with the sidewalk sign out. This photo is not a demolition job.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
 
       <section className="bg-cream" aria-labelledby="owner-heading">
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[18rem_1fr] lg:gap-16 lg:py-24">
@@ -82,6 +124,7 @@ export function HomePage() {
             <BeforeAfterSlider
               caption="Driveway cleanout"
               before={{
+                avif: '/before-real.avif',
                 webp: '/before-real.webp',
                 jpg: '/before-real.jpg',
                 alt: 'Driveway covered in junk and debris before removal',
@@ -90,6 +133,7 @@ export function HomePage() {
                 objectPosition: 'center 35%',
               }}
               after={{
+                avif: '/after.avif',
                 webp: '/after.webp',
                 jpg: '/after.jpg',
                 alt: 'Clean cleared driveway after junk removal',
@@ -101,8 +145,10 @@ export function HomePage() {
             <BeforeAfterSlider
               caption="Yard debris and scrap wood"
               before={{
+                avif: '/work/yard-cleanup-before-1200.avif',
                 webp: '/work/yard-cleanup-before-1200.webp',
                 jpg: '/work/yard-cleanup-before-600.jpg',
+                avifSrcSet: '/work/yard-cleanup-before-600.avif 600w, /work/yard-cleanup-before-1200.avif 1200w',
                 webpSrcSet: '/work/yard-cleanup-before-600.webp 600w, /work/yard-cleanup-before-1200.webp 1200w',
                 jpgSrcSet: '/work/yard-cleanup-before-600.jpg 600w, /work/yard-cleanup-before-1200.jpg 1200w',
                 alt: 'Pile of yard debris and scrap wood in front of a white truck and dump trailer',
@@ -111,8 +157,10 @@ export function HomePage() {
                 objectPosition: 'center 58%',
               }}
               after={{
+                avif: '/work/yard-cleanup-after-1200.avif',
                 webp: '/work/yard-cleanup-after-1200.webp',
                 jpg: '/work/yard-cleanup-after-600.jpg',
+                avifSrcSet: '/work/yard-cleanup-after-600.avif 600w, /work/yard-cleanup-after-1200.avif 1200w',
                 webpSrcSet: '/work/yard-cleanup-after-600.webp 600w, /work/yard-cleanup-after-1200.webp 1200w',
                 jpgSrcSet: '/work/yard-cleanup-after-600.jpg 600w, /work/yard-cleanup-after-1200.jpg 1200w',
                 alt: 'Cleared field after a yard debris and scrap wood cleanup, with the trailer at the edge',
@@ -121,7 +169,51 @@ export function HomePage() {
                 objectPosition: 'center 62%',
               }}
             />
+            <BeforeAfterSlider
+              caption="Driveway pile, before and after. Bags, a pop-up canopy, a mattress pad, and a scooter."
+              before={DRIVEWAY_BEFORE}
+              after={DRIVEWAY_AFTER}
+            />
+            <BeforeAfterSlider
+              caption="Same side-yard job, before and after. A box spring, headboard, grill, wheelbarrow, and boards. The angles differ a bit."
+              before={SIDE_YARD_BEFORE}
+              after={SIDE_YARD_AFTER}
+            />
           </div>
+        </div>
+      </section>
+
+      <section id="recent-jobs" className="bg-cream px-4 py-16 sm:px-6 lg:py-24" aria-labelledby="recent-jobs-heading">
+        <div className="mx-auto max-w-6xl">
+          <h2 id="recent-jobs-heading" className="text-5xl text-forest sm:text-6xl">Recent jobs</h2>
+          <p className="mt-3 max-w-xl text-lg text-[#3c3832]">
+            Real hauls around the area. These photos are junk and yard piles, not demolition jobs.
+          </p>
+          <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { photo: TRUCK_SIGN, caption: 'Truck, trailer, and sidewalk sign on a junk haul.' },
+              { photo: DRIVEWAY_BEFORE, caption: 'Before. Bags, a pop-up canopy, a mattress pad, and a scooter at a circular driveway.' },
+              { photo: DRIVEWAY_AFTER, caption: 'After. The same driveway, cleared.' },
+              { photo: SIDE_YARD_BEFORE, caption: 'Before. A side yard with a box spring, headboard, grill, wheelbarrow, and boards.' },
+              { photo: SIDE_YARD_LOADING, caption: 'Mid-job. The grill is by the gate and the trailer is loaded in the driveway.' },
+              { photo: SIDE_YARD_AFTER, caption: 'After. The same side yard, cleared. The angle is a bit different.' },
+            ].map((item) => (
+              <figure key={item.caption}>
+                <Photo
+                  {...item.photo}
+                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
+                  pictureClassName="block"
+                  className="aspect-[3/4] w-full object-cover"
+                />
+                <figcaption className="mt-2 text-sm text-[#5C564C]">{item.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="mt-6">
+            <Link to="/cleanouts" className="font-semibold text-ember-deep underline decoration-ember/40 underline-offset-4">
+              Garage and estate cleanouts
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -133,7 +225,7 @@ export function HomePage() {
               Jobs start at ${SINGLE_ITEM_FROM}. One price for each load size, the same tiers as the booking form.
             </p>
             <p className="mt-4 text-base leading-relaxed text-[#3c3832]">
-              We haul {HAULS.slice(0, -1).join(', ').toLowerCase()}, and {HAULS[HAULS.length - 1].toLowerCase()}. If it isn’t hazardous, ask.
+              We haul {HAULS.slice(0, -1).join(', ').toLowerCase()}, and {HAULS[HAULS.length - 1].toLowerCase()}. If it isn’t hazardous, ask. Tear-downs are priced from photos or an onsite quote, not from the table below.
             </p>
             <p className="mt-4">
               <Link to="/pricing" className="font-semibold text-ember-deep underline decoration-ember/40 underline-offset-4">

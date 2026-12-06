@@ -4,10 +4,29 @@ export const PHONE_DISPLAY = '503-874-3705';
 export const PHONE_TEL_HREF = 'tel:503-874-3705';
 
 export const SMS_QUOTE_BODY = "Hi, I'd like a junk removal quote. Here's a photo:";
-/** Digits only. iOS Messages drops a body that uses ?body= and keeps ?&body=. */
-const SMS_IOS_NUMBER = '5038743705';
-/** iOS Messages drops a body that uses ?body= and keeps ?&body=. */
-export const PHONE_SMS_HREF = `sms:${SMS_IOS_NUMBER}?&body=${encodeURIComponent(SMS_QUOTE_BODY)}`;
+/** Digits only. The href uses ?body= (Android and the SMS URI). iOS is rewritten to &body= on click. */
+const SMS_NUMBER = '5038743705';
+
+/** Android, desktop, and RFC 5724. iOS Messages gets &body= from the click rewriter. */
+export function smsHref(body: string, number = SMS_NUMBER): string {
+  return `sms:${number}?body=${encodeURIComponent(body)}`;
+}
+
+/**
+ * Pick the separator at the moment of use. iPhone and iPad want &body= with no question mark.
+ * Anchors should stay on smsHref() so prerendered HTML does not hydrate to a different href.
+ */
+export function smsHrefForDevice(body: string, number = SMS_NUMBER): string {
+  const digits = number.replace(/\D/g, '') || SMS_NUMBER;
+  const encoded = encodeURIComponent(body);
+  const applePhone =
+    typeof navigator !== 'undefined' &&
+    (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+  return applePhone ? `sms:${digits}&body=${encoded}` : `sms:${digits}?body=${encoded}`;
+}
+
+export const PHONE_SMS_HREF = smsHref(SMS_QUOTE_BODY);
 
 export const ESTIMATE_DISCOUNT_NOTE =
   'Veterans, first responders, police, and first-time customers get 10% off.';
@@ -16,10 +35,10 @@ export const ESTIMATE_APPROVAL_NOTE = 'You approve the price before we load.';
 
 export const ONSITE_QUOTE_NOTE = 'For bigger projects we can come out and give an onsite quote.';
 
-/** Prefills the town and load size. Uses the iOS-safe sms:5038743705?&body= form. */
+/** Prefills the town and load size. */
 export function photoQuoteSmsHref(town: string, loadPhrase: string): string {
   const body = `Hi, I'd like a junk removal quote for ${loadPhrase} in ${town}. Here's a photo:`;
-  return `sms:${SMS_IOS_NUMBER}?&body=${encodeURIComponent(body)}`;
+  return smsHref(body);
 }
 
 export const JOBBER_REQUEST_URL =

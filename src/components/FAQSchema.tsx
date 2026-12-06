@@ -13,7 +13,15 @@ export function FAQSchema() {
           "name": "What junk removal services do you offer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We offer appliance removal, general trash and junk removal, debris removal, yard cleanup, garage cleanouts, complete house cleanouts, hoarder house cleanouts, furniture removal, and commercial junk removal. If it's not hazardous, we can likely haul it."
+            "text": "We haul appliances, trash and junk, yard debris, garage cleanouts, house and estate cleanouts, furniture, and commercial junk. We also do light demolition: shed tear-down, deck removal, fence removal, interior tear-outs, playsets, gazebos, and hot tubs. If it is not hazardous, ask."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you do demolition?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Light demolition includes shed tear-down and removal, deck removal, fence removal, interior tear-outs (kitchen and bath cabinets, carpet, drywall, and flooring), playsets, gazebos, and hot tub tear-down. Text photos for a price. Bigger projects get an onsite quote. You approve the price before we start. We tear it down, load it, haul it, and sweep up."
           }
         },
         {

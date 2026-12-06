@@ -4,16 +4,20 @@ import { SEOHead } from '../components/SEOHead';
 import { Photo } from '../components/Photo';
 import { QuoteActions } from '../components/QuoteActions';
 import { HoursNote } from '../components/HoursNote';
-import { townBySlug, townPath, type TownPage } from '../data/towns';
+import { GoogleRatingBadge } from '../components/GoogleRatingBadge';
+import { demolitionNote } from '../data/demolitionNotes';
+import { townBySlug, townMetaDescription, townPath, townSeoTitle, type TownPage } from '../data/towns';
 import { BUSINESS_DAYS, DISCOUNT_NOTE, ESTIMATE_APPROVAL_NOTE, MINIMUM_PRICE_NOTE, ONSITE_QUOTE_NOTE } from '../lib/contact';
 import { canonicalUrl } from '../lib/paths';
 import { SINGLE_ITEM_FROM } from '../lib/pricing';
 
-const HAULS = [
-  'Furniture and appliances',
-  'Yard debris',
-  'Garage and shed cleanouts',
-  'Construction debris',
+const HAULS: { label: string; to?: string }[] = [
+  { label: 'Furniture and appliances', to: '/pricing' },
+  { label: 'Yard debris', to: '/yard-debris' },
+  { label: 'Garage and estate cleanouts', to: '/cleanouts' },
+  { label: 'Light demolition', to: '/demolition' },
+  { label: 'Hot tub removal', to: '/hot-tub-removal' },
+  { label: 'Construction and remodel debris' },
 ];
 
 function townFaqs(city: string) {
@@ -33,6 +37,10 @@ function townFaqs(city: string) {
     {
       question: 'Who gets 10% off?',
       answer: DISCOUNT_NOTE,
+    },
+    {
+      question: `Do you do demolition in ${city}?`,
+      answer: `Yes. Light demolition in ${city} includes shed tear-down, deck removal, fence removal, interior tear-outs, playsets, gazebos, and hot tubs. Text photos for a price. Bigger projects get an onsite quote. You approve the price before we start.`,
     },
   ];
 }
@@ -124,10 +132,10 @@ export function TownServicePage({ town }: { town: TownPage }) {
   return (
     <>
       <SEOHead
-        title={town.title}
-        description={town.description}
+        title={townSeoTitle(town.city)}
+        description={townMetaDescription(town.city)}
         canonical={canonicalUrl(`/${town.slug}`)}
-        keywords={`junk removal ${town.city}, junk removal ${town.city} OR, ${town.city} junk hauling, Bare Acre Hauling`}
+        keywords={`junk removal ${town.city}, shed removal ${town.city}, deck removal ${town.city}, hot tub removal ${town.city}, garage cleanout ${town.city}, Bare Acre Hauling`}
       />
       <article>
         <div className="bg-forest text-cream">
@@ -151,6 +159,7 @@ export function TownServicePage({ town }: { town: TownPage }) {
               <p className="text-sm font-semibold text-[#E7E1D4]">Veteran-owned · Based in Molalla</p>
               <h1 className="mt-2 text-4xl text-cream sm:text-5xl">{town.h1}</h1>
               <p className="mt-4 font-semibold text-cream">{MINIMUM_PRICE_NOTE}</p>
+              <GoogleRatingBadge tone="on-dark" className="mt-2" />
               <div className="mt-4">
                 <QuoteActions tone="on-dark" appearance="premium" />
               </div>
@@ -170,11 +179,25 @@ export function TownServicePage({ town }: { town: TownPage }) {
             <h2 className="mt-10 text-3xl text-forest">What we haul in {town.city}</h2>
             <ul className="mt-4 border-t border-forest/15">
               {HAULS.map((item) => (
-                <li key={item} className="border-b border-forest/15 py-3 font-semibold text-ink">
-                  {item}
+                <li key={item.label} className="border-b border-forest/15 py-3 font-semibold text-ink">
+                  {item.to ? (
+                    <Link to={item.to} className="hover:text-ember-deep">{item.label}</Link>
+                  ) : (
+                    item.label
+                  )}
                 </li>
               ))}
             </ul>
+            <h2 className="mt-10 text-3xl text-forest">Light demolition in {town.city}</h2>
+            <p className="mt-3 text-lg leading-relaxed text-[#3c3832]">{demolitionNote(town.slug)}</p>
+            <p className="mt-3 text-[#3c3832]">
+              Sheds, decks, fences, interior tear-outs, playsets, gazebos, and hot tubs. Text photos. You approve the price before we start. Tear-downs are priced from photos or an onsite quote, not from the junk trailer tiers.
+            </p>
+            <p className="mt-3">
+              <Link to="/demolition" className="font-semibold text-ember-deep underline underline-offset-4">
+                Light demolition
+              </Link>
+            </p>
             <figure className="mt-8">
               <img
                 src="/work/yard-cleanup-before-600.webp"

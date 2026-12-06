@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { SEOHead } from '../components/SEOHead';
 import { AdLandingActions, AdLandingShell, CustomerReviews } from '../components/AdLandingChrome';
 import { Photo } from '../components/Photo';
@@ -117,6 +118,9 @@ export function YardDebrisPage() {
               </li>
             ))}
           </ul>
+          <p className="mt-4 text-sm text-[#3c3832]">
+            Need a shed, deck, or fence taken down? That is <Link to="/demolition" className="font-semibold text-ember-deep">light demolition</Link>, priced from photos or an onsite quote.
+          </p>
           <div className="mt-6">
             <AdLandingActions tone="on-light" />
           </div>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Quote request</title>
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <!-- Static skeleton so Netlify Forms can detect the React form on /booking. -->
+    <form name="quote-request" method="POST" action="/quote-received.html" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="quote-request" />
+      <input type="hidden" name="subject" value="New quote request from the Bare Acre Hauling site" />
+      <input name="bot-field" />
+      <input type="text" name="name" />
+      <input type="tel" name="phone" />
+      <input type="text" name="location" />
+      <select name="service">
+        <option value="Junk / yard debris">Junk / yard debris</option>
+        <option value="Demolition">Demolition</option>
+        <option value="Hot tub">Hot tub</option>
+        <option value="Cleanout">Cleanout</option>
+      </select>
+      <textarea name="description"></textarea>
+      <input type="date" name="preferred-day" />
+      <input type="file" name="photo" />
+    </form>
+  </body>
+</html>

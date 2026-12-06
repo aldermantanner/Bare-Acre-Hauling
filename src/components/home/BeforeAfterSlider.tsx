@@ -4,6 +4,8 @@ import { Photo } from '../Photo';
 type Shot = {
   webp: string;
   jpg: string;
+  avif?: string;
+  avifSrcSet?: string;
   webpSrcSet?: string;
   jpgSrcSet?: string;
   alt: string;

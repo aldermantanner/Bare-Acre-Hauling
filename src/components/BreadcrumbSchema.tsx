@@ -17,8 +17,12 @@ export function BreadcrumbSchema() {
     ];
 
     const pageNames: { [key: string]: string } = {
-      'booking': 'Book Junk Removal',
+      'booking': 'Get a quote',
       'pricing': 'Junk Removal Pricing',
+      'demolition': 'Light demolition',
+      'hot-tub-removal': 'Hot tub removal',
+      'cleanouts': 'Garage and estate cleanouts',
+      'yard-debris': 'Yard debris removal',
       'customer-portal': 'Customer Portal',
       'payment-success': 'Payment Success'
     };

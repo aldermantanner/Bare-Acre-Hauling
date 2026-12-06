@@ -2,13 +2,23 @@ import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, MessageSquare, X } from 'lucide-react';
 import { Logo } from '../Logo';
-import { PHONE_SMS_HREF } from '../../lib/contact';
+import { GoogleRatingBadge } from '../GoogleRatingBadge';
+import { PHONE_DISPLAY, PHONE_SMS_HREF, PHONE_TEL_HREF } from '../../lib/contact';
 
 const LINKS = [
   { href: '/#how-it-works', id: 'how-it-works', label: 'How it works' },
-  { href: '/#before-after', id: 'before-after', label: 'Before & After' },
+  { href: '/demolition', id: '', label: 'Demolition' },
   { href: '/pricing', id: '', label: 'Pricing' },
   { href: '/#faq', id: 'faq', label: 'FAQ' },
+];
+
+const MORE_LINKS = [
+  { href: '/hot-tub-removal', label: 'Hot tub removal' },
+  { href: '/cleanouts', label: 'Cleanouts' },
+  { href: '/yard-debris', label: 'Yard debris' },
+  { href: '/booking', label: 'Request a quote' },
+  { href: '/service-areas', label: 'Service areas' },
+  { href: '/#before-after', label: 'Before and after' },
 ];
 
 export function SiteHeader() {
@@ -41,7 +51,7 @@ export function SiteHeader() {
               key={link.label}
               href={link.href}
               onClick={go(link.id)}
-              aria-current={link.href === '/pricing' && location.pathname === '/pricing' ? 'page' : undefined}
+              aria-current={link.href !== '/' && location.pathname === link.href ? 'page' : undefined}
               className="text-[15px] font-semibold text-cream hover:text-white"
             >
               {link.label}
@@ -50,6 +60,12 @@ export function SiteHeader() {
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="hidden flex-col items-end leading-tight xl:flex">
+            <a href={PHONE_TEL_HREF} className="text-sm font-bold text-cream hover:text-white">
+              {PHONE_DISPLAY}
+            </a>
+            <GoogleRatingBadge tone="on-dark" compact />
+          </div>
           <a
             href={PHONE_SMS_HREF}
             className="inline-flex min-h-11 shrink-0 items-center gap-1.5 bg-ember px-2.5 text-sm font-bold text-white hover:bg-ember-deep sm:gap-2 sm:px-4"
@@ -80,9 +96,17 @@ export function SiteHeader() {
               {link.label}
             </a>
           ))}
-          <Link to="/service-areas" onClick={() => setOpen(false)} className="flex min-h-11 items-center text-lg font-semibold text-cream">
-            Service areas
-          </Link>
+          {MORE_LINKS.map((link) => (
+            <Link
+              key={link.href}
+              to={link.href}
+              onClick={() => setOpen(false)}
+              className="flex min-h-11 items-center text-lg font-semibold text-cream"
+            >
+              {link.label}
+            </Link>
+          ))}
+          <GoogleRatingBadge tone="on-dark" />
         </div>
       )}
     </header>

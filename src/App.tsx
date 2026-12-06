@@ -36,6 +36,9 @@ const PaymentSuccessPage = lazy(() => import('./pages/PaymentSuccessPage').then(
 const AdCampaignPage = lazy(() => import('./pages/AdCampaignPage').then(m => ({ default: m.AdCampaignPage })));
 const AdLandingPage = lazy(() => import('./pages/AdLandingPage').then(m => ({ default: m.AdLandingPage })));
 const YardDebrisPage = lazy(() => import('./pages/YardDebrisPage').then(m => ({ default: m.YardDebrisPage })));
+const DemolitionPage = lazy(() => import('./pages/DemolitionPage').then(m => ({ default: m.DemolitionPage })));
+const HotTubPage = lazy(() => import('./pages/HotTubPage').then(m => ({ default: m.HotTubPage })));
+const CleanoutPage = lazy(() => import('./pages/CleanoutPage').then(m => ({ default: m.CleanoutPage })));
 const PricingPage = lazy(() => import('./pages/PricingPage').then(m => ({ default: m.PricingPage })));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage').then(m => ({ default: m.PrivacyPolicyPage })));
 const TermsAndConditionsPage = lazy(() => import('./pages/TermsAndConditionsPage').then(m => ({ default: m.TermsAndConditionsPage })));
@@ -82,6 +85,9 @@ function App() {
               <Route path="/ad" element={<Layout><AdCampaignPage /></Layout>} />
               <Route path="/ad-landing" element={<AdLandingPage />} />
               <Route path="/yard-debris" element={<YardDebrisPage />} />
+              <Route path="/demolition" element={<Layout><DemolitionPage /></Layout>} />
+              <Route path="/hot-tub-removal" element={<Layout><HotTubPage /></Layout>} />
+              <Route path="/cleanouts" element={<Layout><CleanoutPage /></Layout>} />
               <Route path="/success" element={<Layout><PaymentSuccessPage /></Layout>} />
               <Route path="/" element={<Layout><HomePage /></Layout>} />
               <Route path="/booking" element={<Layout><BookingPage /></Layout>} />

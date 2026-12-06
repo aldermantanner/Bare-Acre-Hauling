@@ -18,9 +18,9 @@ interface SEOHeadProps {
 }
 
 export function SEOHead({
-  title = 'Bare Acre Hauling | Junk Removal Molalla OR | Veteran Owned | Clackamas County',
-  description = 'Veteran-owned junk removal serving Molalla and Clackamas County, OR. Appliance removal, garage cleanouts, estate cleanouts, hoarder house cleanouts & more. Call 503-874-3705.',
-  keywords = 'junk removal Molalla, appliance removal Oregon, garage cleanout Molalla, estate cleanout Clackamas County, hoarder house cleanout Oregon, debris removal Molalla, veteran owned junk removal',
+  title = 'Bare Acre Hauling | Junk Removal and Light Demolition in Molalla, OR',
+  description = 'Veteran-owned junk removal and light demolition in Molalla, OR. Sheds, decks, cleanouts, and yard debris. Text a photo for a price. Call 503-874-3705.',
+  keywords = 'junk removal Molalla, light demolition Molalla, shed removal Canby, deck removal Oregon City, garage cleanout Molalla, hot tub removal, yard debris removal, veteran owned junk removal',
   ogImage = SHARE_IMAGE,
   ogImageAlt = SHARE_IMAGE_ALT,
   canonical,

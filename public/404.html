@@ -8,6 +8,21 @@
     <meta name="robots" content="noindex, follow" />
     <link rel="canonical" href="https://bareacrehauling.com/404/" />
     <link rel="icon" href="/favicon.ico" />
+    <script>
+      (function () {
+        var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        if (!apple) return;
+        document.addEventListener('click', function (event) {
+          var node = event.target;
+          if (!node || !node.closest) return;
+          var anchor = node.closest('a[href^="sms:"]');
+          if (!anchor) return;
+          var href = anchor.getAttribute('href');
+          if (!href || href.indexOf('?body=') === -1) return;
+          anchor.setAttribute('href', href.replace('?body=', '&body='));
+        }, true);
+      })();
+    </script>
     <style>
       body { margin: 0; font-family: "Source Sans 3", "Segoe UI", sans-serif; background: #F5F1E8; color: #241F1A; }
       header { background: #1F3D2B; color: #F5F1E8; }
@@ -33,7 +48,7 @@
         <a class="brand" href="/">Bare Acre Hauling</a>
         <nav aria-label="Primary">
           <a href="/pricing/">Pricing</a>
-          <a class="text" href="sms:5038743705?&body=Hi%2C%20I'd%20like%20a%20junk%20removal%20quote.%20Here's%20a%20photo%3A">Text a photo</a>
+          <a class="text" href="sms:5038743705?body=Hi%2C%20I%27d%20like%20a%20junk%20removal%20quote.%20Here%27s%20a%20photo%3A">Text a photo</a>
         </nav>
       </div>
     </header>
