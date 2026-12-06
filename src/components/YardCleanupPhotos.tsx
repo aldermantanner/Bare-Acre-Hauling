@@ -1,8 +1,10 @@
 import { Photo } from './Photo';
 
 const BEFORE = {
+  avif: '/work/yard-cleanup-before-1200.avif',
   webp: '/work/yard-cleanup-before-1200.webp',
   jpg: '/work/yard-cleanup-before-600.jpg',
+  avifSrcSet: '/work/yard-cleanup-before-600.avif 600w, /work/yard-cleanup-before-1200.avif 1200w',
   webpSrcSet: '/work/yard-cleanup-before-600.webp 600w, /work/yard-cleanup-before-1200.webp 1200w',
   jpgSrcSet: '/work/yard-cleanup-before-600.jpg 600w, /work/yard-cleanup-before-1200.jpg 1200w',
   width: 1200,
@@ -11,8 +13,10 @@ const BEFORE = {
 };
 
 const AFTER = {
+  avif: '/work/yard-cleanup-after-1200.avif',
   webp: '/work/yard-cleanup-after-1200.webp',
   jpg: '/work/yard-cleanup-after-600.jpg',
+  avifSrcSet: '/work/yard-cleanup-after-600.avif 600w, /work/yard-cleanup-after-1200.avif 1200w',
   webpSrcSet: '/work/yard-cleanup-after-600.webp 600w, /work/yard-cleanup-after-1200.webp 1200w',
   jpgSrcSet: '/work/yard-cleanup-after-600.jpg 600w, /work/yard-cleanup-after-1200.jpg 1200w',
   width: 1200,
@@ -55,8 +59,10 @@ const GALLERY = [
     position: 'center 70%',
   },
   {
+    avif: '/work/truck-and-trailer-1200.avif',
     webp: '/work/truck-and-trailer-1200.webp',
     jpg: '/work/truck-and-trailer-600.jpg',
+    avifSrcSet: '/work/truck-and-trailer-600.avif 600w, /work/truck-and-trailer-800.avif 800w, /work/truck-and-trailer-1200.avif 1200w',
     webpSrcSet: '/work/truck-and-trailer-600.webp 600w, /work/truck-and-trailer-1200.webp 1200w',
     jpgSrcSet: '/work/truck-and-trailer-600.jpg 600w, /work/truck-and-trailer-1200.jpg 1200w',
     width: 1200,
@@ -136,6 +142,8 @@ export function YardCleanupPhotos({ showCombo = false }: YardCleanupPhotosProps)
                 <Photo
                   webp={shot.webp}
                   jpg={shot.jpg}
+                  avif={'avif' in shot ? shot.avif : undefined}
+                  avifSrcSet={'avifSrcSet' in shot ? shot.avifSrcSet : undefined}
                   webpSrcSet={shot.webpSrcSet}
                   jpgSrcSet={shot.jpgSrcSet}
                   sizes="(min-width: 1024px) 240px, 50vw"

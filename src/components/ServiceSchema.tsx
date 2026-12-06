@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { areaServedPlaces } from '../data/serviceArea';
 import { FULL_LOAD_PRICE, SINGLE_ITEM_FROM } from '../lib/pricing';
 
 export function ServiceSchema() {
@@ -11,17 +12,7 @@ export function ServiceSchema() {
       "provider": {
         "@id": "https://bareacrehauling.com"
       },
-      "areaServed": [
-        { "@type": "City", "name": "Molalla", "containedInPlace": { "@type": "State", "name": "Oregon" } },
-        { "@type": "City", "name": "Canby", "containedInPlace": { "@type": "State", "name": "Oregon" } },
-        { "@type": "City", "name": "Oregon City", "containedInPlace": { "@type": "State", "name": "Oregon" } },
-        { "@type": "City", "name": "Woodburn", "containedInPlace": { "@type": "State", "name": "Oregon" } },
-        { "@type": "City", "name": "Silverton", "containedInPlace": { "@type": "State", "name": "Oregon" } },
-        { "@type": "City", "name": "Estacada", "containedInPlace": { "@type": "State", "name": "Oregon" } },
-        { "@type": "City", "name": "Wilsonville", "containedInPlace": { "@type": "State", "name": "Oregon" } },
-        { "@type": "City", "name": "Salem", "containedInPlace": { "@type": "State", "name": "Oregon" } },
-        { "@type": "City", "name": "Keizer", "containedInPlace": { "@type": "State", "name": "Oregon" } }
-      ],
+      "areaServed": areaServedPlaces(),
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Junk Removal Services",
@@ -85,6 +76,24 @@ export function ServiceSchema() {
               "name": "Yard Cleanup & Debris Removal",
               "description": "Brush, branches, yard waste, and construction debris removal.",
               "serviceType": "Yard Cleanup"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Light Demolition",
+              "description": "Shed tear-down and removal, deck removal, fence removal, interior tear-outs, playsets, gazebos, and hot tub tear-down. Priced from photos or an onsite quote. You approve the price before work starts.",
+              "serviceType": "Light Demolition"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Hot Tub Removal",
+              "description": "Hot tub tear-down and haul-away. Priced from photos or an onsite quote.",
+              "serviceType": "Hot Tub Removal"
             }
           }
         ]

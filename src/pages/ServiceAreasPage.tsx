@@ -20,7 +20,7 @@ export function ServiceAreasPage() {
           <p className="text-sm font-semibold text-[#E7E1D4]">Based in Molalla</p>
           <h1 className="mt-2 text-5xl text-cream sm:text-6xl">Towns we haul in</h1>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-[#E7E1D4]">
-            We're based in Molalla and we haul in the towns below. Text a photo of what you've got and we'll send a price.
+            We're based in Molalla and we haul in the towns below. Junk, yard debris, cleanouts, and light demolition. Text a photo of what you've got and we'll send a price.
           </p>
           <p className="mt-4 font-semibold">{MINIMUM_PRICE_NOTE}</p>
           <div className="mt-6">
@@ -51,9 +51,15 @@ export function ServiceAreasPage() {
           );
         })}
         <HoursNote />
-        <p className="mt-6">
+        <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
           <Link to="/pricing" className="font-semibold text-ember-deep underline decoration-ember/40 underline-offset-4">
             See the pricing calculator
+          </Link>
+          <Link to="/demolition" className="font-semibold text-ember-deep underline decoration-ember/40 underline-offset-4">
+            Light demolition
+          </Link>
+          <Link to="/cleanouts" className="font-semibold text-ember-deep underline decoration-ember/40 underline-offset-4">
+            Cleanouts
           </Link>
         </p>
       </div>

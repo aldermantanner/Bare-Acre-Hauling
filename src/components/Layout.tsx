@@ -4,6 +4,7 @@ import { Phone, Menu, X, Facebook, MessageSquare } from 'lucide-react';
 import { Logo } from './Logo';
 import { LocalBusinessSchema } from './LocalBusinessSchema';
 import { HoursNote } from './HoursNote';
+import { GoogleRatingBadge } from './GoogleRatingBadge';
 import { FACEBOOK_URL, GOOGLE_REVIEW_URL, JOBBER_CLIENT_LOGIN_URL, JOBBER_REQUEST_URL, PHONE_DISPLAY, PHONE_SMS_HREF, PHONE_TEL_HREF, TIKTOK_URL } from '../lib/contact';
 import { isPremiumPath } from '../lib/paths';
 import { SiteHeader } from './premium/SiteHeader';
@@ -193,11 +194,22 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </a>
           <p className="mb-2">Veteran Owned & Operated</p>
           <p className="mb-2 text-white">Molalla, OR</p>
-          <p className="mb-4">
+          <p className="mb-2">
             <a href={PHONE_TEL_HREF} className="text-lg font-semibold text-green-400 hover:text-green-300">
               {PHONE_DISPLAY}
             </a>
           </p>
+          <div className="mb-4 flex justify-center">
+            <GoogleRatingBadge tone="on-dark" />
+          </div>
+          <nav aria-label="Services" className="mb-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <Link to="/demolition" onClick={() => window.scrollTo(0, 0)} className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-200 hover:text-white">Light demolition</Link>
+            <Link to="/hot-tub-removal" onClick={() => window.scrollTo(0, 0)} className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-200 hover:text-white">Hot tub removal</Link>
+            <Link to="/cleanouts" onClick={() => window.scrollTo(0, 0)} className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-200 hover:text-white">Cleanouts</Link>
+            <Link to="/yard-debris" onClick={() => window.scrollTo(0, 0)} className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-200 hover:text-white">Yard debris</Link>
+            <Link to="/pricing" onClick={() => window.scrollTo(0, 0)} className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-200 hover:text-white">Pricing</Link>
+            <Link to="/booking" onClick={() => window.scrollTo(0, 0)} className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-200 hover:text-white">Request a quote</Link>
+          </nav>
           <div className="mx-auto mb-6 max-w-md">
             <HoursNote tone="on-dark" />
           </div>

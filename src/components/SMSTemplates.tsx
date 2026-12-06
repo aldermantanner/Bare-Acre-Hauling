@@ -1,4 +1,5 @@
 import { MessageSquare } from 'lucide-react';
+import { smsHrefForDevice } from '../lib/contact';
 import { Booking } from '../lib/supabase';
 
 interface SMSTemplatesProps {
@@ -30,9 +31,7 @@ export function SMSTemplates({ booking, isOpen, onClose }: SMSTemplatesProps) {
   };
 
   const openSmsApp = (phone: string, message: string) => {
-    const cleanPhone = phone.replace(/\D/g, '');
-    const encodedMessage = encodeURIComponent(message);
-    window.open(`sms:${cleanPhone}?body=${encodedMessage}`, '_blank');
+    window.open(smsHrefForDevice(message, phone), '_blank');
   };
 
   return (

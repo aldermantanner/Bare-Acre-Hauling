@@ -1,5 +1,7 @@
 import { useId, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Check, MessageSquare, Phone } from 'lucide-react';
+import { PRICING_TOWN_GROUPS } from '../data/serviceArea';
 import { Photo } from './Photo';
 import {
   ESTIMATE_APPROVAL_NOTE,
@@ -30,67 +32,13 @@ const LOAD_CHOICES: LoadChoice[] = [
   { id: 'two', label: 'More than 1 trailer', phrase: 'more than one trailer', detail: 'A bigger project' },
 ];
 
-/** Counties are where the community sits. Wilsonville and Lake Oswego are listed with Clackamas. */
-const TOWN_GROUPS: { county: string; towns: string[] }[] = [
-  {
-    county: 'Clackamas County',
-    towns: [
-      'Barlow',
-      'Beavercreek',
-      'Boring',
-      'Canby',
-      'Clackamas',
-      'Colton',
-      'Damascus',
-      'Estacada',
-      'Gladstone',
-      'Happy Valley',
-      'Johnson City',
-      'Lake Oswego',
-      'Milwaukie',
-      'Molalla',
-      'Mulino',
-      'Oregon City',
-      'Redland',
-      'Sandy',
-      'Welches',
-      'West Linn',
-      'Wilsonville',
-    ],
-  },
-  {
-    county: 'Marion County',
-    towns: [
-      'Aumsville',
-      'Aurora',
-      'Donald',
-      'Gervais',
-      'Hubbard',
-      'Jefferson',
-      'Keizer',
-      'Monitor',
-      'Mt. Angel',
-      'Salem',
-      'Scotts Mills',
-      'Silverton',
-      'St. Paul',
-      'Stayton',
-      'Sublimity',
-      'Turner',
-      'Woodburn',
-    ],
-  },
-  {
-    county: 'Yamhill and Washington',
-    towns: ['Newberg', 'Tigard', 'Tualatin'],
-  },
-];
+const TOWN_GROUPS = PRICING_TOWN_GROUPS;
 
 const HAUL_ITEMS = [
   'Furniture and appliances',
   'Garage and house cleanouts',
   'Yard debris',
-  'Hot tubs and mattresses',
+  'Mattresses',
 ];
 
 export function JunkRemovalPricing({ compact = false }: { compact?: boolean }) {
@@ -292,6 +240,14 @@ export function JunkRemovalPricing({ compact = false }: { compact?: boolean }) {
                 </li>
               ))}
             </ul>
+            <p className="mt-4 text-sm leading-relaxed text-[#3c3832]">
+              Light demolition is separate from these prices. Sheds, decks, fences, interior tear-outs, and hot tubs are priced from photos or an onsite quote.{' '}
+              <Link to="/demolition" className="font-semibold text-ember-deep">Light demolition</Link>
+              {' · '}
+              <Link to="/hot-tub-removal" className="font-semibold text-ember-deep">Hot tub removal</Link>
+              {' · '}
+              <Link to="/cleanouts" className="font-semibold text-ember-deep">Garage and estate cleanouts</Link>
+            </p>
           </div>
         </>
       )}

@@ -14,6 +14,9 @@ const pages = [
   { path: '/booking/', changefreq: 'weekly', priority: '0.9' },
   { path: '/service-areas/', changefreq: 'monthly', priority: '0.8' },
   { path: '/yard-debris/', changefreq: 'monthly', priority: '0.8' },
+  { path: '/demolition/', changefreq: 'monthly', priority: '0.9' },
+  { path: '/hot-tub-removal/', changefreq: 'monthly', priority: '0.8' },
+  { path: '/cleanouts/', changefreq: 'monthly', priority: '0.8' },
   ...towns.map((slug) => ({ path: `/${slug}/`, changefreq: 'monthly', priority: '0.7' })),
   { path: '/privacypolicy/', changefreq: 'yearly', priority: '0.3' },
   { path: '/termsandconditions/', changefreq: 'yearly', priority: '0.3' },
@@ -42,7 +45,14 @@ for (const file of ['public/sitemap.xml', 'sitemap.xml']) {
   fs.writeFileSync(path.join(root, file), body);
 }
 
-const expected = 5 + towns.length;
+const servicePages = ['/demolition/', '/hot-tub-removal/', '/cleanouts/'];
+for (const servicePath of servicePages) {
+  if (!pages.some((page) => page.path === servicePath)) {
+    console.error(`Sitemap is missing ${servicePath}`);
+    process.exit(1);
+  }
+}
+const expected = 8 + towns.length;
 if (towns.length !== 23) {
   console.error(`Expected 23 town pages, found ${towns.length}`);
   process.exit(1);

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { TOWN_PAGES } from '../data/towns';
+import { areaServedPlaces } from '../data/serviceArea';
 import { FACEBOOK_URL, GOOGLE_PROFILE_URL, TIKTOK_URL } from '../lib/contact';
 import { SINGLE_ITEM_FROM } from '../lib/pricing';
 
@@ -48,16 +48,9 @@ export function LocalBusinessSchema({ closes = '19:00' }: { closes?: string }) {
         "areaServed": "US",
         "availableLanguage": "English"
       },
-      "areaServed": [
-        ...TOWN_PAGES.map((town) => ({
-          "@type": town.placeType,
-          "name": town.city,
-        })),
-        { "@type": "AdministrativeArea", "name": "Clackamas County" },
-        { "@type": "AdministrativeArea", "name": "Marion County" },
-      ],
+      "areaServed": areaServedPlaces(),
       "additionalType": "https://en.wikipedia.org/wiki/Veteran-owned_business",
-      "description": "Veteran-owned junk removal company serving Molalla and Clackamas County, Oregon. Appliance removal, debris removal, garage cleanouts, estate cleanouts, hoarder house cleanouts, yard cleanup, and more.",
+      "description": "Veteran-owned junk removal and light demolition in Molalla, Oregon. Appliance removal, debris removal, garage and estate cleanouts, yard cleanup, shed and deck removal, and hot tub tear-down.",
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Junk Removal Services",
@@ -106,6 +99,30 @@ export function LocalBusinessSchema({ closes = '19:00' }: { closes?: string }) {
               "@type": "Service",
               "name": "Debris Removal",
               "description": "Construction debris, remodel waste, and yard debris removal"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Light Demolition",
+              "description": "Shed tear-down and removal, deck removal, fence removal, interior tear-outs, playsets, gazebos, and hot tub tear-down. Priced from photos or an onsite quote."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Hot Tub Removal",
+              "description": "Hot tub tear-down and haul-away. Priced from photos or an onsite quote."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Garage Cleanouts",
+              "description": "Garage and estate cleanouts. You approve the price before we load."
             }
           }
         ]

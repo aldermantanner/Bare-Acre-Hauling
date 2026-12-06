@@ -1,6 +1,9 @@
 type PhotoProps = {
   webp: string;
   jpg: string;
+  /** Optional AVIF candidate. Served before WebP when the browser supports it. */
+  avif?: string;
+  avifSrcSet?: string;
   alt: string;
   width: number;
   height: number;
@@ -19,6 +22,8 @@ type PhotoProps = {
 export function Photo({
   webp,
   jpg,
+  avif,
+  avifSrcSet,
   alt,
   width,
   height,
@@ -34,6 +39,9 @@ export function Photo({
 }: PhotoProps) {
   return (
     <picture className={pictureClassName}>
+      {(avif || avifSrcSet) && (
+        <source srcSet={avifSrcSet ?? avif} type="image/avif" sizes={sizes} />
+      )}
       <source srcSet={webpSrcSet ?? webp} type="image/webp" sizes={sizes} />
       <img
         src={jpg}

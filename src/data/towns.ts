@@ -1,8 +1,10 @@
-import { SINGLE_ITEM_FROM } from '../lib/pricing';
-
 /** Meta description for a town page. */
+export function townSeoTitle(city: string): string {
+  return `Junk Removal and Shed Removal in ${city}, OR | Bare Acre Hauling`;
+}
+
 export function townMetaDescription(city: string): string {
-  return `Junk removal in ${city}, OR. Furniture, appliances, yard debris, and garage cleanouts. Jobs start at $${SINGLE_ITEM_FROM}. Text a photo.`;
+  return `Junk removal and light demolition in ${city}, OR. Sheds, decks, cleanouts, and yard debris. Text a photo for a price.`;
 }
 
 /**
