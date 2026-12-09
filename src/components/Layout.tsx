@@ -8,6 +8,7 @@ import { GoogleRatingBadge } from './GoogleRatingBadge';
 import { FACEBOOK_URL, GOOGLE_REVIEW_URL, JOBBER_CLIENT_LOGIN_URL, JOBBER_REQUEST_URL, PHONE_DISPLAY, PHONE_SMS_HREF, PHONE_TEL_HREF, TIKTOK_URL } from '../lib/contact';
 import { isPremiumPath } from '../lib/paths';
 import { SiteHeader } from './premium/SiteHeader';
+import { HolidayFooterDecor, HolidayHeaderDecor, HolidaySnow } from './holiday/HolidayTheme';
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -18,9 +19,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className={onPremium ? 'premium-shell min-h-screen bg-cream text-ink' : 'min-h-screen bg-gray-50'}>
+      <HolidaySnow />
       <LocalBusinessSchema />
       {onPremium ? <SiteHeader /> : (
       <header className="sticky top-0 z-50 bg-slate-800 pt-[env(safe-area-inset-top)] shadow-lg">
+        <HolidayHeaderDecor />
         <nav className="max-w-7xl mx-auto px-6 lg:px-12 py-5">
           <div className="flex items-center justify-between gap-12">
             <div className="flex items-center gap-12">
@@ -179,7 +182,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
       <main>{children}</main>
 
-      <footer className="bg-slate-900 text-gray-400 py-8 px-4 sm:px-6 lg:px-8">
+      <footer className="relative bg-slate-900 text-gray-400 py-8 px-4 sm:px-6 lg:px-8">
+        <HolidayFooterDecor />
         <div className="max-w-7xl mx-auto text-center">
           <a
             href="/"
