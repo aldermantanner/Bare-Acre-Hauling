@@ -4,6 +4,7 @@ import { Menu, MessageSquare, X } from 'lucide-react';
 import { Logo } from '../Logo';
 import { GoogleRatingBadge } from '../GoogleRatingBadge';
 import { PHONE_DISPLAY, PHONE_SMS_HREF, PHONE_TEL_HREF } from '../../lib/contact';
+import { HolidayHeaderDecor } from '../holiday/HolidayTheme';
 
 const LINKS = [
   { href: '/#how-it-works', id: 'how-it-works', label: 'How it works' },
@@ -37,6 +38,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#2C4A35] bg-forest pt-[env(safe-area-inset-top)] text-cream">
+      <HolidayHeaderDecor />
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-4 lg:px-6" aria-label="Primary">
         <a href="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
           <Logo className="h-9 w-9 shrink-0 object-contain sm:h-11 sm:w-11" />

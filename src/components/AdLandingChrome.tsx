@@ -14,6 +14,7 @@ import {
   PHONE_SMS_HREF,
   PHONE_TEL_HREF,
 } from '../lib/contact';
+import { HolidayFooterDecor, HolidayHeaderDecor, HolidaySnow } from './holiday/HolidayTheme';
 
 function useAdLandingNoIndex(indexable = false) {
   useEffect(() => {
@@ -187,6 +188,7 @@ export function AdLandingActions({
 function AdLandingHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-forest-mid bg-forest pt-[env(safe-area-inset-top)] text-cream">
+      <HolidayHeaderDecor />
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2">
         <div className="flex min-w-0 items-center gap-2">
           <Logo className="h-8 w-8 flex-shrink-0 object-contain" alt="" />
@@ -217,7 +219,8 @@ function AdLandingHeader() {
 
 function AdLandingFooter() {
   return (
-    <footer className="bg-forest px-4 py-8 text-center text-sm text-[#E7E1D4]">
+    <footer className="relative bg-forest px-4 py-8 text-center text-sm text-[#E7E1D4]">
+      <HolidayFooterDecor />
       <p className="font-semibold text-cream">Bare Acre Hauling</p>
       <p className="mt-1">Molalla, OR</p>
       <p className="mt-2">
@@ -247,6 +250,7 @@ export function AdLandingShell({ seo, children, indexable = false }: { seo: Reac
 
   return (
     <div className="premium-shell min-h-screen bg-cream text-ink">
+      <HolidaySnow />
       <LocalBusinessSchema closes={AD_HOURS_CLOSES} />
       {seo}
       <AdLandingHeader />
