@@ -12,7 +12,7 @@ export const GOOGLE_RATING: {
   reviewUrl: string;
 } = {
   rating: 4.9,
-  count: 16,
+  count: 17,
   reviewUrl: GOOGLE_REVIEW_URL,
 };
 
