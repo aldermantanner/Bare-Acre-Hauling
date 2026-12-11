@@ -245,13 +245,24 @@ function AdLandingFooter() {
   );
 }
 
-export function AdLandingShell({ seo, children, indexable = false }: { seo: ReactNode; children: ReactNode; indexable?: boolean }) {
+export function AdLandingShell({
+  seo,
+  children,
+  indexable = false,
+  includeMinimumPrice = true,
+}: {
+  seo: ReactNode;
+  children: ReactNode;
+  indexable?: boolean;
+  /** Off on /ad-landing, which does not publish a price. */
+  includeMinimumPrice?: boolean;
+}) {
   useAdLandingNoIndex(indexable);
 
   return (
     <div className="premium-shell min-h-screen bg-cream text-ink">
       <HolidaySnow />
-      <LocalBusinessSchema closes={AD_HOURS_CLOSES} />
+      <LocalBusinessSchema closes={AD_HOURS_CLOSES} includeMinimumPrice={includeMinimumPrice} />
       {seo}
       <AdLandingHeader />
       <main>{children}</main>
