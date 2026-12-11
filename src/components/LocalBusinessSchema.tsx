@@ -3,7 +3,14 @@ import { areaServedPlaces } from '../data/serviceArea';
 import { FACEBOOK_URL, GOOGLE_PROFILE_URL, TIKTOK_URL } from '../lib/contact';
 import { SINGLE_ITEM_FROM } from '../lib/pricing';
 
-export function LocalBusinessSchema({ closes = '19:00' }: { closes?: string }) {
+export function LocalBusinessSchema({
+  closes = '19:00',
+  includeMinimumPrice = true,
+}: {
+  closes?: string;
+  /** Off on the ads landing page, which does not publish a price. */
+  includeMinimumPrice?: boolean;
+}) {
   useEffect(() => {
     const schema = {
       "@context": "https://schema.org",
@@ -70,12 +77,16 @@ export function LocalBusinessSchema({ closes = '19:00' }: { closes?: string }) {
               "name": "Full-Service Junk Removal",
               "description": "Complete junk removal where we handle all loading and hauling"
             },
-            "priceSpecification": {
-              "@type": "PriceSpecification",
-              "price": String(SINGLE_ITEM_FROM),
-              "priceCurrency": "USD",
-              "unitText": "minimum"
-            }
+            ...(includeMinimumPrice
+              ? {
+                  priceSpecification: {
+                    "@type": "PriceSpecification",
+                    price: String(SINGLE_ITEM_FROM),
+                    priceCurrency: "USD",
+                    unitText: "minimum",
+                  },
+                }
+              : {})
           },
           {
             "@type": "Offer",
@@ -140,7 +151,7 @@ export function LocalBusinessSchema({ closes = '19:00' }: { closes?: string }) {
     return () => {
       document.getElementById(id)?.remove();
     };
-  }, [closes]);
+  }, [closes, includeMinimumPrice]);
 
   return null;
 }

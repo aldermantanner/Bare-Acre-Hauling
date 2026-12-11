@@ -1,11 +1,10 @@
 import { Link } from 'react-router-dom';
 import { SEOHead } from '../components/SEOHead';
 import { AdLandingActions, AdLandingShell, CustomerReviews } from '../components/AdLandingChrome';
-import { JunkRemovalPricing } from '../components/JunkRemovalPricing';
 import { BeforeAfterSlider } from '../components/home/BeforeAfterSlider';
 import { Photo } from '../components/Photo';
-import { AD_HOURS_LINE, AFTER_HOURS_NOTE, MINIMUM_PRICE_NOTE, PHONE_DISPLAY } from '../lib/contact';
-import { SINGLE_ITEM_FROM } from '../lib/pricing';
+import { SIDE_YARD_BEFORE } from '../data/jobPhotos';
+import { AD_HOURS_LINE, AFTER_HOURS_NOTE, ESTIMATE_APPROVAL_NOTE, PHONE_DISPLAY } from '../lib/contact';
 
 const HAUL_ITEMS = [
   'Furniture',
@@ -14,6 +13,12 @@ const HAUL_ITEMS = [
   'Yard debris',
   'Garage and estate cleanouts',
   'Light demolition',
+];
+
+const APPLIANCE_ITEMS = [
+  'Fridges, washers, and dryers',
+  'Mattresses and box springs',
+  'Couches and other furniture',
 ];
 
 const CITIES = [
@@ -55,11 +60,12 @@ const STEPS = [
 export function AdLandingPage() {
   return (
     <AdLandingShell
+      includeMinimumPrice={false}
       seo={
         <SEOHead
-          title="Junk removal in Clackamas County | Bare Acre Hauling"
-          description={`Veteran-owned junk removal based in Molalla. Starting at $${SINGLE_ITEM_FROM}. Text a photo for a quote, or call ${PHONE_DISPLAY}. You approve the price before we load.`}
-          keywords="junk removal Clackamas County, junk removal Molalla, Bare Acre Hauling"
+          title="Junk removal, appliance and mattress removal | Bare Acre Hauling"
+          description={`Veteran-owned junk removal in Molalla. Appliance removal, mattress removal, and couch removal. Text a photo for a quote, or call ${PHONE_DISPLAY}. You approve the price before we load.`}
+          keywords="junk removal, appliance removal, mattress removal, couch removal, junk removal Molalla"
           canonical="https://bareacrehauling.com/ad-landing"
         />
       }
@@ -70,7 +76,7 @@ export function AdLandingPage() {
           jpg="/crew-loading.jpg"
           webpSrcSet="/crew-loading-640.webp 640w, /crew-loading.webp 1280w"
           sizes="100vw"
-          alt="Loading a refrigerator, mattress, and furniture onto the trailer"
+          alt="Loading a refrigerator for appliance removal, with a mattress and couch already on the trailer"
           width={1280}
           height={853}
           pictureClassName="absolute inset-0"
@@ -89,13 +95,66 @@ export function AdLandingPage() {
             <div className="mt-5">
               <AdLandingActions tone="on-dark" hero showDiscount showReviews showRequestForm />
             </div>
-            <p className="mt-3 text-sm text-[#E7E1D4]">Veteran-owned and based in Molalla. Jobs start at ${SINGLE_ITEM_FROM}.</p>
+            <p className="mt-3 text-sm text-[#E7E1D4]">Veteran-owned and based in Molalla. We haul appliances, mattresses, and couches.</p>
           </div>
         </div>
       </section>
 
-      <section className="border-b border-forest/15 bg-cream px-4 py-8" aria-label="See your estimate">
-        <JunkRemovalPricing compact />
+      <section className="border-b border-forest/15 bg-cream px-4 py-12" aria-labelledby="appliance-heading">
+        <div className="mx-auto max-w-5xl">
+          <h2 id="appliance-heading" className="text-4xl text-forest sm:text-5xl">
+            Appliance & mattress removal
+          </h2>
+          <p className="mt-3 max-w-2xl text-base text-[#3c3832]">
+            Appliance removal, mattress removal, and couch removal are part of junk removal. We pick up the item and haul it away.
+          </p>
+          <ul className="mt-6 border-t border-forest/15 sm:max-w-xl">
+            {APPLIANCE_ITEMS.map((item) => (
+              <li key={item} className="border-b border-forest/15 py-3 font-semibold text-ink">
+                {item}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <figure>
+              <Photo
+                webp="/crew-loading.webp"
+                jpg="/crew-loading.jpg"
+                avif="/crew-loading.avif"
+                webpSrcSet="/crew-loading-640.webp 640w, /crew-loading.webp 1280w"
+                avifSrcSet="/crew-loading-640.avif 640w, /crew-loading.avif 1280w"
+                sizes="(min-width: 640px) 50vw, 100vw"
+                alt="Loading a refrigerator for appliance removal, with a mattress and couch already on the trailer"
+                width={1280}
+                height={853}
+                pictureClassName="block overflow-hidden"
+                className="aspect-[4/3] w-full object-cover"
+                objectPosition="center 42%"
+              />
+            </figure>
+            <figure>
+              <Photo
+                webp={SIDE_YARD_BEFORE.webp}
+                jpg={SIDE_YARD_BEFORE.jpg}
+                avif={SIDE_YARD_BEFORE.avif}
+                webpSrcSet={SIDE_YARD_BEFORE.webpSrcSet}
+                jpgSrcSet={SIDE_YARD_BEFORE.jpgSrcSet}
+                avifSrcSet={SIDE_YARD_BEFORE.avifSrcSet}
+                sizes="(min-width: 640px) 50vw, 100vw"
+                alt="Box spring and furniture in a side yard before mattress removal and junk removal"
+                width={SIDE_YARD_BEFORE.width}
+                height={SIDE_YARD_BEFORE.height}
+                pictureClassName="block overflow-hidden"
+                className="aspect-[4/3] w-full object-cover"
+                objectPosition={SIDE_YARD_BEFORE.objectPosition}
+              />
+            </figure>
+          </div>
+          <p className="mt-4 text-sm text-[#3c3832]">Veteran-owned and fully insured. Text a photo for a quote.</p>
+          <div className="mt-6">
+            <AdLandingActions tone="on-light" />
+          </div>
+        </div>
       </section>
 
       <section className="border-b border-forest/15 bg-cream px-4 py-6" aria-label="Why people call Bare Acre Hauling">
@@ -207,7 +266,7 @@ export function AdLandingPage() {
       <section className="bg-forest px-4 py-14 text-cream">
         <div className="mx-auto max-w-3xl">
           <h2 className="text-5xl text-cream">Text a photo or call.</h2>
-          <p className="mt-2 text-[#E7E1D4]">{MINIMUM_PRICE_NOTE}</p>
+          <p className="mt-2 text-[#E7E1D4]">{ESTIMATE_APPROVAL_NOTE}</p>
           <div className="mt-6">
             <AdLandingActions tone="on-dark" showDiscount showReviews showRequestForm />
           </div>
