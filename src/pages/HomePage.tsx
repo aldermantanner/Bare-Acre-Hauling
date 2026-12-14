@@ -55,13 +55,16 @@ export function HomePage() {
               Shed tear-down, deck removal, fence removal, interior tear-outs, playsets, gazebos, and hot tubs. Text photos for a price. Bigger projects get an onsite quote. You approve the price before we start. We tear it down, load it, haul it, and sweep up.
             </p>
             <ul className="mt-6 grid gap-2 sm:grid-cols-2">
-              {['Shed tear-down', 'Deck removal', 'Fence removal', 'Interior tear-outs', 'Playsets and gazebos', 'Hot tub removal'].map((item) => (
+              {['Carpet removal', 'Shed tear-down', 'Deck and fence removal', 'Interior demolition', 'Playsets and gazebos', 'Hot tub removal'].map((item) => (
                 <li key={item} className="border-b border-cream/20 py-2 font-semibold">{item}</li>
               ))}
             </ul>
             <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
               <Link to="/demolition" className="inline-flex min-h-11 items-center font-bold text-cream underline decoration-cream/40 underline-offset-4">
                 See light demolition
+              </Link>
+              <Link to="/carpet-removal" className="inline-flex min-h-11 items-center font-semibold text-[#E7E1D4] underline underline-offset-4">
+                Carpet removal
               </Link>
               <Link to="/hot-tub-removal" className="inline-flex min-h-11 items-center font-semibold text-[#E7E1D4] underline underline-offset-4">
                 Hot tub removal

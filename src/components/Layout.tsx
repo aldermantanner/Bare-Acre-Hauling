@@ -7,6 +7,7 @@ import { HoursNote } from './HoursNote';
 import { GoogleRatingBadge } from './GoogleRatingBadge';
 import { FACEBOOK_URL, GOOGLE_REVIEW_URL, JOBBER_CLIENT_LOGIN_URL, JOBBER_REQUEST_URL, PHONE_DISPLAY, PHONE_SMS_HREF, PHONE_TEL_HREF, TIKTOK_URL } from '../lib/contact';
 import { isPremiumPath } from '../lib/paths';
+import { FAQ_LINK, NAV_GROUPS, PRICING_LINK } from '../data/nav';
 import { SiteHeader } from './premium/SiteHeader';
 import { HolidayFooterDecor, HolidayHeaderDecor, HolidaySnow } from './holiday/HolidayTheme';
 
@@ -206,13 +207,51 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="mb-4 flex justify-center">
             <GoogleRatingBadge tone="on-dark" />
           </div>
-          <nav aria-label="Services" className="mb-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-            <Link to="/demolition" onClick={() => window.scrollTo(0, 0)} className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-200 hover:text-white">Light demolition</Link>
-            <Link to="/hot-tub-removal" onClick={() => window.scrollTo(0, 0)} className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-200 hover:text-white">Hot tub removal</Link>
-            <Link to="/cleanouts" onClick={() => window.scrollTo(0, 0)} className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-200 hover:text-white">Cleanouts</Link>
-            <Link to="/yard-debris" onClick={() => window.scrollTo(0, 0)} className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-200 hover:text-white">Yard debris</Link>
-            <Link to="/pricing" onClick={() => window.scrollTo(0, 0)} className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-200 hover:text-white">Pricing</Link>
-            <Link to="/booking" onClick={() => window.scrollTo(0, 0)} className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-200 hover:text-white">Request a quote</Link>
+          <nav aria-label="Services" className="mx-auto mb-6 grid max-w-4xl gap-6 text-left sm:grid-cols-3">
+            {NAV_GROUPS.map((group) => (
+              <div key={group.id}>
+                <Link
+                  to={group.href}
+                  onClick={() => window.scrollTo(0, 0)}
+                  className="inline-flex min-h-11 items-center text-sm font-bold uppercase tracking-wide text-white"
+                >
+                  {group.label}
+                </Link>
+                <ul>
+                  {group.items.map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        to={item.href}
+                        onClick={() => window.scrollTo(0, 0)}
+                        className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-200 hover:text-white"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <div>
+              <p className="flex min-h-11 items-center text-sm font-bold uppercase tracking-wide text-white">More</p>
+              <ul>
+                <li>
+                  <Link to={PRICING_LINK.href} onClick={() => window.scrollTo(0, 0)} className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-200 hover:text-white">
+                    {PRICING_LINK.label}
+                  </Link>
+                </li>
+                <li>
+                  <Link to={FAQ_LINK.href} className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-200 hover:text-white">
+                    {FAQ_LINK.label}
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/booking" onClick={() => window.scrollTo(0, 0)} className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-200 hover:text-white">
+                    Request a quote
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </nav>
           <div className="mx-auto mb-6 max-w-md">
             <HoursNote tone="on-dark" />

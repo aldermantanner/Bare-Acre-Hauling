@@ -22,8 +22,26 @@ export function ServiceSchema() {
             "itemOffered": {
               "@type": "Service",
               "name": "Appliance Removal",
-              "description": "Removal of household appliances including refrigerators, washers, dryers, stoves, and dishwashers.",
+              "description": "Refrigerator, washer, dryer, stove, dishwasher, water heater, and freezer removal. Hauled away for disposal, recycling, or donation where possible. You approve the price before we load.",
               "serviceType": "Appliance Removal"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Furniture Removal",
+              "description": "Couch, sectional, recliner, dresser, and bed removal. Hauled away for disposal, recycling, or donation where possible. You approve the price before we load.",
+              "serviceType": "Furniture Removal"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Mattress Removal",
+              "description": "Mattress and box spring removal, any size. Hauled away for disposal, recycling, or donation where possible. You approve the price before we load.",
+              "serviceType": "Mattress Removal"
             }
           },
           {
@@ -76,6 +94,15 @@ export function ServiceSchema() {
               "name": "Yard Cleanup & Debris Removal",
               "description": "Brush, branches, yard waste, and construction debris removal.",
               "serviceType": "Yard Cleanup"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Carpet Removal",
+              "description": "Carpet, pad, and tack strip removal for rooms, houses, rentals, and remodels. Hauled away for disposal. Priced from photos or an onsite quote.",
+              "serviceType": "Carpet Removal"
             }
           },
           {

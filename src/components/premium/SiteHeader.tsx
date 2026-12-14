@@ -1,71 +1,204 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, MessageSquare, X } from 'lucide-react';
+import { ChevronDown, Menu, MessageSquare, Phone, X } from 'lucide-react';
 import { Logo } from '../Logo';
 import { GoogleRatingBadge } from '../GoogleRatingBadge';
 import { PHONE_DISPLAY, PHONE_SMS_HREF, PHONE_TEL_HREF } from '../../lib/contact';
 import { HolidayHeaderDecor } from '../holiday/HolidayTheme';
+import { FAQ_LINK, NAV_GROUPS, PRICING_LINK, isNavCurrent, type NavGroup } from '../../data/nav';
 
-const LINKS = [
-  { href: '/#how-it-works', id: 'how-it-works', label: 'How it works' },
-  { href: '/demolition', id: '', label: 'Demolition' },
-  { href: '/pricing', id: '', label: 'Pricing' },
-  { href: '/#faq', id: 'faq', label: 'FAQ' },
-];
-
-const MORE_LINKS = [
-  { href: '/hot-tub-removal', label: 'Hot tub removal' },
-  { href: '/cleanouts', label: 'Cleanouts' },
-  { href: '/yard-debris', label: 'Yard debris' },
-  { href: '/booking', label: 'Request a quote' },
-  { href: '/service-areas', label: 'Service areas' },
-  { href: '/#before-after', label: 'Before and after' },
-];
+function scrollToId(id: string) {
+  const el = document.getElementById(id);
+  if (!el) return false;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  return true;
+}
 
 export function SiteHeader() {
-  const [open, setOpen] = useState(false);
   const location = useLocation();
+  const navRef = useRef<HTMLElement>(null);
+  const triggerRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const suppressFocusOpen = useRef(false);
+  const openedAt = useRef(0);
+  const ignoreToggle = useRef(false);
+  const openMenuRef = useRef<string | null>(null);
+  const closeTimer = useRef(0);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
 
-  const go = (id: string) => (event: React.MouseEvent<HTMLAnchorElement>) => {
-    setOpen(false);
-    if (!id || location.pathname !== '/') return;
-    const el = document.getElementById(id);
-    if (!el) return;
+  const setMenu = (id: string | null) => {
+    openMenuRef.current = id;
+    setOpenMenu(id);
+  };
+
+  useEffect(() => {
+    setMobileOpen(false);
+    setMenu(null);
+    setExpanded({});
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    const onPointer = (event: MouseEvent) => {
+      if (!navRef.current?.contains(event.target as Node)) setMenu(null);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      const current = openMenuRef.current;
+      setMenu(null);
+      setExpanded({});
+      setMobileOpen(false);
+      if (current) {
+        suppressFocusOpen.current = true;
+        triggerRefs.current[current]?.focus();
+        window.setTimeout(() => {
+          suppressFocusOpen.current = false;
+        }, 0);
+      }
+    };
+    document.addEventListener('mousedown', onPointer);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onPointer);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, []);
+
+  const goToHash = (href: string) => (event: React.MouseEvent<HTMLAnchorElement>) => {
+    setMobileOpen(false);
+    setMenu(null);
+    setExpanded({});
+    const hash = href.split('#')[1];
+    if (!hash || location.pathname !== '/') return;
+    if (!scrollToId(hash)) return;
     event.preventDefault();
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  };
+
+  const openDesktop = (id: string, fromPointer = false) => {
+    if (suppressFocusOpen.current) return;
+    window.clearTimeout(closeTimer.current);
+    if (fromPointer && openMenuRef.current !== id) {
+      openedAt.current = Date.now();
+      ignoreToggle.current = true;
+    }
+    setMenu(id);
+  };
+
+  const onParentClick = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    const desktop = window.matchMedia('(min-width: 1024px)').matches;
+    const coarse = window.matchMedia('(pointer: coarse)').matches;
+    if (!desktop || !coarse) return;
+    if (openMenuRef.current !== id || Date.now() - openedAt.current < 500) {
+      event.preventDefault();
+      openedAt.current = Date.now();
+      setMenu(id);
+    }
+  };
+
+  const onToggle = (id: string) => {
+    window.clearTimeout(closeTimer.current);
+    // The pointer enter that precedes a click already opened the menu.
+    // Swallow that first click, then let the next one close it.
+    if (ignoreToggle.current && openMenuRef.current === id) {
+      ignoreToggle.current = false;
+      return;
+    }
+    ignoreToggle.current = false;
+    setMenu(openMenuRef.current === id ? null : id);
+  };
+
+  const onParentKeyDown = (event: React.KeyboardEvent<HTMLAnchorElement>, id: string) => {
+    if (event.key !== 'ArrowDown') return;
+    event.preventDefault();
+    setMenu(id);
+    window.requestAnimationFrame(() => {
+      document.querySelector<HTMLAnchorElement>(`#${id}-menu a`)?.focus();
+    });
+  };
+
+  const leaveGroup = (event: React.MouseEvent<HTMLDivElement>, id: string) => {
+    const next = event.relatedTarget;
+    if (next instanceof Node && event.currentTarget.contains(next)) return;
+    const group = event.currentTarget;
+    window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => {
+      if (group.contains(document.activeElement)) return;
+      if (openMenuRef.current === id) setMenu(null);
+    }, 250);
+  };
+
+  const blurGroup = (event: React.FocusEvent<HTMLDivElement>) => {
+    const next = event.relatedTarget;
+    if (next instanceof Node && event.currentTarget.contains(next)) return;
+    const group = event.currentTarget;
+    window.setTimeout(() => {
+      if (group.contains(document.activeElement)) return;
+      setMenu(null);
+    }, 0);
   };
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#2C4A35] bg-forest pt-[env(safe-area-inset-top)] text-cream">
       <HolidayHeaderDecor />
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-4 lg:px-6" aria-label="Primary">
+      <nav
+        ref={navRef}
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-4 lg:px-6"
+        aria-label="Primary"
+      >
         <a href="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
           <Logo className="h-9 w-9 shrink-0 object-contain sm:h-11 sm:w-11" />
-          <span className="font-display whitespace-nowrap text-[clamp(1.05rem,4.8vw,1.7rem)] uppercase leading-none tracking-tight text-cream sm:tracking-normal">
+          <span className="font-display whitespace-nowrap text-[clamp(1.05rem,4.2vw,1.55rem)] uppercase leading-none tracking-tight text-cream lg:text-[1.45rem]">
             Bare Acre Hauling
           </span>
         </a>
 
-        <div className="hidden items-center gap-6 lg:flex">
-          {LINKS.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              onClick={go(link.id)}
-              aria-current={link.href !== '/' && location.pathname === link.href ? 'page' : undefined}
-              className="text-[15px] font-semibold text-cream hover:text-white"
-            >
-              {link.label}
-            </a>
+        <div className="hidden h-full items-center gap-1 lg:flex">
+          {NAV_GROUPS.map((group) => (
+            <DesktopGroup
+              key={group.id}
+              group={group}
+              open={openMenu === group.id}
+              pathname={location.pathname}
+              hash={location.hash}
+              triggerRef={(node) => {
+                triggerRefs.current[group.id] = node;
+              }}
+              onEnter={() => openDesktop(group.id, true)}
+              onLeave={(event) => leaveGroup(event, group.id)}
+              onBlur={blurGroup}
+              onParentClick={(event) => onParentClick(event, group.id)}
+              onParentKeyDown={(event) => onParentKeyDown(event, group.id)}
+              onParentFocus={() => openDesktop(group.id)}
+              onToggle={() => onToggle(group.id)}
+              onItemClick={() => setMenu(null)}
+            />
           ))}
+          <Link
+            to={PRICING_LINK.href}
+            aria-current={isNavCurrent(PRICING_LINK.href, location.pathname, location.hash) ? 'page' : undefined}
+            className="inline-flex h-full items-center px-2.5 text-[15px] font-semibold text-cream hover:text-white"
+          >
+            {PRICING_LINK.label}
+          </Link>
+          <a
+            href={FAQ_LINK.href}
+            onClick={goToHash(FAQ_LINK.href)}
+            className="inline-flex h-full items-center px-2.5 text-[15px] font-semibold text-cream hover:text-white"
+          >
+            {FAQ_LINK.label}
+          </a>
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <div className="hidden flex-col items-end leading-tight xl:flex">
-            <a href={PHONE_TEL_HREF} className="text-sm font-bold text-cream hover:text-white">
-              {PHONE_DISPLAY}
-            </a>
+          <a
+            href={PHONE_TEL_HREF}
+            className="hidden items-center gap-1.5 text-sm font-bold text-cream hover:text-white lg:inline-flex"
+          >
+            <Phone className="h-4 w-4" aria-hidden="true" />
+            {PHONE_DISPLAY}
+          </a>
+          <div className="hidden xl:block">
             <GoogleRatingBadge tone="on-dark" compact />
           </div>
           <a
@@ -78,39 +211,157 @@ export function SiteHeader() {
           <button
             type="button"
             className="inline-flex h-11 w-11 items-center justify-center text-cream lg:hidden"
-            aria-expanded={open}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            onClick={() => setOpen((value) => !value)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav"
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            onClick={() => setMobileOpen((value) => !value)}
           >
-            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
       </nav>
-      {open && (
-        <div className="border-t border-[#2C4A35] px-4 py-3 lg:hidden">
-          {LINKS.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              onClick={go(link.id)}
-              className="flex min-h-11 items-center text-lg font-semibold text-cream"
-            >
-              {link.label}
-            </a>
-          ))}
-          {MORE_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              to={link.href}
-              onClick={() => setOpen(false)}
-              className="flex min-h-11 items-center text-lg font-semibold text-cream"
-            >
-              {link.label}
-            </Link>
-          ))}
+
+      {mobileOpen && (
+        <div id="mobile-nav" className="border-t border-[#2C4A35] px-4 py-3 lg:hidden">
+          <a href={PHONE_TEL_HREF} className="flex min-h-12 items-center gap-2 text-lg font-bold text-cream">
+            <Phone className="h-5 w-5" aria-hidden="true" />
+            Call {PHONE_DISPLAY}
+          </a>
+          {NAV_GROUPS.map((group) => {
+            const isOpen = Boolean(expanded[group.id]);
+            return (
+              <div key={group.id} className="border-t border-[#2C4A35]">
+                <button
+                  type="button"
+                  className="flex min-h-12 w-full items-center justify-between text-lg font-semibold text-cream"
+                  aria-expanded={isOpen}
+                  aria-controls={`${group.id}-mobile`}
+                  onClick={() => setExpanded((current) => ({ ...current, [group.id]: !current[group.id] }))}
+                >
+                  {group.label}
+                  <ChevronDown className={`h-5 w-5 transition-transform ${isOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+                </button>
+                {isOpen && (
+                  <div id={`${group.id}-mobile`} className="pb-2 pl-3">
+                    <Link
+                      to={group.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="flex min-h-11 items-center text-base font-semibold text-cream-deep"
+                    >
+                      {group.overviewLabel}
+                    </Link>
+                    {group.items.map((item) => (
+                      <Link
+                        key={item.href}
+                        to={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        aria-current={isNavCurrent(item.href, location.pathname, location.hash) ? 'page' : undefined}
+                        className="flex min-h-11 items-center text-base font-semibold text-cream"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+          <Link
+            to={PRICING_LINK.href}
+            onClick={() => setMobileOpen(false)}
+            aria-current={isNavCurrent(PRICING_LINK.href, location.pathname, location.hash) ? 'page' : undefined}
+            className="flex min-h-12 items-center border-t border-[#2C4A35] text-lg font-semibold text-cream"
+          >
+            {PRICING_LINK.label}
+          </Link>
+          <a
+            href={FAQ_LINK.href}
+            onClick={goToHash(FAQ_LINK.href)}
+            className="flex min-h-12 items-center text-lg font-semibold text-cream"
+          >
+            {FAQ_LINK.label}
+          </a>
           <GoogleRatingBadge tone="on-dark" />
         </div>
       )}
     </header>
+  );
+}
+
+function DesktopGroup({
+  group,
+  open,
+  pathname,
+  hash,
+  triggerRef,
+  onEnter,
+  onLeave,
+  onBlur,
+  onParentClick,
+  onParentKeyDown,
+  onParentFocus,
+  onToggle,
+  onItemClick,
+}: {
+  group: NavGroup;
+  open: boolean;
+  pathname: string;
+  hash: string;
+  triggerRef: (node: HTMLAnchorElement | null) => void;
+  onEnter: () => void;
+  onLeave: (event: React.MouseEvent<HTMLDivElement>) => void;
+  onBlur: (event: React.FocusEvent<HTMLDivElement>) => void;
+  onParentClick: (event: React.MouseEvent<HTMLAnchorElement>) => void;
+  onParentKeyDown: (event: React.KeyboardEvent<HTMLAnchorElement>) => void;
+  onParentFocus: () => void;
+  onToggle: () => void;
+  onItemClick: () => void;
+}) {
+  const hubCurrent = isNavCurrent(group.href, pathname, hash);
+  return (
+    <div className="relative flex h-full items-center" onMouseEnter={onEnter} onMouseLeave={onLeave} onBlur={onBlur}>
+      <Link
+        ref={triggerRef}
+        to={group.href}
+        aria-current={hubCurrent ? 'page' : undefined}
+        onClick={onParentClick}
+        onKeyDown={onParentKeyDown}
+        onFocus={onParentFocus}
+        className="inline-flex h-full items-center pl-2.5 text-[15px] font-semibold text-cream hover:text-white"
+      >
+        {group.label}
+      </Link>
+      <button
+        type="button"
+        className="inline-flex h-full items-center px-1.5 text-cream hover:text-white"
+        aria-expanded={open}
+        aria-haspopup="true"
+        aria-controls={`${group.id}-menu`}
+        aria-label={`${open ? 'Hide' : 'Show'} ${group.label} menu`}
+        onClick={onToggle}
+        onFocus={onParentFocus}
+      >
+        <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+      </button>
+      <div
+        id={`${group.id}-menu`}
+        role="group"
+        aria-label={group.label}
+        hidden={!open}
+        className="absolute left-0 top-full z-50 min-w-[16.5rem] border border-forest-mid bg-forest py-1 shadow-xl"
+      >
+        {group.items.map((item) => (
+          <Link
+            key={item.href}
+            to={item.href}
+            onClick={onItemClick}
+            aria-current={isNavCurrent(item.href, pathname, hash) ? 'page' : undefined}
+            className="flex min-h-11 items-center px-4 text-[15px] font-semibold text-cream hover:bg-forest-mid hover:text-white"
+          >
+            {item.label}
+          </Link>
+        ))}
+      </div>
+    </div>
   );
 }

@@ -12,10 +12,13 @@ import { canonicalUrl } from '../lib/paths';
 import { SINGLE_ITEM_FROM } from '../lib/pricing';
 
 const HAULS: { label: string; to?: string }[] = [
-  { label: 'Furniture and appliances', to: '/pricing' },
+  { label: 'Furniture removal', to: '/furniture-removal' },
+  { label: 'Appliance removal', to: '/appliance-removal' },
+  { label: 'Mattress removal', to: '/mattress-removal' },
   { label: 'Yard debris', to: '/yard-debris' },
   { label: 'Garage and estate cleanouts', to: '/cleanouts' },
   { label: 'Light demolition', to: '/demolition' },
+  { label: 'Carpet removal', to: '/carpet-removal' },
   { label: 'Hot tub removal', to: '/hot-tub-removal' },
   { label: 'Construction and remodel debris' },
 ];
