@@ -82,6 +82,15 @@ export function ServiceSchema() {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
+              "name": "Carpet Removal",
+              "description": "Carpet, pad, and tack strip removal for rooms, houses, rentals, and remodels. Hauled away for disposal. Priced from photos or an onsite quote.",
+              "serviceType": "Carpet Removal"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
               "name": "Light Demolition",
               "description": "Shed tear-down and removal, deck removal, fence removal, interior tear-outs, playsets, gazebos, and hot tub tear-down. Priced from photos or an onsite quote. You approve the price before work starts.",
               "serviceType": "Light Demolition"

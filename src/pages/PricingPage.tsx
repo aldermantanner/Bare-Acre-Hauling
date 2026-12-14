@@ -27,8 +27,10 @@ export function PricingPage() {
             <p className="mt-4 text-lg text-[#E7E1D4]">Single items from ${SINGLE_ITEM_FROM}. Text a photo for your exact price.</p>
             <p className="mt-3 text-sm font-semibold text-cream">{ESTIMATE_APPROVAL_NOTE}</p>
             <p className="mt-3 max-w-xl text-base text-[#E7E1D4]">
-              These prices are for junk loads. Shed, deck, fence, and hot tub tear-downs are priced from photos or an onsite quote.{' '}
+              These prices are for junk loads. Carpet, shed, deck, fence, and hot tub tear-downs are priced from photos or an onsite quote.{' '}
               <Link to="/demolition" className="font-semibold text-cream underline underline-offset-4">Light demolition</Link>
+              {' · '}
+              <Link to="/carpet-removal" className="font-semibold text-cream underline underline-offset-4">Carpet removal</Link>
             </p>
             <GoogleRatingBadge tone="on-dark" className="mt-3" />
             <p className="mt-3 max-w-xl text-base font-semibold text-[#F3E2C4]">{ESTIMATE_DISCOUNT_NOTE}</p>

@@ -241,8 +241,10 @@ export function JunkRemovalPricing({ compact = false }: { compact?: boolean }) {
               ))}
             </ul>
             <p className="mt-4 text-sm leading-relaxed text-[#3c3832]">
-              Light demolition is separate from these prices. Sheds, decks, fences, interior tear-outs, and hot tubs are priced from photos or an onsite quote.{' '}
+              Light demolition is separate from these prices. Carpet, sheds, decks, fences, interior tear-outs, and hot tubs are priced from photos or an onsite quote.{' '}
               <Link to="/demolition" className="font-semibold text-ember-deep">Light demolition</Link>
+              {' · '}
+              <Link to="/carpet-removal" className="font-semibold text-ember-deep">Carpet removal</Link>
               {' · '}
               <Link to="/hot-tub-removal" className="font-semibold text-ember-deep">Hot tub removal</Link>
               {' · '}

@@ -16,14 +16,24 @@ function ScrollToTop() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    if (hash) {
-      const el = document.getElementById(hash.slice(1));
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    const id = hash.slice(1);
+    let attempts = 0;
+    let timer = 0;
+    const tryScroll = () => {
+      const el = document.getElementById(id);
       if (el) {
-        el.scrollIntoView();
+        el.scrollIntoView({ block: 'start' });
         return;
       }
-    }
-    window.scrollTo(0, 0);
+      attempts += 1;
+      if (attempts < 40) timer = window.setTimeout(tryScroll, 50);
+    };
+    tryScroll();
+    return () => window.clearTimeout(timer);
   }, [pathname, hash]);
 
   return null;
@@ -39,6 +49,7 @@ const YardDebrisPage = lazy(() => import('./pages/YardDebrisPage').then(m => ({ 
 const DemolitionPage = lazy(() => import('./pages/DemolitionPage').then(m => ({ default: m.DemolitionPage })));
 const HotTubPage = lazy(() => import('./pages/HotTubPage').then(m => ({ default: m.HotTubPage })));
 const CleanoutPage = lazy(() => import('./pages/CleanoutPage').then(m => ({ default: m.CleanoutPage })));
+const CarpetRemovalPage = lazy(() => import('./pages/CarpetRemovalPage').then(m => ({ default: m.CarpetRemovalPage })));
 const PricingPage = lazy(() => import('./pages/PricingPage').then(m => ({ default: m.PricingPage })));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage').then(m => ({ default: m.PrivacyPolicyPage })));
 const TermsAndConditionsPage = lazy(() => import('./pages/TermsAndConditionsPage').then(m => ({ default: m.TermsAndConditionsPage })));
@@ -88,6 +99,7 @@ function App() {
               <Route path="/demolition" element={<Layout><DemolitionPage /></Layout>} />
               <Route path="/hot-tub-removal" element={<Layout><HotTubPage /></Layout>} />
               <Route path="/cleanouts" element={<Layout><CleanoutPage /></Layout>} />
+              <Route path="/carpet-removal" element={<Layout><CarpetRemovalPage /></Layout>} />
               <Route path="/success" element={<Layout><PaymentSuccessPage /></Layout>} />
               <Route path="/" element={<Layout><HomePage /></Layout>} />
               <Route path="/booking" element={<Layout><BookingPage /></Layout>} />

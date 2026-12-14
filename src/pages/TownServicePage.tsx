@@ -16,6 +16,7 @@ const HAULS: { label: string; to?: string }[] = [
   { label: 'Yard debris', to: '/yard-debris' },
   { label: 'Garage and estate cleanouts', to: '/cleanouts' },
   { label: 'Light demolition', to: '/demolition' },
+  { label: 'Carpet removal', to: '/carpet-removal' },
   { label: 'Hot tub removal', to: '/hot-tub-removal' },
   { label: 'Construction and remodel debris' },
 ];

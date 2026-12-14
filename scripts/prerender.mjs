@@ -26,6 +26,7 @@ const routes = [
   '/demolition',
   '/hot-tub-removal',
   '/cleanouts',
+  '/carpet-removal',
 ];
 
 function chromePath() {
