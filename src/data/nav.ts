@@ -12,16 +12,16 @@ export type NavGroup = {
   items: NavLink[];
 };
 
-/**
- * Junk pages that exist today. Furniture, appliance, mattress, and TV
- * removal are part of junk loads, and they do not have their own pages.
- */
+/** Junk pages that exist today. TV removal does not have its own page. */
 export const JUNK_REMOVAL_NAV: NavGroup = {
   id: 'junk-removal',
   label: 'Junk Removal',
   href: '/',
   overviewLabel: 'All junk removal',
   items: [
+    { label: 'Furniture removal', href: '/furniture-removal' },
+    { label: 'Appliance removal', href: '/appliance-removal' },
+    { label: 'Mattress removal', href: '/mattress-removal' },
     { label: 'Yard debris', href: '/yard-debris' },
     { label: 'Garage and estate cleanouts', href: '/cleanouts' },
   ],

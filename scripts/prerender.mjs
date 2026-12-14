@@ -27,6 +27,9 @@ const routes = [
   '/hot-tub-removal',
   '/cleanouts',
   '/carpet-removal',
+  '/furniture-removal',
+  '/appliance-removal',
+  '/mattress-removal',
 ];
 
 function chromePath() {

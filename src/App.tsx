@@ -50,6 +50,9 @@ const DemolitionPage = lazy(() => import('./pages/DemolitionPage').then(m => ({ 
 const HotTubPage = lazy(() => import('./pages/HotTubPage').then(m => ({ default: m.HotTubPage })));
 const CleanoutPage = lazy(() => import('./pages/CleanoutPage').then(m => ({ default: m.CleanoutPage })));
 const CarpetRemovalPage = lazy(() => import('./pages/CarpetRemovalPage').then(m => ({ default: m.CarpetRemovalPage })));
+const FurnitureRemovalPage = lazy(() => import('./pages/FurnitureRemovalPage').then(m => ({ default: m.FurnitureRemovalPage })));
+const ApplianceRemovalPage = lazy(() => import('./pages/ApplianceRemovalPage').then(m => ({ default: m.ApplianceRemovalPage })));
+const MattressRemovalPage = lazy(() => import('./pages/MattressRemovalPage').then(m => ({ default: m.MattressRemovalPage })));
 const PricingPage = lazy(() => import('./pages/PricingPage').then(m => ({ default: m.PricingPage })));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage').then(m => ({ default: m.PrivacyPolicyPage })));
 const TermsAndConditionsPage = lazy(() => import('./pages/TermsAndConditionsPage').then(m => ({ default: m.TermsAndConditionsPage })));
@@ -100,6 +103,9 @@ function App() {
               <Route path="/hot-tub-removal" element={<Layout><HotTubPage /></Layout>} />
               <Route path="/cleanouts" element={<Layout><CleanoutPage /></Layout>} />
               <Route path="/carpet-removal" element={<Layout><CarpetRemovalPage /></Layout>} />
+              <Route path="/furniture-removal" element={<Layout><FurnitureRemovalPage /></Layout>} />
+              <Route path="/appliance-removal" element={<Layout><ApplianceRemovalPage /></Layout>} />
+              <Route path="/mattress-removal" element={<Layout><MattressRemovalPage /></Layout>} />
               <Route path="/success" element={<Layout><PaymentSuccessPage /></Layout>} />
               <Route path="/" element={<Layout><HomePage /></Layout>} />
               <Route path="/booking" element={<Layout><BookingPage /></Layout>} />

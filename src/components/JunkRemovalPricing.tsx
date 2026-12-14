@@ -241,6 +241,14 @@ export function JunkRemovalPricing({ compact = false }: { compact?: boolean }) {
               ))}
             </ul>
             <p className="mt-4 text-sm leading-relaxed text-[#3c3832]">
+              Furniture, appliances, and mattresses use these trailer prices.{' '}
+              <Link to="/furniture-removal" className="font-semibold text-ember-deep">Furniture removal</Link>
+              {' · '}
+              <Link to="/appliance-removal" className="font-semibold text-ember-deep">Appliance removal</Link>
+              {' · '}
+              <Link to="/mattress-removal" className="font-semibold text-ember-deep">Mattress removal</Link>
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-[#3c3832]">
               Light demolition is separate from these prices. Carpet, sheds, decks, fences, interior tear-outs, and hot tubs are priced from photos or an onsite quote.{' '}
               <Link to="/demolition" className="font-semibold text-ember-deep">Light demolition</Link>
               {' · '}
