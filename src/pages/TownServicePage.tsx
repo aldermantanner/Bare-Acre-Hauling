@@ -7,7 +7,7 @@ import { HoursNote } from '../components/HoursNote';
 import { GoogleRatingBadge } from '../components/GoogleRatingBadge';
 import { demolitionNote } from '../data/demolitionNotes';
 import { townBySlug, townMetaDescription, townPath, townSeoTitle, type TownPage } from '../data/towns';
-import { BUSINESS_DAYS, DISCOUNT_NOTE, ESTIMATE_APPROVAL_NOTE, MINIMUM_PRICE_NOTE, ONSITE_QUOTE_NOTE } from '../lib/contact';
+import { BUSINESS_DAYS, DISCOUNT_NOTE, ESTIMATE_APPROVAL_NOTE, MINIMUM_PRICE_NOTE, ONSITE_QUOTE_NOTE, YOUTUBE_URL } from '../lib/contact';
 import { canonicalUrl } from '../lib/paths';
 import { SINGLE_ITEM_FROM } from '../lib/pricing';
 
@@ -88,6 +88,7 @@ function useTownSchema(town: TownPage) {
           '@type': town.placeType,
           name: town.city,
         },
+        sameAs: [YOUTUBE_URL],
       },
       offers: {
         '@type': 'Offer',

@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Phone, Menu, X, Facebook, MessageSquare } from 'lucide-react';
+import { Phone, Menu, X, Facebook, MessageSquare, Youtube } from 'lucide-react';
 import { Logo } from './Logo';
 import { LocalBusinessSchema } from './LocalBusinessSchema';
 import { HoursNote } from './HoursNote';
 import { GoogleRatingBadge } from './GoogleRatingBadge';
-import { FACEBOOK_URL, GOOGLE_REVIEW_URL, JOBBER_CLIENT_LOGIN_URL, PHONE_DISPLAY, PHONE_SMS_HREF, PHONE_TEL_HREF, TIKTOK_URL } from '../lib/contact';
+import { FACEBOOK_URL, GOOGLE_REVIEW_URL, JOBBER_CLIENT_LOGIN_URL, PHONE_DISPLAY, PHONE_SMS_HREF, PHONE_TEL_HREF, TIKTOK_URL, YOUTUBE_URL } from '../lib/contact';
 import { isPremiumPath } from '../lib/paths';
 import { FAQ_LINK, NAV_GROUPS, PRICING_LINK } from '../data/nav';
 import { SiteHeader } from './premium/SiteHeader';
@@ -287,7 +287,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </a>
           </p>
 
-          <div className="flex items-center justify-center gap-6 mb-6">
+          <div className="mb-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-1">
             <a
               href={FACEBOOK_URL}
               target="_blank"
@@ -309,6 +309,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
               </svg>
               <span className="text-sm">TikTok</span>
+            </a>
+            <a
+              href={YOUTUBE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-2 text-gray-400 transition-colors hover:text-white"
+              aria-label="Visit our YouTube channel"
+            >
+              <Youtube className="h-6 w-6" />
+              <span className="text-sm">YouTube</span>
             </a>
           </div>
 
