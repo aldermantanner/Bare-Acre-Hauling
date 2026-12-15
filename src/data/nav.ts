@@ -49,7 +49,7 @@ export const DEMOLITION_NAV: NavGroup = {
 export const NAV_GROUPS: NavGroup[] = [JUNK_REMOVAL_NAV, DEMOLITION_NAV];
 
 export const PRICING_LINK: NavLink = { label: 'Pricing', href: '/pricing' };
-export const FAQ_LINK: NavLink = { label: 'FAQ', href: '/#faq' };
+export const FAQ_LINK: NavLink = { label: 'FAQ', href: '/faq' };
 
 export function navPath(href: string): string {
   const path = href.split('#')[0].replace(/\/+$/, '');

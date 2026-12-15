@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { MessageSquare, Phone } from 'lucide-react';
 import { GoogleRatingBadge } from './GoogleRatingBadge';
 import { Logo } from './Logo';
@@ -9,7 +10,6 @@ import {
   AD_HOURS_LINE,
   DISCOUNT_NOTE,
   GOOGLE_REVIEW_URL,
-  JOBBER_REQUEST_URL,
   PHONE_DISPLAY,
   PHONE_SMS_HREF,
   PHONE_TEL_HREF,
@@ -79,14 +79,12 @@ function RequestFormLink({ tone }: { tone: 'on-dark' | 'on-light' }) {
   const tertiary =
     tone === 'on-dark' ? 'text-slate-200 hover:text-white' : 'text-slate-600 hover:text-slate-900';
   return (
-    <a
-      href={JOBBER_REQUEST_URL}
-      target="_blank"
-      rel="noopener noreferrer"
+    <Link
+      to="/booking"
       className={`inline-flex min-h-11 items-center justify-center text-center text-sm font-medium underline underline-offset-2 ${tertiary}`}
     >
-      Or send a request form
-    </a>
+      Prefer a form? Request a quote
+    </Link>
   );
 }
 
@@ -199,10 +197,10 @@ function AdLandingHeader() {
         <div className="hidden items-center gap-2 lg:flex">
           <a
             href={PHONE_SMS_HREF}
-            className="inline-flex min-h-11 min-w-[11.5rem] items-center justify-center gap-2 bg-ember px-4 text-sm font-bold text-white hover:bg-ember-deep"
+            className="inline-flex min-h-11 items-center justify-center gap-2 bg-ember px-4 text-sm font-bold text-white hover:bg-ember-deep"
           >
             <MessageSquare className="h-4 w-4" aria-hidden="true" />
-            Text a photo
+            Text a photo for a price
           </a>
           <a
             href={PHONE_TEL_HREF}

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { MessageSquare } from 'lucide-react';
 import { Photo } from '../Photo';
 import { GoogleRatingBadge } from '../GoogleRatingBadge';
@@ -139,8 +140,14 @@ export function Hero() {
                 className="inline-flex min-h-12 items-center gap-2 bg-ember px-5 text-lg font-bold text-white hover:bg-ember-deep"
               >
                 <MessageSquare className="h-5 w-5" aria-hidden="true" />
-                Text a photo
+                Text a photo for a price
               </a>
+              <Link
+                to="/booking"
+                className="inline-flex min-h-11 items-center text-sm font-semibold text-cream underline decoration-cream/50 underline-offset-4"
+              >
+                Prefer a form? Request a quote
+              </Link>
               <a href="#load-builder" className="inline-flex min-h-11 items-center text-base font-semibold text-cream underline decoration-cream/50 underline-offset-4">
                 See what fits the trailer
               </a>

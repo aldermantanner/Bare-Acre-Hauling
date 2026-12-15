@@ -7,14 +7,6 @@ import { PHONE_DISPLAY, PHONE_SMS_HREF, PHONE_TEL_HREF } from '../../lib/contact
 import { HolidayHeaderDecor } from '../holiday/HolidayTheme';
 import { FAQ_LINK, NAV_GROUPS, PRICING_LINK, isNavCurrent, type NavGroup } from '../../data/nav';
 
-function scrollToId(id: string) {
-  const el = document.getElementById(id);
-  if (!el) return false;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-  return true;
-}
-
 export function SiteHeader() {
   const location = useLocation();
   const navRef = useRef<HTMLElement>(null);
@@ -64,16 +56,6 @@ export function SiteHeader() {
       document.removeEventListener('keydown', onKey);
     };
   }, []);
-
-  const goToHash = (href: string) => (event: React.MouseEvent<HTMLAnchorElement>) => {
-    setMobileOpen(false);
-    setMenu(null);
-    setExpanded({});
-    const hash = href.split('#')[1];
-    if (!hash || location.pathname !== '/') return;
-    if (!scrollToId(hash)) return;
-    event.preventDefault();
-  };
 
   const openDesktop = (id: string, fromPointer = false) => {
     if (suppressFocusOpen.current) return;
@@ -177,17 +159,17 @@ export function SiteHeader() {
           <Link
             to={PRICING_LINK.href}
             aria-current={isNavCurrent(PRICING_LINK.href, location.pathname, location.hash) ? 'page' : undefined}
-            className="inline-flex h-full items-center px-2.5 text-[15px] font-semibold text-cream hover:text-white"
+            className="inline-flex h-full items-center whitespace-nowrap px-2.5 text-[15px] font-semibold text-cream hover:text-white"
           >
             {PRICING_LINK.label}
           </Link>
-          <a
-            href={FAQ_LINK.href}
-            onClick={goToHash(FAQ_LINK.href)}
-            className="inline-flex h-full items-center px-2.5 text-[15px] font-semibold text-cream hover:text-white"
+          <Link
+            to={FAQ_LINK.href}
+            aria-current={isNavCurrent(FAQ_LINK.href, location.pathname, location.hash) ? 'page' : undefined}
+            className="inline-flex h-full items-center whitespace-nowrap px-2.5 text-[15px] font-semibold text-cream hover:text-white"
           >
             {FAQ_LINK.label}
-          </a>
+          </Link>
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
@@ -198,15 +180,17 @@ export function SiteHeader() {
             <Phone className="h-4 w-4" aria-hidden="true" />
             {PHONE_DISPLAY}
           </a>
-          <div className="hidden xl:block">
+          <div className="hidden min-[1440px]:block">
             <GoogleRatingBadge tone="on-dark" compact />
           </div>
           <a
             href={PHONE_SMS_HREF}
+            aria-label="Text a photo for a price"
             className="inline-flex min-h-11 shrink-0 items-center gap-1.5 bg-ember px-2.5 text-sm font-bold text-white hover:bg-ember-deep sm:gap-2 sm:px-4"
           >
             <MessageSquare className="h-4 w-4" aria-hidden="true" />
-            Text a photo
+            <span className="md:hidden">Text a photo</span>
+            <span className="hidden md:inline">Text a photo for a price</span>
           </a>
           <button
             type="button"
@@ -274,13 +258,14 @@ export function SiteHeader() {
           >
             {PRICING_LINK.label}
           </Link>
-          <a
-            href={FAQ_LINK.href}
-            onClick={goToHash(FAQ_LINK.href)}
+          <Link
+            to={FAQ_LINK.href}
+            onClick={() => setMobileOpen(false)}
+            aria-current={isNavCurrent(FAQ_LINK.href, location.pathname, location.hash) ? 'page' : undefined}
             className="flex min-h-12 items-center text-lg font-semibold text-cream"
           >
             {FAQ_LINK.label}
-          </a>
+          </Link>
           <GoogleRatingBadge tone="on-dark" />
         </div>
       )}
@@ -327,7 +312,7 @@ function DesktopGroup({
         onClick={onParentClick}
         onKeyDown={onParentKeyDown}
         onFocus={onParentFocus}
-        className="inline-flex h-full items-center pl-2.5 text-[15px] font-semibold text-cream hover:text-white"
+        className="inline-flex h-full items-center whitespace-nowrap pl-2.5 text-[15px] font-semibold text-cream hover:text-white"
       >
         {group.label}
       </Link>

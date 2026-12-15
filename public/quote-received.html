@@ -15,7 +15,57 @@
       h1 { font-family: "Barlow Condensed", "Arial Narrow", Impact, sans-serif; font-size: 3rem; text-transform: uppercase; color: #1F3D2B; line-height: 0.95; margin: 0 0 1rem; }
       p { font-size: 1.125rem; line-height: 1.5; }
       a { color: #8E320C; font-weight: 700; }
+      .mobile-bar { display: none; }
+      @media (max-width: 767px) {
+        body { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+        .mobile-bar {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 0.5rem;
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          z-index: 100;
+          padding: 0.5rem;
+          padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+          background: #fff;
+          border-top: 1px solid #d6d3d1;
+        }
+        .mobile-bar a {
+          display: flex;
+          min-height: 3rem;
+          align-items: center;
+          justify-content: center;
+          border-radius: 0.5rem;
+          font-weight: 700;
+          text-decoration: none;
+          color: #fff;
+        }
+        .mobile-bar .text { background: #B84312; }
+        .mobile-bar .call { background: #1F3D2B; color: #F5F1E8; }
+      }
     </style>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18481474642"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'AW-18481474642');
+      document.addEventListener('click', function (event) {
+        var node = event.target;
+        if (!node || !node.closest) return;
+        var anchor = node.closest('a');
+        if (!anchor) return;
+        var href = (anchor.getAttribute('href') || '').trim().toLowerCase();
+        var scheme = href.split(':')[0];
+        if (scheme !== 'tel' && scheme !== 'sms') return;
+        gtag('event', 'conversion', {
+          send_to: 'AW-18481474642/9kPMCOn41qgdENLY0-xE',
+          transport_type: 'beacon'
+        });
+      });
+    </script>
   </head>
   <body>
     <header>
@@ -30,6 +80,10 @@
       <p>If you still need to send a photo, text it to <a href="sms:5038743705?body=Hi%2C%20here%20is%20a%20photo%20for%20my%20quote%3A">503-874-3705</a>.</p>
       <p><a href="/">Back to home</a></p>
     </main>
+    <nav class="mobile-bar" aria-label="Call or text Bare Acre Hauling">
+      <a class="text" href="sms:5038743705?body=Hi%2C%20I%27d%20like%20a%20junk%20removal%20quote.%20Here%27s%20a%20photo%3A">Text a photo</a>
+      <a class="call" href="tel:5038743705">Call</a>
+    </nav>
     <script src="/holiday-theme.js" defer></script>
   </body>
 </html>

@@ -188,7 +188,7 @@ export function LoadBuilder() {
               className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-ember px-5 text-lg font-bold text-white hover:bg-ember-deep"
             >
               <MessageSquare className="h-5 w-5" aria-hidden="true" />
-              Text a photo
+              Text a photo for a price
             </a>
           </div>
         </div>
