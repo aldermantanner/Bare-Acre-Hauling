@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { MessageSquare, Phone } from 'lucide-react';
+import { MessageSquare, Phone, Youtube } from 'lucide-react';
 import { GoogleRatingBadge } from './GoogleRatingBadge';
 import { Logo } from './Logo';
 import { QuoteActions } from './QuoteActions';
@@ -13,6 +13,7 @@ import {
   PHONE_DISPLAY,
   PHONE_SMS_HREF,
   PHONE_TEL_HREF,
+  YOUTUBE_URL,
 } from '../lib/contact';
 import { HolidayFooterDecor, HolidayHeaderDecor, HolidaySnow } from './holiday/HolidayTheme';
 
@@ -230,6 +231,18 @@ function AdLandingFooter() {
         <GoogleRatingBadge tone="on-dark" />
       </div>
       <p className="mt-2">Hours: {AD_HOURS_LINE}</p>
+      <p className="mt-4 flex justify-center">
+        <a
+          href={YOUTUBE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center gap-2 hover:text-white"
+          aria-label="Visit our YouTube channel"
+        >
+          <Youtube className="h-5 w-5" aria-hidden="true" />
+          YouTube
+        </a>
+      </p>
       <p className="mt-4">
         <a href="/privacypolicy" className="underline underline-offset-2 hover:text-white">
           Privacy Policy

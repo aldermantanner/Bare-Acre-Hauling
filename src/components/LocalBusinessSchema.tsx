@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { areaServedPlaces } from '../data/serviceArea';
-import { FACEBOOK_URL, GOOGLE_PROFILE_URL, TIKTOK_URL } from '../lib/contact';
+import { FACEBOOK_URL, GOOGLE_PROFILE_URL, TIKTOK_URL, YOUTUBE_URL } from '../lib/contact';
 import { SINGLE_ITEM_FROM } from '../lib/pricing';
 
 export function LocalBusinessSchema({
@@ -46,6 +46,7 @@ export function LocalBusinessSchema({
       "sameAs": [
         FACEBOOK_URL,
         TIKTOK_URL,
+        YOUTUBE_URL,
         GOOGLE_PROFILE_URL
       ],
       "contactPoint": {

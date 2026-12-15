@@ -52,6 +52,7 @@ export const GOOGLE_REVIEW_URL = 'https://g.page/r/CSEQQJyBYM0QEBE/review';
 export const GOOGLE_PROFILE_URL = 'https://g.page/r/CSEQQJyBYM0QEBE';
 export const FACEBOOK_URL = 'https://www.facebook.com/bareacrehauling';
 export const TIKTOK_URL = 'https://www.tiktok.com/@bareacrehauling';
+export const YOUTUBE_URL = 'https://www.youtube.com/@bareacrehauling-v6b';
 
 export const MINIMUM_PRICE_NOTE = `Jobs start at $${SINGLE_ITEM_FROM}. You approve the price before we load.`;
 
