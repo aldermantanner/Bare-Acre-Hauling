@@ -17,6 +17,7 @@ const routes = [
   '/',
   '/pricing',
   '/booking',
+  '/faq',
   '/service-areas',
   ...townSlugs.map((slug) => `/${slug}`),
   '/privacypolicy',

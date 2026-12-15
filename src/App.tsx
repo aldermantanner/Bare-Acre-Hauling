@@ -54,6 +54,7 @@ const FurnitureRemovalPage = lazy(() => import('./pages/FurnitureRemovalPage').t
 const ApplianceRemovalPage = lazy(() => import('./pages/ApplianceRemovalPage').then(m => ({ default: m.ApplianceRemovalPage })));
 const MattressRemovalPage = lazy(() => import('./pages/MattressRemovalPage').then(m => ({ default: m.MattressRemovalPage })));
 const PricingPage = lazy(() => import('./pages/PricingPage').then(m => ({ default: m.PricingPage })));
+const FaqPage = lazy(() => import('./pages/FaqPage').then(m => ({ default: m.FaqPage })));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage').then(m => ({ default: m.PrivacyPolicyPage })));
 const TermsAndConditionsPage = lazy(() => import('./pages/TermsAndConditionsPage').then(m => ({ default: m.TermsAndConditionsPage })));
 
@@ -110,6 +111,7 @@ function App() {
               <Route path="/" element={<Layout><HomePage /></Layout>} />
               <Route path="/booking" element={<Layout><BookingPage /></Layout>} />
               <Route path="/pricing" element={<Layout><PricingPage /></Layout>} />
+              <Route path="/faq" element={<Layout><FaqPage /></Layout>} />
               <Route path="/service-areas" element={<Layout><ServiceAreasPage /></Layout>} />
               {TOWN_PAGES.map((town) => (
                 <Route

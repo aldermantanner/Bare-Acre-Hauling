@@ -93,7 +93,7 @@ export function AdLandingPage() {
             </h1>
             <p className="mt-3 text-xl font-semibold text-cream">Junk removal in Clackamas County.</p>
             <div className="mt-5">
-              <AdLandingActions tone="on-dark" hero showDiscount showReviews showRequestForm />
+              <AdLandingActions tone="on-dark" hero showReviews showRequestForm />
             </div>
             <p className="mt-3 text-sm text-[#E7E1D4]">Veteran-owned and based in Molalla. We haul appliances, mattresses, and couches.</p>
           </div>
@@ -214,7 +214,7 @@ export function AdLandingPage() {
               Tanner Alderman owns and runs Bare Acre Hauling, a veteran-owned business based in Molalla. He served in the U.S. military from 2015 to 2021. You deal directly with him.
             </p>
             <div className="mt-5">
-              <AdLandingActions tone="on-dark" showDiscount />
+              <AdLandingActions tone="on-dark" />
             </div>
           </div>
         </div>
@@ -268,7 +268,7 @@ export function AdLandingPage() {
           <h2 className="text-5xl text-cream">Text a photo or call.</h2>
           <p className="mt-2 text-[#E7E1D4]">{ESTIMATE_APPROVAL_NOTE}</p>
           <div className="mt-6">
-            <AdLandingActions tone="on-dark" showDiscount showReviews showRequestForm />
+            <AdLandingActions tone="on-dark" showReviews showRequestForm />
           </div>
         </div>
       </section>

@@ -39,7 +39,7 @@ export function BookingPage() {
           <p className="mt-4 text-lg font-semibold text-cream">{MINIMUM_PRICE_NOTE}</p>
           <p className="mt-2 text-sm font-semibold text-[#F3E2C4]">{DISCOUNT_NOTE}</p>
           <div className="mt-8 text-left">
-            <QuoteActions tone="on-dark" align="center" appearance="premium" />
+            <QuoteActions tone="on-dark" align="center" appearance="premium" showRequestForm={false} />
           </div>
         </div>
       </div>

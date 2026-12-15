@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { MessageSquare, Phone } from 'lucide-react';
-import { JOBBER_REQUEST_URL, PHONE_DISPLAY, PHONE_SMS_HREF, PHONE_TEL_HREF } from '../lib/contact';
+import { PHONE_DISPLAY, PHONE_SMS_HREF, PHONE_TEL_HREF } from '../lib/contact';
 
 type QuoteActionsProps = {
   tone?: 'on-dark' | 'on-light';
@@ -70,7 +71,7 @@ export function QuoteActions({
       ? 'inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-white px-2 py-3 text-center text-sm font-bold leading-tight text-slate-900 shadow-md transition-colors hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-3 sm:text-base'
       : 'inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-slate-800 px-2 py-3 text-center text-sm font-bold leading-tight text-white shadow-md transition-colors hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-800 sm:px-3 sm:text-base';
 
-  const textAction = (actionClassName: string, label: ReactNode = 'Text a photo for a quote') => (
+  const textAction = (actionClassName: string, label: ReactNode = 'Text a photo for a price') => (
     <a href={PHONE_SMS_HREF} className={actionClassName}>
       <MessageSquare className="h-5 w-5 shrink-0" aria-hidden="true" />
       {label}
@@ -89,21 +90,19 @@ export function QuoteActions({
   );
 
   const requestForm = showRequestForm ? (
-    <a
-      href={JOBBER_REQUEST_URL}
-      target="_blank"
-      rel="noopener noreferrer"
+    <Link
+      to="/booking"
       className={`inline-flex min-h-11 items-center justify-center text-center text-sm font-medium underline underline-offset-2 ${tertiary}`}
     >
-      Or send a request form
-    </a>
+      Prefer a form? Request a quote
+    </Link>
   ) : null;
 
   if (equalActions) {
     const textLabel = (
       <span className="text-center leading-tight">
         Text a photo
-        <span className="mt-0.5 block text-xs font-semibold sm:text-sm">for a quote</span>
+        <span className="mt-0.5 block text-xs font-semibold sm:text-sm">for a price</span>
       </span>
     );
     const callLabel = (

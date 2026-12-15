@@ -5,7 +5,7 @@ import { Logo } from './Logo';
 import { LocalBusinessSchema } from './LocalBusinessSchema';
 import { HoursNote } from './HoursNote';
 import { GoogleRatingBadge } from './GoogleRatingBadge';
-import { FACEBOOK_URL, GOOGLE_REVIEW_URL, JOBBER_CLIENT_LOGIN_URL, JOBBER_REQUEST_URL, PHONE_DISPLAY, PHONE_SMS_HREF, PHONE_TEL_HREF, TIKTOK_URL } from '../lib/contact';
+import { FACEBOOK_URL, GOOGLE_REVIEW_URL, JOBBER_CLIENT_LOGIN_URL, PHONE_DISPLAY, PHONE_SMS_HREF, PHONE_TEL_HREF, TIKTOK_URL } from '../lib/contact';
 import { isPremiumPath } from '../lib/paths';
 import { FAQ_LINK, NAV_GROUPS, PRICING_LINK } from '../data/nav';
 import { SiteHeader } from './premium/SiteHeader';
@@ -69,7 +69,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-green-800 px-5 py-3 font-bold text-white shadow-lg transition-all hover:bg-green-900 hover:shadow-xl"
               >
                 <MessageSquare className="h-5 w-5" aria-hidden="true" />
-                Text a photo
+                Text a photo for a price
               </a>
 
               <div className="relative">
@@ -83,28 +83,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 </button>
                 {resourcesOpen && (
                   <div className="absolute top-full mt-2 right-0 bg-white rounded-lg shadow-xl border border-gray-200 py-2 min-w-[220px] z-50">
-                    <a
-                      href={JOBBER_REQUEST_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <Link
+                      to="/booking"
                       onClick={() => setResourcesOpen(false)}
                       className="block px-4 py-3 text-slate-700 hover:bg-green-50 hover:text-green-600 transition-colors font-medium"
                     >
-                      Request a quote form
-                    </a>
-                    <a
-                      href="/#faq"
-                      onClick={(e) => {
-                        setResourcesOpen(false);
-                        if (location.pathname !== '/') return;
-                        e.preventDefault();
-                        const el = document.getElementById('faq');
-                        el?.scrollIntoView({ behavior: 'smooth' });
-                      }}
+                      Request a quote
+                    </Link>
+                    <Link
+                      to="/faq"
+                      onClick={() => setResourcesOpen(false)}
                       className="block px-4 py-3 text-slate-700 hover:bg-green-50 hover:text-green-600 transition-colors font-medium"
                     >
                       FAQ
-                    </a>
+                    </Link>
                     <a
                       href="/#contact"
                       onClick={(e) => {
@@ -158,21 +150,19 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-green-800 px-6 py-4 text-center text-lg font-bold text-white shadow-lg transition-colors hover:bg-green-900"
                   >
                     <MessageSquare className="h-5 w-5" aria-hidden="true" />
-                    Text a photo for a quote
+                    Text a photo for a price
                   </a>
                   <a href={PHONE_TEL_HREF} className="bg-slate-700 text-white px-6 py-4 rounded-lg hover:bg-slate-600 transition-colors font-bold text-center text-lg shadow-lg flex items-center justify-center gap-2">
                     <Phone className="h-5 w-5" />
                     Call {PHONE_DISPLAY}
                   </a>
-                  <a
-                    href={JOBBER_REQUEST_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    to="/booking"
                     onClick={() => setMobileMenuOpen(false)}
                     className="inline-flex min-h-11 items-center justify-center text-center text-sm text-slate-300 underline underline-offset-2"
                   >
-                    Or send a request form
-                  </a>
+                    Prefer a form? Request a quote
+                  </Link>
                 </div>
               </div>
             </div>

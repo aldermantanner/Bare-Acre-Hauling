@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { MessageSquare } from 'lucide-react';
 import { FAQ } from '../components/FAQ';
-import { FAQSchema } from '../components/FAQSchema';
 import { SEOHead } from '../components/SEOHead';
 import { ServiceSchema } from '../components/ServiceSchema';
 import { BreadcrumbSchema } from '../components/BreadcrumbSchema';
@@ -10,12 +9,10 @@ import { BeforeAfterSlider } from '../components/home/BeforeAfterSlider';
 import { Hero } from '../components/home/Hero';
 import { HowItWorks } from '../components/home/HowItWorks';
 import { LoadBuilder } from '../components/home/LoadBuilder';
-import { DISCOUNT_NOTE, ESTIMATE_APPROVAL_NOTE, BALLPARK_NOTE, GOOGLE_REVIEW_URL, JOBBER_REQUEST_URL, ONSITE_QUOTE_NOTE, PHONE_DISPLAY, smsHref } from '../lib/contact';
+import { DISCOUNT_NOTE, ESTIMATE_APPROVAL_NOTE, BALLPARK_NOTE, GOOGLE_REVIEW_URL, ONSITE_QUOTE_NOTE, PHONE_DISPLAY, PHONE_SMS_HREF } from '../lib/contact';
 import { formatPriceRange, SINGLE_ITEM_FROM, TRAILER_CUBIC_YARDS, VOLUME_ORDER, VOLUME_PRICING } from '../lib/pricing';
 import { TOWN_GROUPS, TOWN_PAGES, townPath } from '../data/towns';
 import { DRIVEWAY_AFTER, DRIVEWAY_BEFORE, SIDE_YARD_AFTER, SIDE_YARD_BEFORE, SIDE_YARD_LOADING, TRUCK_SIGN } from '../data/jobPhotos';
-
-const EXAMPLE_SMS_HREF = smsHref("Hi, I've got an old couch and 6 bags of yard debris in Canby, here's a pic");
 
 const VOLUME_ROWS = VOLUME_ORDER.map((key) => VOLUME_PRICING[key]);
 
@@ -38,7 +35,6 @@ export function HomePage() {
         description={`Veteran-owned junk removal and light demolition in Molalla, OR. Jobs start at $${SINGLE_ITEM_FROM}. Sheds, decks, cleanouts, and yard debris. Text a photo for a price. Call 503-874-3705.`}
         canonical="https://bareacrehauling.com/"
       />
-      <FAQSchema />
       <ServiceSchema />
       <BreadcrumbSchema />
 
@@ -301,7 +297,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <FAQ />
+      <FAQ preview />
 
       <section id="contact" className="bg-forest px-4 py-16 text-cream sm:px-6 lg:py-24">
         <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1fr_auto] lg:gap-16">
@@ -319,22 +315,20 @@ export function HomePage() {
                 Hi, I&apos;ve got an old couch and 6 bags of yard debris in Canby, here&apos;s a pic
               </p>
             </div>
-            <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-4 flex flex-col items-start gap-3">
               <a
-                href={EXAMPLE_SMS_HREF}
-                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 bg-ember px-5 text-lg font-bold text-white hover:bg-ember-deep"
+                href={PHONE_SMS_HREF}
+                className="inline-flex min-h-12 items-center justify-center gap-2 bg-ember px-5 text-lg font-bold text-white hover:bg-ember-deep"
               >
                 <MessageSquare className="h-5 w-5" aria-hidden="true" />
-                Text a photo
+                Text a photo for a price
               </a>
-              <a
-                href={JOBBER_REQUEST_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 flex-1 items-center justify-center border border-cream px-5 text-lg font-bold text-cream hover:bg-cream hover:text-forest"
+              <Link
+                to="/booking"
+                className="inline-flex min-h-11 items-center text-sm font-semibold text-cream underline decoration-cream/50 underline-offset-4"
               >
-                Book online
-              </a>
+                Prefer a form? Request a quote
+              </Link>
             </div>
           </div>
         </div>
