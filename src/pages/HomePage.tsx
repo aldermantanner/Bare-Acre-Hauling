@@ -12,7 +12,20 @@ import { LoadBuilder } from '../components/home/LoadBuilder';
 import { DISCOUNT_NOTE, ESTIMATE_APPROVAL_NOTE, BALLPARK_NOTE, GOOGLE_REVIEW_URL, ONSITE_QUOTE_NOTE, PHONE_DISPLAY, PHONE_SMS_HREF } from '../lib/contact';
 import { formatPriceRange, SINGLE_ITEM_FROM, TRAILER_CUBIC_YARDS, VOLUME_ORDER, VOLUME_PRICING } from '../lib/pricing';
 import { TOWN_GROUPS, TOWN_PAGES, townPath } from '../data/towns';
-import { DRIVEWAY_AFTER, DRIVEWAY_BEFORE, SIDE_YARD_AFTER, SIDE_YARD_BEFORE, SIDE_YARD_LOADING, TRUCK_SIGN } from '../data/jobPhotos';
+import {
+  CLEANOUT_BAGS,
+  CLEANOUT_TARPED_WILSONVILLE,
+  CLEANOUT_TRAILER_WILSONVILLE,
+  DRIVEWAY_AFTER,
+  DRIVEWAY_BEFORE,
+  SIDE_YARD_AFTER,
+  SIDE_YARD_BEFORE,
+  SIDE_YARD_CARRY_OUT,
+  SIDE_YARD_LOADING,
+  TRUCK_SIGN,
+  WOOD_DEBRIS_AFTER,
+  WOOD_DEBRIS_BEFORE,
+} from '../data/jobPhotos';
 
 const VOLUME_ROWS = VOLUME_ORDER.map((key) => VOLUME_PRICING[key]);
 
@@ -178,6 +191,11 @@ export function HomePage() {
               before={SIDE_YARD_BEFORE}
               after={SIDE_YARD_AFTER}
             />
+            <BeforeAfterSlider
+              caption="Same spot. Scrap lumber and bags, then the lot cleared."
+              before={WOOD_DEBRIS_BEFORE}
+              after={WOOD_DEBRIS_AFTER}
+            />
           </div>
         </div>
       </section>
@@ -195,7 +213,11 @@ export function HomePage() {
               { photo: DRIVEWAY_AFTER, caption: 'After. The same driveway, cleared.' },
               { photo: SIDE_YARD_BEFORE, caption: 'Before. A side yard with a box spring, headboard, grill, wheelbarrow, and boards.' },
               { photo: SIDE_YARD_LOADING, caption: 'Mid-job. The grill is by the gate and the trailer is loaded in the driveway.' },
+              { photo: SIDE_YARD_CARRY_OUT, caption: 'Same side yard. A mattress carried out through the gate to the trailer.' },
               { photo: SIDE_YARD_AFTER, caption: 'After. The same side yard, cleared. The angle is a bit different.' },
+              { photo: CLEANOUT_BAGS, caption: 'Bagged junk and household items along a house, before a cleanout.' },
+              { photo: CLEANOUT_TARPED_WILSONVILLE, caption: 'Tarped junk pile in a Wilsonville side yard.' },
+              { photo: CLEANOUT_TRAILER_WILSONVILLE, caption: 'Wilsonville cleanout loaded in the trailer.' },
             ].map((item) => (
               <figure key={item.caption}>
                 <Photo

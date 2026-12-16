@@ -2,6 +2,7 @@ import { useId, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, MessageSquare, Phone } from 'lucide-react';
 import { PRICING_TOWN_GROUPS } from '../data/serviceArea';
+import { DUMP_TRAILER_UNLOADING } from '../data/jobPhotos';
 import { Photo } from './Photo';
 import {
   ESTIMATE_APPROVAL_NOTE,
@@ -218,6 +219,21 @@ export function JunkRemovalPricing({ compact = false }: { compact?: boolean }) {
               className="aspect-[4/3] w-full object-cover object-[center_62%]"
             />
             <figcaption className="mt-2 text-sm text-[#5C564C]">Yard debris and scrap wood cleanup</figcaption>
+          </figure>
+
+          <figure className="mt-8">
+            <Photo
+              {...DUMP_TRAILER_UNLOADING}
+              width={800}
+              height={600}
+              sizes="(min-width: 768px) 28rem, 100vw"
+              pictureClassName="mx-auto block w-full max-w-md"
+              className="aspect-[4/3] w-full object-cover"
+              objectPosition="center bottom"
+            />
+            <figcaption className="mt-2 text-sm text-[#5C564C]">
+              Dump trailer tipped up while the bed is rinsed out.
+            </figcaption>
           </figure>
 
           <p className="mt-6">
