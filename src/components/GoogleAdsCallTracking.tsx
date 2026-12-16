@@ -25,7 +25,11 @@ function useIosSmsBody() {
   }, []);
 }
 
-/** One delegated listener for every tel: and sms: link, on every route. */
+/**
+ * Tap conversions for every tel: and sms: link, on every route.
+ * Website call forwarding (the number swap) is /website-call-tracking.js.
+ * Its label is GOOGLE_CALL_CONVERSION_LABEL in src/lib/googleAds.ts.
+ */
 export function GoogleAdsCallTracking() {
   useIosSmsBody();
   useEffect(() => {

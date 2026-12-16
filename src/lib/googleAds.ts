@@ -1,3 +1,29 @@
+/**
+ * Website call conversion label from Google Ads.
+ * Paste only the label — the part after the slash in AW-18481474642/LABEL.
+ * A full AW-…/LABEL value is accepted too.
+ *
+ * Tanner creates this conversion action in Google Ads. This is the only place
+ * to paste it. The SPA (including /ad-landing/) and the static pages
+ * (404 and quote-received) all read this constant. While it is still
+ * PASTE_LABEL_HERE, the phone snippet does not run, so an early deploy
+ * cannot send a bad conversion id or replace 503-874-3705.
+ */
+const CALL_CONVERSION_LABEL_PLACEHOLDER = 'PASTE_LABEL_HERE';
+export const GOOGLE_CALL_CONVERSION_LABEL = CALL_CONVERSION_LABEL_PLACEHOLDER;
+
+/** Null while the label is still the placeholder, so the phone snippet stays off. */
+export function websiteCallSendTo(label: string = GOOGLE_CALL_CONVERSION_LABEL): string | null {
+  const value = label.trim();
+  if (!value || value === CALL_CONVERSION_LABEL_PLACEHOLDER) return null;
+  if (value.startsWith('AW-')) {
+    const conversionLabel = value.split('/')[1];
+    if (!conversionLabel || conversionLabel === CALL_CONVERSION_LABEL_PLACEHOLDER) return null;
+    return value;
+  }
+  return `AW-18481474642/${value}`;
+}
+
 const JOBBER_REQUEST_SEND_TO = 'AW-18481474642/LIrICOb41qgdENLY0-xE';
 const CALL_CLICK_SEND_TO = 'AW-18481474642/9kPMCOn41qgdENLY0-xE';
 const JOBBER_REQUEST_SESSION_KEY = 'bah-jobber-request-conversion';
