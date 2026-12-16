@@ -6,7 +6,7 @@ import { Photo } from '../components/Photo';
 import { QuoteActions } from '../components/QuoteActions';
 import { SEOHead } from '../components/SEOHead';
 import { TownLinks } from '../components/TownLinks';
-import { TRUCK_SIGN } from '../data/jobPhotos';
+import { DEMO_METAL_SIDING_AURORA, TRUCK_SIGN } from '../data/jobPhotos';
 import { areaServedPlaces } from '../data/serviceArea';
 import { DISCOUNT_NOTE, ONSITE_QUOTE_NOTE } from '../lib/contact';
 import { canonicalUrl } from '../lib/paths';
@@ -195,13 +195,13 @@ export function DemolitionPage() {
             </div>
             <figure>
               <Photo
-                {...TRUCK_SIGN}
+                {...DEMO_METAL_SIDING_AURORA}
                 sizes="18rem"
                 pictureClassName="block"
                 className="aspect-[3/4] w-full object-cover"
               />
               <figcaption className="mt-2 text-sm text-[#5C564C]">
-                The truck and trailer on a junk haul. This photo is not a demolition job.
+                Torn-off metal siding and skirting on a lawn in Aurora.
               </figcaption>
             </figure>
           </div>
