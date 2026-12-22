@@ -1,6 +1,7 @@
 /**
- * One price per load size. The load builder snaps a trailer volume onto these
- * tiers. More than a full trailer is an onsite quote and has no price.
+ * One price per load size for household junk and yard debris.
+ * More than a full trailer is an onsite quote and has no price.
+ * Heavy debris is a custom quote by text, not these volume tiers.
  */
 export type JunkVolume = '1-2' | '3-4' | '5-7' | '8-11' | '12-full';
 
@@ -15,11 +16,11 @@ export type VolumePrice = {
 export const VOLUME_ORDER: JunkVolume[] = ['1-2', '3-4', '5-7', '8-11', '12-full'];
 
 export const VOLUME_PRICING: Record<JunkVolume, VolumePrice> = {
-  '1-2': { price: 150, label: '1-2 yards', detail: 'Minimum / small pile' },
-  '3-4': { price: 275, label: '3-4 yards', detail: 'Quarter load' },
-  '5-7': { price: 450, label: '5-7 yards', detail: 'Half load' },
-  '8-11': { price: 575, label: '8-11 yards', detail: 'Three-quarter load' },
-  '12-full': { price: 675, label: '12-14.5 yards', detail: 'Full load' },
+  '1-2': { price: 150, label: '1–2 yd', detail: 'Minimum; single item from $150' },
+  '3-4': { price: 275, label: '3–4 yd', detail: 'Small pile' },
+  '5-7': { price: 450, label: '5–7 yd', detail: 'Half load' },
+  '8-11': { price: 575, label: '8–11 yd', detail: '3/4 load' },
+  '12-full': { price: 675, label: '12–14.5 yd', detail: 'Full load' },
 };
 
 /** Minimum job. Same price as a small pile. */
@@ -41,32 +42,7 @@ export const ADDON_PRICES = {
  */
 export const TRAILER_CUBIC_YARDS = 14.5;
 
-/** Inclusive upper yard count. Yards above a tier snap up to the next price until a full trailer. */
-const VOLUME_MAX_YARDS: Record<JunkVolume, number> = {
-  '1-2': 2,
-  '3-4': 4,
-  '5-7': 7,
-  '8-11': 11,
-  '12-full': TRAILER_CUBIC_YARDS,
-};
-
-/** Yardage shown in the load builder, rounded to a tenth so the price matches the number on screen. */
-export function displayedYards(yards: number): number {
-  return Math.round(yards * 10) / 10;
-}
-
 /** One price. The name stays so every tier display goes through this helper. */
 export function formatPriceRange(row: VolumePrice): string {
   return `$${row.price}`;
-}
-
-export function estimateForYards(yards: number): (VolumePrice & { volume: JunkVolume }) | null {
-  const shown = displayedYards(yards);
-  if (shown <= 0 || shown > TRAILER_CUBIC_YARDS) return null;
-  for (const volume of VOLUME_ORDER) {
-    if (shown <= VOLUME_MAX_YARDS[volume]) {
-      return { volume, ...VOLUME_PRICING[volume] };
-    }
-  }
-  return null;
 }

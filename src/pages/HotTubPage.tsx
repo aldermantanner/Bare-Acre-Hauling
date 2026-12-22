@@ -66,7 +66,7 @@ export function HotTubPage() {
                 fetchPriority="high"
               />
               <figcaption className="mt-2 text-sm text-[#E7E1D4]">
-                The truck and trailer that show up. This photo is a junk haul, not a hot tub.
+                Tanner&apos;s truck and trailer, the rig that shows up for a haul.
               </figcaption>
             </figure>
             <div className="lg:order-first">

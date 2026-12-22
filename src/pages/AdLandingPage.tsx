@@ -3,7 +3,7 @@ import { SEOHead } from '../components/SEOHead';
 import { AdLandingActions, AdLandingShell, CustomerReviews } from '../components/AdLandingChrome';
 import { BeforeAfterSlider } from '../components/home/BeforeAfterSlider';
 import { Photo } from '../components/Photo';
-import { SIDE_YARD_BEFORE } from '../data/jobPhotos';
+import { SIDE_YARD_BEFORE, TRUCK_SIGN } from '../data/jobPhotos';
 import { AD_HOURS_LINE, AFTER_HOURS_NOTE, ESTIMATE_APPROVAL_NOTE, PHONE_DISPLAY } from '../lib/contact';
 
 const HAUL_ITEMS = [
@@ -29,13 +29,17 @@ const CITIES = [
   'West Linn',
   'Lake Oswego',
   'Happy Valley',
+  'Estacada',
+  'Sandy',
   'Tigard',
   'Tualatin',
   'Newberg',
   'Salem',
+  'Keizer',
   'Woodburn',
   'Silverton',
   'Mt. Angel',
+  'Stayton',
   'Aurora',
   'Hubbard',
 ];
@@ -72,15 +76,10 @@ export function AdLandingPage() {
     >
       <section className="relative min-h-[100svh] bg-forest text-cream">
         <Photo
-          webp="/crew-loading.webp"
-          jpg="/crew-loading.jpg"
-          webpSrcSet="/crew-loading-640.webp 640w, /crew-loading.webp 1280w"
+          {...TRUCK_SIGN}
           sizes="100vw"
-          alt="Loading a refrigerator for appliance removal, with a mattress and couch already on the trailer"
-          width={1280}
-          height={853}
           pictureClassName="absolute inset-0"
-          className="h-full w-full object-cover object-[center_30%]"
+          className="h-full w-full object-cover"
           loading="eager"
           fetchPriority="high"
         />
@@ -91,7 +90,7 @@ export function AdLandingPage() {
             <h1 className="mt-2 max-w-3xl text-5xl text-cream sm:text-7xl">
               You approve the price before we start.
             </h1>
-            <p className="mt-3 text-xl font-semibold text-cream">Junk removal in Clackamas County.</p>
+            <p className="mt-3 text-xl font-semibold text-cream">Junk removal in Clackamas County and Marion County.</p>
             <div className="mt-5">
               <AdLandingActions tone="on-dark" hero showReviews showRequestForm />
             </div>
@@ -251,7 +250,7 @@ export function AdLandingPage() {
           </p>
 
           <h2 id="area-heading" className="mt-12 text-4xl text-forest">Service area</h2>
-          <p className="mt-2 text-[#3c3832]">From Molalla through Clackamas County and into the Salem area.</p>
+          <p className="mt-2 text-[#3c3832]">Based in Molalla. We haul in Clackamas County and Marion County, plus Tigard, Tualatin, and Newberg.</p>
           <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
             {CITIES.map((city) => (
               <li key={city} className="text-base font-semibold text-ink">{city}</li>

@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import { SEOHead } from '../components/SEOHead';
 import { AdLandingActions, AdLandingShell, CustomerReviews } from '../components/AdLandingChrome';
+import { BeforeAfterSlider } from '../components/home/BeforeAfterSlider';
 import { Photo } from '../components/Photo';
 import { YardCleanupPhotos } from '../components/YardCleanupPhotos';
+import { WOOD_DEBRIS_AFTER, WOOD_DEBRIS_BEFORE, YARD_DEBRIS_LOAD_ESTACADA, YARD_DEBRIS_RAMP_ESTACADA } from '../data/jobPhotos';
 import { AFTER_HOURS_NOTE, HOURS_LINE } from '../lib/contact';
 import { SINGLE_ITEM_FROM } from '../lib/pricing';
 
@@ -128,22 +130,31 @@ export function YardDebrisPage() {
       </section>
 
       <section className="bg-forest px-4 py-12 text-cream" aria-labelledby="load-heading">
-        <div className="mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-[1fr_minmax(0,22rem)]">
-          <div>
-            <h2 id="load-heading" className="text-4xl text-cream sm:text-5xl">A trailer of yard debris</h2>
-            <p className="mt-3 max-w-xl text-[#E7E1D4]">
-              Brush, branches, and leaves loaded for haul-away. You approve the price before anything is loaded.
-            </p>
+        <div className="mx-auto max-w-5xl">
+          <h2 id="load-heading" className="text-4xl text-cream sm:text-5xl">A trailer of yard debris</h2>
+          <p className="mt-3 max-w-xl text-[#E7E1D4]">
+            Brush, branches, and leaves loaded for haul-away. You approve the price before anything is loaded.
+          </p>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            <figure>
+              <Photo
+                {...YARD_DEBRIS_LOAD_ESTACADA}
+                sizes="(min-width: 640px) 36rem, 100vw"
+                pictureClassName="block"
+                className="aspect-[3/4] w-full object-cover"
+              />
+              <figcaption className="mt-2 text-sm text-[#E7E1D4]">Trailer full of yard debris in Estacada.</figcaption>
+            </figure>
+            <figure>
+              <Photo
+                {...YARD_DEBRIS_RAMP_ESTACADA}
+                sizes="(min-width: 640px) 36rem, 100vw"
+                pictureClassName="block"
+                className="aspect-[3/4] w-full object-cover"
+              />
+              <figcaption className="mt-2 text-sm text-[#E7E1D4]">Wheelbarrow and ramps at the loaded trailer in Estacada.</figcaption>
+            </figure>
           </div>
-          <Photo
-            webp="/towns/yard-debris.webp"
-            jpg="/towns/yard-debris.jpg"
-            alt="Trailer full of brush, branches, leaves, and other yard debris"
-            width={1000}
-            height={1333}
-            pictureClassName="mx-auto block w-full max-w-md"
-            className="aspect-[3/4] w-full object-cover object-center"
-          />
         </div>
       </section>
 
@@ -153,6 +164,13 @@ export function YardDebrisPage() {
           <p className="mt-2 max-w-xl text-[#3c3832]">
             Yard debris and scrap wood cleanup. You approve the price before anything is loaded.
           </p>
+          <div className="mt-6">
+            <BeforeAfterSlider
+              caption="Same spot. Scrap lumber and bags, then the lot cleared."
+              before={WOOD_DEBRIS_BEFORE}
+              after={WOOD_DEBRIS_AFTER}
+            />
+          </div>
           <div className="mt-6">
             <YardCleanupPhotos showCombo />
           </div>
@@ -175,7 +193,7 @@ export function YardDebrisPage() {
           </ol>
 
           <h2 id="area-heading" className="mt-12 text-4xl text-forest">Service area</h2>
-          <p className="mt-2 text-[#3c3832]">Based in Molalla, serving Clackamas County and these Marion County towns.</p>
+          <p className="mt-2 text-[#3c3832]">Based in Molalla, serving Clackamas County and Marion County, plus Tigard, Tualatin, and Newberg.</p>
           <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
             {CITIES.map((city) => (
               <li key={city} className="text-base font-semibold text-ink">{city}</li>

@@ -48,6 +48,8 @@ const DEMOLITION_NOTES: Record<string, string> = {
     'Shed and deck removal on the Washington County side, plus fences. From Molalla we come up through Wilsonville and Tualatin. Text a photo. A bigger tear-down gets an onsite quote.',
 };
 
-export function demolitionNote(slug: string): string {
-  return DEMOLITION_NOTES[slug] ?? '';
+export function demolitionNote(slug: string, city?: string): string {
+  if (DEMOLITION_NOTES[slug]) return DEMOLITION_NOTES[slug];
+  const place = city ?? 'this town';
+  return `Shed, deck, and fence tear-downs in ${place} are priced from photos. A bigger project gets an onsite quote. You approve the price before we start.`;
 }

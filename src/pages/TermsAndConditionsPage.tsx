@@ -49,7 +49,7 @@ export function TermsAndConditionsPage() {
               1. What we do
             </h2>
             <p className="text-[#3c3832]">
-              We haul away junk. That includes furniture, appliances, yard debris, garage and house cleanouts, and similar loads. We serve Molalla and the Willamette Valley, including Canby, Silverton, and Salem/Keizer. We do not rent trailers. You can book with the Book Now button, which opens Jobber, or by calling or texting us.
+              We haul away junk. That includes furniture, appliances, yard debris, garage and house cleanouts, and similar loads. We serve Molalla and the cities and unincorporated communities in Clackamas County and Marion County, plus Tigard, Tualatin, and Newberg. We do not rent trailers. You can book with the Book Now button, which opens Jobber, or by calling or texting us.
             </p>
           </section>
 

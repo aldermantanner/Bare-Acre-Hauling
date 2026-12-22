@@ -3,23 +3,21 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { townSlugs } from './town-slugs.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const port = 4173;
 const origin = `http://127.0.0.1:${port}`;
 
-const townSlugs = [
-  ...fs.readFileSync(path.join(root, 'src/data/towns.ts'), 'utf8').matchAll(/slug: '([^']+)'/g),
-].map((match) => match[1]);
+const slugs = townSlugs(root);
 
 const routes = [
-  '/',
   '/pricing',
   '/booking',
   '/faq',
   '/service-areas',
-  ...townSlugs.map((slug) => `/${slug}`),
+  ...slugs.map((slug) => `/${slug}`),
   '/privacypolicy',
   '/termsandconditions',
   '/ad-landing',
@@ -31,6 +29,7 @@ const routes = [
   '/furniture-removal',
   '/appliance-removal',
   '/mattress-removal',
+  '/',
 ];
 
 function chromePath() {
@@ -111,7 +110,12 @@ try {
       }
       return route.continue();
     });
+    // Vite preview falls back to dist/index.html. Writing the homepage first
+    // used to leak homepage image preloads into every later route.
+    const shellPath = path.join(dist, 'index.html');
+    const shellHtml = fs.readFileSync(shellPath, 'utf8');
     for (const route of routes) {
+      fs.writeFileSync(shellPath, shellHtml);
       const response = await page.goto(`${origin}${route}`, { waitUntil: 'domcontentloaded', timeout: 20000 });
       if (!response || !response.ok()) {
         throw new Error(`Preview returned ${response?.status()} for ${route}`);

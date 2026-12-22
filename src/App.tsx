@@ -43,7 +43,6 @@ const BookingPage = lazy(() => import('./pages/BookingPage').then(m => ({ defaul
 const AdminPage = lazy(() => import('./pages/AdminPage').then(m => ({ default: m.AdminPage })));
 const CustomerPortalPage = lazy(() => import('./pages/CustomerPortalPage').then(m => ({ default: m.CustomerPortalPage })));
 const PaymentSuccessPage = lazy(() => import('./pages/PaymentSuccessPage').then(m => ({ default: m.PaymentSuccessPage })));
-const AdCampaignPage = lazy(() => import('./pages/AdCampaignPage').then(m => ({ default: m.AdCampaignPage })));
 const AdLandingPage = lazy(() => import('./pages/AdLandingPage').then(m => ({ default: m.AdLandingPage })));
 const YardDebrisPage = lazy(() => import('./pages/YardDebrisPage').then(m => ({ default: m.YardDebrisPage })));
 const DemolitionPage = lazy(() => import('./pages/DemolitionPage').then(m => ({ default: m.DemolitionPage })));
@@ -97,7 +96,8 @@ function App() {
           <GoogleAdsCallTracking />
           <Suspense fallback={<LoadingFallback />}>
             <Routes>
-              <Route path="/ad" element={<Layout><AdCampaignPage /></Layout>} />
+              <Route path="/ad" element={<Navigate to="/ad-landing/" replace />} />
+              <Route path="/ad/" element={<Navigate to="/ad-landing/" replace />} />
               <Route path="/ad-landing" element={<AdLandingPage />} />
               <Route path="/yard-debris" element={<YardDebrisPage />} />
               <Route path="/demolition" element={<Layout><DemolitionPage /></Layout>} />

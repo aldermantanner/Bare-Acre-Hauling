@@ -6,11 +6,34 @@ import { Photo } from '../components/Photo';
 import { QuoteActions } from '../components/QuoteActions';
 import { SEOHead } from '../components/SEOHead';
 import { TownLinks } from '../components/TownLinks';
-import { DRIVEWAY_AFTER, DRIVEWAY_BEFORE, SIDE_YARD_AFTER, SIDE_YARD_BEFORE, SIDE_YARD_LOADING } from '../data/jobPhotos';
+import {
+  BARN_CLEANOUT_MOLALLA,
+  BARN_CLEANOUT_WIDE_MOLALLA,
+  CLEANOUT_BAGGED_AURORA,
+  CLEANOUT_BAGS,
+  CLEANOUT_TARPED_WILSONVILLE,
+  CLEANOUT_TRAILER_WILSONVILLE,
+  DRIVEWAY_AFTER,
+  DRIVEWAY_BEFORE,
+  SIDE_YARD_AFTER,
+  SIDE_YARD_BEFORE,
+  SIDE_YARD_CARRY_OUT,
+  SIDE_YARD_LOADING,
+  type JobPhoto,
+} from '../data/jobPhotos';
 import { areaServedPlaces } from '../data/serviceArea';
 import { DISCOUNT_NOTE, ESTIMATE_APPROVAL_NOTE, ONSITE_QUOTE_NOTE } from '../lib/contact';
 import { canonicalUrl } from '../lib/paths';
 import { FULL_LOAD_PRICE, SINGLE_ITEM_FROM, TRAILER_CUBIC_YARDS } from '../lib/pricing';
+
+const RECENT_CLEANOUTS: { photo: JobPhoto; caption: string }[] = [
+  { photo: CLEANOUT_BAGS, caption: 'Bagged junk and household items along a house, before the cleanout.' },
+  { photo: CLEANOUT_TARPED_WILSONVILLE, caption: 'Tarped junk pile in a Wilsonville side yard.' },
+  { photo: CLEANOUT_TRAILER_WILSONVILLE, caption: 'That Wilsonville cleanout, loaded in the trailer.' },
+  { photo: BARN_CLEANOUT_MOLALLA, caption: 'Barn cleanout in Molalla. The stalls are cleared.' },
+  { photo: BARN_CLEANOUT_WIDE_MOLALLA, caption: 'Same Molalla barn. A pile of old wire is still in the foreground.' },
+  { photo: CLEANOUT_BAGGED_AURORA, caption: 'Bagged junk beside a manufactured home in Aurora.' },
+];
 
 const KINDS = [
   { title: 'Garage cleanouts', text: 'Boxes, shelves, tools, and the pile that filled the stalls.' },
@@ -94,7 +117,7 @@ export function CleanoutPage() {
           <div className="mx-auto max-w-6xl">
             <h2 id="cleanout-photos-heading" className="text-5xl text-forest">Recent cleanout photos</h2>
             <p className="mt-3 max-w-xl text-[#3c3832]">
-              Real junk hauls. These are not demolition jobs.
+              Real junk hauls and cleanouts.
             </p>
             <div className="mt-8 grid gap-10 lg:grid-cols-2">
               <BeforeAfterSlider
@@ -108,17 +131,43 @@ export function CleanoutPage() {
                 after={SIDE_YARD_AFTER}
               />
             </div>
-            <figure className="mx-auto mt-10 max-w-md">
-              <Photo
-                {...SIDE_YARD_LOADING}
-                sizes="(min-width: 768px) 28rem, 100vw"
-                pictureClassName="block"
-                className="aspect-[3/4] w-full object-cover"
-              />
-              <figcaption className="mt-2 text-sm text-[#5C564C]">
-                Mid-job. The grill is by the gate, and the trailer is loaded in the driveway.
-              </figcaption>
-            </figure>
+            <div className="mx-auto mt-10 grid max-w-3xl gap-8 sm:grid-cols-2">
+              <figure>
+                <Photo
+                  {...SIDE_YARD_LOADING}
+                  sizes="(min-width: 640px) 22rem, 100vw"
+                  pictureClassName="block"
+                  className="aspect-[3/4] w-full object-cover"
+                />
+                <figcaption className="mt-2 text-sm text-[#5C564C]">
+                  Mid-job. The grill is by the gate, and the trailer is loaded in the driveway.
+                </figcaption>
+              </figure>
+              <figure>
+                <Photo
+                  {...SIDE_YARD_CARRY_OUT}
+                  sizes="(min-width: 640px) 22rem, 100vw"
+                  pictureClassName="block"
+                  className="aspect-[3/4] w-full object-cover"
+                />
+                <figcaption className="mt-2 text-sm text-[#5C564C]">
+                  Same side yard. A mattress carried out through the gate to the trailer.
+                </figcaption>
+              </figure>
+            </div>
+            <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              {RECENT_CLEANOUTS.map((item) => (
+                <figure key={item.caption}>
+                  <Photo
+                    {...item.photo}
+                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
+                    pictureClassName="block"
+                    className="aspect-[3/4] w-full object-cover"
+                  />
+                  <figcaption className="mt-2 text-sm text-[#5C564C]">{item.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </section>
 
