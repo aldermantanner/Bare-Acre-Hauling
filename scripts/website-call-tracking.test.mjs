@@ -64,22 +64,30 @@ assert.equal(tracking.replaceContactHref('sms:503-874-3705', national, tel), 'sm
 assert.equal(tracking.replaceContactHref('https://example.com/5038743705', national, tel), 'https://example.com/5038743705');
 assert.equal(tracking.replaceContactHref('mailto:bareacrehauling@outlook.com', national, tel), 'mailto:bareacrehauling@outlook.com');
 
-assert.equal(googleAds.websiteCallSendTo(), null);
+assert.equal(googleAds.websiteCallSendTo(), 'AW-18481474642/Iii_CKy_w9IdENLY0-xE');
 assert.equal(googleAds.websiteCallSendTo('PASTE_LABEL_HERE'), null);
 assert.equal(googleAds.websiteCallSendTo('  '), null);
 assert.equal(googleAds.websiteCallSendTo('AW-18481474642/PASTE_LABEL_HERE'), null);
 assert.equal(googleAds.websiteCallSendTo('AbC123_xyz-'), 'AW-18481474642/AbC123_xyz-');
 assert.equal(googleAds.websiteCallSendTo('AW-18481474642/AbC123_xyz-'), 'AW-18481474642/AbC123_xyz-');
-assert.equal(googleAds.GOOGLE_CALL_CONVERSION_LABEL, 'PASTE_LABEL_HERE');
+assert.equal(googleAds.GOOGLE_CALL_CONVERSION_LABEL, 'Iii_CKy_w9IdENLY0-xE');
+assert.notEqual(googleAds.GOOGLE_CALL_CONVERSION_LABEL, 'PASTE_LABEL_HERE');
 
-let gtagCalls = 0;
+const gtagCalls = [];
 tracking.installWebsiteCallTracking({
   location: { hostname: 'bareacrehauling.com' },
-  gtag() {
-    gtagCalls += 1;
+  document: { readyState: 'complete', body: null, addEventListener() {} },
+  history: { pushState() {}, replaceState() {} },
+  addEventListener() {},
+  gtag(...args) {
+    gtagCalls.push(args);
   },
 });
-assert.equal(gtagCalls, 0);
+assert.equal(gtagCalls.length, 1);
+assert.equal(gtagCalls[0][0], 'config');
+assert.equal(gtagCalls[0][1], 'AW-18481474642/Iii_CKy_w9IdENLY0-xE');
+assert.equal(gtagCalls[0][2].phone_conversion_number, '503-874-3705');
+assert.equal(typeof gtagCalls[0][2].phone_conversion_callback, 'function');
 
 fs.rmSync(outfile, { force: true });
 console.log('website call tracking unit tests passed');

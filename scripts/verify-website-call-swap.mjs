@@ -7,6 +7,7 @@ import { chromium } from 'playwright';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const port = 4178;
 const origin = `http://127.0.0.1:${port}`;
+const callSendTo = 'AW-18481474642/Iii_CKy_w9IdENLY0-xE';
 const formatted = '503-555-0199';
 const mobile = '+15035550199';
 const tel = `tel:${mobile}`;
@@ -60,23 +61,37 @@ async function readSurface(page) {
       hasGtag: Boolean(document.querySelector('script[src*="googletagmanager.com/gtag/js?id=AW-18481474642"]')),
       hasCallScript: Boolean(document.querySelector('script[src="/website-call-tracking.js"]')),
       dataLayer: (window.dataLayer || []).map((entry) => {
+        const serialize = (value) => {
+          if (typeof value === 'function') return '[function]';
+          if (Array.isArray(value)) return value.map(serialize);
+          if (value && typeof value === 'object') {
+            const out = {};
+            for (const [key, item] of Object.entries(value)) out[key] = serialize(item);
+            return out;
+          }
+          return value;
+        };
         const list = [];
-        for (let i = 0; i < entry.length; i += 1) {
-          const value = entry[i];
-          list.push(typeof value === 'function' ? '[function]' : value);
-        }
+        for (let i = 0; i < entry.length; i += 1) list.push(serialize(entry[i]));
         return list;
       }),
     };
   });
 }
 
+function assertCallSnippet(surface, label) {
+  const blob = JSON.stringify(surface.dataLayer);
+  assert(!blob.includes('PASTE_LABEL_HERE'), `${label}: placeholder label was sent to gtag`, surface.dataLayer);
+  const config = surface.dataLayer.find((entry) => entry[0] === 'config' && entry[1] === callSendTo);
+  assert(config, `${label}: website call config ${callSendTo} did not fire`, surface.dataLayer);
+  assert(config[2]?.phone_conversion_number === '503-874-3705', `${label}: phone_conversion_number was not 503-874-3705`, config);
+  assert(config[2]?.phone_conversion_callback === '[function]', `${label}: phone_conversion_callback was not passed`, config);
+}
+
 function assertSwapped(surface, label) {
-  const blob = JSON.stringify(surface);
   assert(surface.hasGtag, `${label}: Google tag is missing`);
   assert(surface.hasCallScript, `${label}: website call script is missing`);
-  assert(!blob.includes('phone_conversion_number'), `${label}: phone snippet ran while the label is still the placeholder`, surface.dataLayer);
-  assert(!blob.includes('PASTE_LABEL_HERE'), `${label}: placeholder label was sent to gtag`, surface.dataLayer);
+  assertCallSnippet(surface, label);
   assert(surface.tel.length > 0, `${label}: no tel links`, surface.tel);
   assert(surface.sms.length > 0, `${label}: no sms links`, surface.sms);
   assert(surface.tel.every((href) => href === tel), `${label}: tel hrefs were not all swapped`, surface.tel);
@@ -173,6 +188,11 @@ try {
     const context = await browser.newContext({
       bypassCSP: true,
       viewport: { width: 1280, height: 900 },
+    });
+    await context.route('**/*', (route) => {
+      const url = route.request().url();
+      if (/googletagmanager\.com|google-analytics\.com|googleadservices\.com|gstatic\.com|doubleclick\.net|googlesyndication\.com|www\.google\.com/.test(url)) return route.abort();
+      return route.continue();
     });
     const page = await context.newPage();
     await page.goto(`${origin}/`, { waitUntil: 'domcontentloaded' });
@@ -328,6 +348,11 @@ try {
       bypassCSP: true,
       viewport: { width: 390, height: 844 },
     });
+    await mobileContext.route('**/*', (route) => {
+      const url = route.request().url();
+      if (/googletagmanager\.com|google-analytics\.com|googleadservices\.com|gstatic\.com|doubleclick\.net|googlesyndication\.com|www\.google\.com/.test(url)) return route.abort();
+      return route.continue();
+    });
     const mobile = await mobileContext.newPage();
     await mobile.goto(`${origin}/`, { waitUntil: 'domcontentloaded' });
     await mobile.waitForFunction(() => typeof window.__bahSimulateWebsiteCall === 'function');
@@ -346,6 +371,11 @@ try {
     report.menuOpenedAfterSwap = menu;
 
     const staticContext = await browser.newContext({ bypassCSP: true });
+    await staticContext.route('**/*', (route) => {
+      const url = route.request().url();
+      if (/googletagmanager\.com|google-analytics\.com|googleadservices\.com|gstatic\.com|doubleclick\.net|googlesyndication\.com|www\.google\.com/.test(url)) return route.abort();
+      return route.continue();
+    });
     const missing = await staticContext.newPage();
     await missing.goto(`${origin}/404.html`, { waitUntil: 'domcontentloaded' });
     await missing.waitForFunction(() => typeof window.__bahSimulateWebsiteCall === 'function');
@@ -365,8 +395,10 @@ try {
       staticAfter.sms,
     );
     assert(!staticAfter.text.includes('503-874-3705'), '404 still shows the real number');
-    assert(!JSON.stringify(staticAfter.dataLayer).includes('phone_conversion_number'), '404 ran the phone snippet with the placeholder');
-    report.static404 = { tel: staticAfter.tel, sms: staticAfter.sms };
+    assertCallSnippet(staticAfter, '404');
+    const footer = await missing.$eval('footer', (node) => getComputedStyle(node).backgroundColor);
+    assert(footer === 'rgb(31, 61, 43)', '404 footer lost the dark green background', footer);
+    report.static404 = { tel: staticAfter.tel, sms: staticAfter.sms, footer };
 
     const received = await staticContext.newPage();
     await received.goto(`${origin}/quote-received.html`, { waitUntil: 'domcontentloaded' });
@@ -382,7 +414,21 @@ try {
       quote.sms,
     );
     assert(!quote.text.includes('503-874-3705'), 'quote-received still shows the real number');
+    assertCallSnippet(quote, 'quote-received');
     report.quoteReceived = { tel: quote.tel, sms: quote.sms };
+
+    const town = await context.newPage();
+    await town.goto(`${origin}/junk-removal-mulino`, { waitUntil: 'domcontentloaded' });
+    await town.waitForFunction(() => typeof window.__bahSimulateWebsiteCall === 'function');
+    await town.waitForFunction(() => document.body.innerText.includes('503-874-3705'));
+    const townBefore = await readSurface(town);
+    assert(townBefore.hasGtag, 'Mulino page is missing the Google tag');
+    assertCallSnippet(townBefore, 'Mulino before swap');
+    await simulate(town);
+    await town.waitForFunction((next) => document.body.innerText.includes(next), formatted);
+    const townAfter = await readSurface(town);
+    assertSwapped(townAfter, 'Mulino town page');
+    report.mulino = { tel: townAfter.tel.slice(0, 3), sms: townAfter.sms.slice(0, 2) };
   } finally {
     await browser.close();
   }

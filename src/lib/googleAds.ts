@@ -1,18 +1,16 @@
 /**
  * Website call conversion label from Google Ads.
- * Paste only the label — the part after the slash in AW-18481474642/LABEL.
- * A full AW-…/LABEL value is accepted too.
+ * This is the only place the label lives. The SPA (including /ad-landing/)
+ * and the static pages (404 and quote-received) all read this constant.
+ * websiteCallSendTo() turns it into AW-18481474642/Iii_CKy_w9IdENLY0-xE.
  *
- * Tanner creates this conversion action in Google Ads. This is the only place
- * to paste it. The SPA (including /ad-landing/) and the static pages
- * (404 and quote-received) all read this constant. While it is still
- * PASTE_LABEL_HERE, the phone snippet does not run, so an early deploy
- * cannot send a bad conversion id or replace 503-874-3705.
+ * If this is ever set back to PASTE_LABEL_HERE, the phone snippet stays off
+ * so a bad conversion id is not sent and 503-874-3705 is not replaced.
  */
 const CALL_CONVERSION_LABEL_PLACEHOLDER = 'PASTE_LABEL_HERE';
-export const GOOGLE_CALL_CONVERSION_LABEL = CALL_CONVERSION_LABEL_PLACEHOLDER;
+export const GOOGLE_CALL_CONVERSION_LABEL = 'Iii_CKy_w9IdENLY0-xE';
 
-/** Null while the label is still the placeholder, so the phone snippet stays off. */
+/** Null when the label is empty or still the placeholder, so the phone snippet stays off. */
 export function websiteCallSendTo(label: string = GOOGLE_CALL_CONVERSION_LABEL): string | null {
   const value = label.trim();
   if (!value || value === CALL_CONVERSION_LABEL_PLACEHOLDER) return null;
