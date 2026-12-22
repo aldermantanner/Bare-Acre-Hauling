@@ -1,3 +1,27 @@
+/**
+ * Website call conversion label from Google Ads.
+ * This is the only place the label lives. The SPA (including /ad-landing/)
+ * and the static pages (404 and quote-received) all read this constant.
+ * websiteCallSendTo() turns it into AW-18481474642/Iii_CKy_w9IdENLY0-xE.
+ *
+ * If this is ever set back to PASTE_LABEL_HERE, the phone snippet stays off
+ * so a bad conversion id is not sent and 503-874-3705 is not replaced.
+ */
+const CALL_CONVERSION_LABEL_PLACEHOLDER = 'PASTE_LABEL_HERE';
+export const GOOGLE_CALL_CONVERSION_LABEL = 'Iii_CKy_w9IdENLY0-xE';
+
+/** Null when the label is empty or still the placeholder, so the phone snippet stays off. */
+export function websiteCallSendTo(label: string = GOOGLE_CALL_CONVERSION_LABEL): string | null {
+  const value = label.trim();
+  if (!value || value === CALL_CONVERSION_LABEL_PLACEHOLDER) return null;
+  if (value.startsWith('AW-')) {
+    const conversionLabel = value.split('/')[1];
+    if (!conversionLabel || conversionLabel === CALL_CONVERSION_LABEL_PLACEHOLDER) return null;
+    return value;
+  }
+  return `AW-18481474642/${value}`;
+}
+
 const JOBBER_REQUEST_SEND_TO = 'AW-18481474642/LIrICOb41qgdENLY0-xE';
 const CALL_CLICK_SEND_TO = 'AW-18481474642/9kPMCOn41qgdENLY0-xE';
 const JOBBER_REQUEST_SESSION_KEY = 'bah-jobber-request-conversion';
