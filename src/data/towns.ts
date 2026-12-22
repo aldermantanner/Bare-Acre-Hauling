@@ -1,3 +1,5 @@
+import { EXTRA_TOWN_PAGES } from './townCatalog';
+
 /** Meta description for a town page. */
 export function townSeoTitle(city: string): string {
   return `Junk Removal and Shed Removal in ${city}, OR | Bare Acre Hauling`;
@@ -26,13 +28,18 @@ export type TownHero = {
   objectPosition: string;
 };
 
+export type TownCounty = 'Clackamas County' | 'Marion County' | 'Washington County' | 'Yamhill County';
+
 export type TownPage = {
   slug: string;
   photoKey: string;
   city: string;
+  /** Label in the pricing town picker. Defaults to city. */
+  pickerName: string;
   /** Schema place type. Unincorporated communities use Place. */
   placeType: 'City' | 'Place';
-  group: 'home' | 'north' | 'south' | 'east' | 'metro';
+  county: TownCounty;
+  group: 'clackamas' | 'marion' | 'also';
   nearby: string[];
   title: string;
   description: string;
@@ -125,39 +132,31 @@ const TRUCK: TownHero = {
 
 export const TOWN_GROUPS: { id: TownPage['group']; title: string; note: string }[] = [
   {
-    id: 'home',
-    title: 'Molalla and next door',
-    note: 'Home base and the communities along OR-213 and Beavercreek Road.',
+    id: 'clackamas',
+    title: 'Clackamas County',
+    note: 'Cities and unincorporated communities in Clackamas County, including Molalla.',
   },
   {
-    id: 'north',
-    title: 'North toward Oregon City',
-    note: 'Up OR-213 and along the Willamette from Canby to Milwaukie.',
+    id: 'marion',
+    title: 'Marion County',
+    note: 'Cities and unincorporated communities in Marion County, from the 99E towns down through Salem and the Santiam Canyon.',
   },
   {
-    id: 'south',
-    title: 'South and the 99E valley',
-    note: 'OR-213 south, OR-211 west, and the Marion County towns toward Salem.',
-  },
-  {
-    id: 'east',
-    title: 'East on OR-211',
-    note: 'Toward Estacada, Sandy, and the Clackamas River side.',
-  },
-  {
-    id: 'metro',
-    title: 'Farther north and west',
-    note: 'I-5, I-205, and the towns west of the Willamette.',
+    id: 'also',
+    title: 'Also Serving',
+    note: 'Tigard, Tualatin, and Newberg.',
   },
 ];
 
-export const TOWN_PAGES: TownPage[] = [
+const CORE_TOWN_PAGES: TownPage[] = [
   {
     slug: 'junk-removal-molalla',
     photoKey: 'owner-and-customer',
     city: 'Molalla',
+    pickerName: 'Molalla',
+    county: 'Clackamas County',
     placeType: 'City',
-    group: 'home',
+    group: 'clackamas',
     nearby: ['junk-removal-mulino', 'junk-removal-beavercreek', 'junk-removal-canby'],
     title: 'Junk Removal in Molalla, OR | Bare Acre Hauling',
     description: townMetaDescription('Molalla'),
@@ -172,8 +171,10 @@ export const TOWN_PAGES: TownPage[] = [
     slug: 'junk-removal-mulino',
     photoKey: 'yard-debris',
     city: 'Mulino',
+    pickerName: 'Mulino',
+    county: 'Clackamas County',
     placeType: 'Place',
-    group: 'home',
+    group: 'clackamas',
     nearby: ['junk-removal-molalla', 'junk-removal-beavercreek', 'junk-removal-oregon-city'],
     title: 'Junk Removal in Mulino, OR | Bare Acre Hauling',
     description: townMetaDescription('Mulino'),
@@ -188,8 +189,10 @@ export const TOWN_PAGES: TownPage[] = [
     slug: 'junk-removal-beavercreek',
     photoKey: 'log-home-loaded',
     city: 'Beavercreek',
+    pickerName: 'Beavercreek',
+    county: 'Clackamas County',
     placeType: 'Place',
-    group: 'home',
+    group: 'clackamas',
     nearby: ['junk-removal-oregon-city', 'junk-removal-estacada', 'junk-removal-molalla'],
     title: 'Junk Removal in Beavercreek, OR | Bare Acre Hauling',
     description: townMetaDescription('Beavercreek'),
@@ -204,8 +207,10 @@ export const TOWN_PAGES: TownPage[] = [
     slug: 'junk-removal-canby',
     photoKey: 'owner-unloading',
     city: 'Canby',
+    pickerName: 'Canby',
+    county: 'Clackamas County',
     placeType: 'City',
-    group: 'north',
+    group: 'clackamas',
     nearby: ['junk-removal-molalla', 'junk-removal-hubbard', 'junk-removal-aurora'],
     title: 'Junk Removal in Canby, OR | Bare Acre Hauling',
     description: townMetaDescription('Canby'),
@@ -220,8 +225,10 @@ export const TOWN_PAGES: TownPage[] = [
     slug: 'junk-removal-oregon-city',
     photoKey: 'lumber-pile',
     city: 'Oregon City',
+    pickerName: 'Oregon City',
+    county: 'Clackamas County',
     placeType: 'City',
-    group: 'north',
+    group: 'clackamas',
     nearby: ['junk-removal-gladstone', 'junk-removal-west-linn', 'junk-removal-beavercreek'],
     title: 'Junk Removal in Oregon City, OR | Bare Acre Hauling',
     description: townMetaDescription('Oregon City'),
@@ -236,8 +243,10 @@ export const TOWN_PAGES: TownPage[] = [
     slug: 'junk-removal-gladstone',
     photoKey: 'unloading-wood',
     city: 'Gladstone',
+    pickerName: 'Gladstone',
+    county: 'Clackamas County',
     placeType: 'City',
-    group: 'north',
+    group: 'clackamas',
     nearby: ['junk-removal-oregon-city', 'junk-removal-milwaukie', 'junk-removal-west-linn'],
     title: 'Junk Removal in Gladstone, OR | Bare Acre Hauling',
     description: townMetaDescription('Gladstone'),
@@ -252,8 +261,10 @@ export const TOWN_PAGES: TownPage[] = [
     slug: 'junk-removal-milwaukie',
     photoKey: 'log-home-trailer',
     city: 'Milwaukie',
+    pickerName: 'Milwaukie',
+    county: 'Clackamas County',
     placeType: 'City',
-    group: 'north',
+    group: 'clackamas',
     nearby: ['junk-removal-gladstone', 'junk-removal-happy-valley', 'junk-removal-lake-oswego'],
     title: 'Junk Removal in Milwaukie, OR | Bare Acre Hauling',
     description: townMetaDescription('Milwaukie'),
@@ -268,8 +279,10 @@ export const TOWN_PAGES: TownPage[] = [
     slug: 'junk-removal-silverton',
     photoKey: 'wooded-lot',
     city: 'Silverton',
+    pickerName: 'Silverton',
+    county: 'Marion County',
     placeType: 'City',
-    group: 'south',
+    group: 'marion',
     nearby: ['junk-removal-mt-angel', 'junk-removal-molalla', 'junk-removal-salem'],
     title: 'Junk Removal in Silverton, OR | Bare Acre Hauling',
     description: townMetaDescription('Silverton'),
@@ -284,8 +297,10 @@ export const TOWN_PAGES: TownPage[] = [
     slug: 'junk-removal-mt-angel',
     photoKey: 'truck-and-trailer',
     city: 'Mt. Angel',
+    pickerName: 'Mt. Angel',
+    county: 'Marion County',
     placeType: 'City',
-    group: 'south',
+    group: 'marion',
     nearby: ['junk-removal-silverton', 'junk-removal-woodburn', 'junk-removal-hubbard'],
     title: 'Junk Removal in Mt. Angel, OR | Bare Acre Hauling',
     description: townMetaDescription('Mt. Angel'),
@@ -300,8 +315,10 @@ export const TOWN_PAGES: TownPage[] = [
     slug: 'junk-removal-woodburn',
     photoKey: 'owner-and-customer',
     city: 'Woodburn',
+    pickerName: 'Woodburn',
+    county: 'Marion County',
     placeType: 'City',
-    group: 'south',
+    group: 'marion',
     nearby: ['junk-removal-hubbard', 'junk-removal-molalla', 'junk-removal-mt-angel'],
     title: 'Junk Removal in Woodburn, OR | Bare Acre Hauling',
     description: townMetaDescription('Woodburn'),
@@ -316,8 +333,10 @@ export const TOWN_PAGES: TownPage[] = [
     slug: 'junk-removal-hubbard',
     photoKey: 'yard-debris',
     city: 'Hubbard',
+    pickerName: 'Hubbard',
+    county: 'Marion County',
     placeType: 'City',
-    group: 'south',
+    group: 'marion',
     nearby: ['junk-removal-woodburn', 'junk-removal-aurora', 'junk-removal-canby'],
     title: 'Junk Removal in Hubbard, OR | Bare Acre Hauling',
     description: townMetaDescription('Hubbard'),
@@ -332,8 +351,10 @@ export const TOWN_PAGES: TownPage[] = [
     slug: 'junk-removal-aurora',
     photoKey: 'log-home-loaded',
     city: 'Aurora',
+    pickerName: 'Aurora',
+    county: 'Marion County',
     placeType: 'City',
-    group: 'south',
+    group: 'marion',
     nearby: ['junk-removal-hubbard', 'junk-removal-canby', 'junk-removal-wilsonville'],
     title: 'Junk Removal in Aurora, OR | Bare Acre Hauling',
     description: townMetaDescription('Aurora'),
@@ -348,8 +369,10 @@ export const TOWN_PAGES: TownPage[] = [
     slug: 'junk-removal-salem',
     photoKey: 'owner-unloading',
     city: 'Salem',
+    pickerName: 'Salem',
+    county: 'Marion County',
     placeType: 'City',
-    group: 'south',
+    group: 'marion',
     nearby: ['junk-removal-keizer', 'junk-removal-silverton', 'junk-removal-woodburn'],
     title: 'Junk Removal in Salem, OR | Bare Acre Hauling',
     description: townMetaDescription('Salem'),
@@ -364,8 +387,10 @@ export const TOWN_PAGES: TownPage[] = [
     slug: 'junk-removal-keizer',
     photoKey: 'lumber-pile',
     city: 'Keizer',
+    pickerName: 'Keizer',
+    county: 'Marion County',
     placeType: 'City',
-    group: 'south',
+    group: 'marion',
     nearby: ['junk-removal-salem', 'junk-removal-woodburn', 'junk-removal-silverton'],
     title: 'Junk Removal in Keizer, OR | Bare Acre Hauling',
     description: townMetaDescription('Keizer'),
@@ -380,8 +405,10 @@ export const TOWN_PAGES: TownPage[] = [
     slug: 'junk-removal-estacada',
     photoKey: 'unloading-wood',
     city: 'Estacada',
+    pickerName: 'Estacada',
+    county: 'Clackamas County',
     placeType: 'City',
-    group: 'east',
+    group: 'clackamas',
     nearby: ['junk-removal-sandy', 'junk-removal-beavercreek', 'junk-removal-molalla'],
     title: 'Junk Removal in Estacada, OR | Bare Acre Hauling',
     description: townMetaDescription('Estacada'),
@@ -396,8 +423,10 @@ export const TOWN_PAGES: TownPage[] = [
     slug: 'junk-removal-sandy',
     photoKey: 'log-home-trailer',
     city: 'Sandy',
+    pickerName: 'Sandy',
+    county: 'Clackamas County',
     placeType: 'City',
-    group: 'east',
+    group: 'clackamas',
     nearby: ['junk-removal-estacada', 'junk-removal-happy-valley', 'junk-removal-molalla'],
     title: 'Junk Removal in Sandy, OR | Bare Acre Hauling',
     description: townMetaDescription('Sandy'),
@@ -412,8 +441,10 @@ export const TOWN_PAGES: TownPage[] = [
     slug: 'junk-removal-wilsonville',
     photoKey: 'wooded-lot',
     city: 'Wilsonville',
+    pickerName: 'Wilsonville',
+    county: 'Clackamas County',
     placeType: 'City',
-    group: 'metro',
+    group: 'clackamas',
     nearby: ['junk-removal-tualatin', 'junk-removal-canby', 'junk-removal-west-linn'],
     title: 'Junk Removal in Wilsonville, OR | Bare Acre Hauling',
     description: townMetaDescription('Wilsonville'),
@@ -428,8 +459,10 @@ export const TOWN_PAGES: TownPage[] = [
     slug: 'junk-removal-west-linn',
     photoKey: 'owner-and-customer',
     city: 'West Linn',
+    pickerName: 'West Linn',
+    county: 'Clackamas County',
     placeType: 'City',
-    group: 'metro',
+    group: 'clackamas',
     nearby: ['junk-removal-oregon-city', 'junk-removal-lake-oswego', 'junk-removal-wilsonville'],
     title: 'Junk Removal in West Linn, OR | Bare Acre Hauling',
     description: townMetaDescription('West Linn'),
@@ -444,8 +477,10 @@ export const TOWN_PAGES: TownPage[] = [
     slug: 'junk-removal-happy-valley',
     photoKey: 'truck-and-trailer',
     city: 'Happy Valley',
+    pickerName: 'Happy Valley',
+    county: 'Clackamas County',
     placeType: 'City',
-    group: 'metro',
+    group: 'clackamas',
     nearby: ['junk-removal-milwaukie', 'junk-removal-sandy', 'junk-removal-west-linn'],
     title: 'Junk Removal in Happy Valley, OR | Bare Acre Hauling',
     description: townMetaDescription('Happy Valley'),
@@ -460,8 +495,10 @@ export const TOWN_PAGES: TownPage[] = [
     slug: 'junk-removal-tualatin',
     photoKey: 'yard-debris',
     city: 'Tualatin',
+    pickerName: 'Tualatin',
+    county: 'Washington County',
     placeType: 'City',
-    group: 'metro',
+    group: 'also',
     nearby: ['junk-removal-wilsonville', 'junk-removal-lake-oswego', 'junk-removal-newberg'],
     title: 'Junk Removal in Tualatin, OR | Bare Acre Hauling',
     description: townMetaDescription('Tualatin'),
@@ -476,8 +513,10 @@ export const TOWN_PAGES: TownPage[] = [
     slug: 'junk-removal-lake-oswego',
     photoKey: 'owner-unloading',
     city: 'Lake Oswego',
+    pickerName: 'Lake Oswego',
+    county: 'Clackamas County',
     placeType: 'City',
-    group: 'metro',
+    group: 'clackamas',
     nearby: ['junk-removal-west-linn', 'junk-removal-tualatin', 'junk-removal-milwaukie'],
     title: 'Junk Removal in Lake Oswego, OR | Bare Acre Hauling',
     description: townMetaDescription('Lake Oswego'),
@@ -492,8 +531,10 @@ export const TOWN_PAGES: TownPage[] = [
     slug: 'junk-removal-newberg',
     photoKey: 'lumber-pile',
     city: 'Newberg',
+    pickerName: 'Newberg',
+    county: 'Yamhill County',
     placeType: 'City',
-    group: 'metro',
+    group: 'also',
     nearby: ['junk-removal-woodburn', 'junk-removal-wilsonville', 'junk-removal-tigard'],
     title: 'Junk Removal in Newberg, OR | Bare Acre Hauling',
     description: townMetaDescription('Newberg'),
@@ -508,8 +549,10 @@ export const TOWN_PAGES: TownPage[] = [
     slug: 'junk-removal-tigard',
     photoKey: 'truck-and-trailer',
     city: 'Tigard',
+    pickerName: 'Tigard',
+    county: 'Washington County',
     placeType: 'City',
-    group: 'metro',
+    group: 'also',
     nearby: ['junk-removal-tualatin', 'junk-removal-newberg', 'junk-removal-wilsonville'],
     title: 'Junk Removal in Tigard, OR | Bare Acre Hauling',
     description: townMetaDescription('Tigard'),
@@ -521,6 +564,12 @@ export const TOWN_PAGES: TownPage[] = [
     hero: TRUCK,
   },
 ];
+
+export const TOWN_PAGES: TownPage[] = [...CORE_TOWN_PAGES, ...EXTRA_TOWN_PAGES].sort((a, b) => {
+  const order = { clackamas: 0, marion: 1, also: 2 };
+  if (order[a.group] !== order[b.group]) return order[a.group] - order[b.group];
+  return a.city.localeCompare(b.city);
+});
 
 export function townPath(slug: string) {
   return `/${slug}`;

@@ -8,7 +8,7 @@ import { SEOHead } from '../components/SEOHead';
 import { TownLinks } from '../components/TownLinks';
 import { DEMO_METAL_SIDING_AURORA, TRUCK_SIGN } from '../data/jobPhotos';
 import { areaServedPlaces } from '../data/serviceArea';
-import { DISCOUNT_NOTE, ONSITE_QUOTE_NOTE } from '../lib/contact';
+import { DISCOUNT_NOTE, HEAVY_MATERIAL_NOTE, ONSITE_QUOTE_NOTE } from '../lib/contact';
 import { canonicalUrl } from '../lib/paths';
 
 const JOBS = [
@@ -181,7 +181,7 @@ export function DemolitionPage() {
             <div>
               <h2 id="demo-price-heading" className="text-5xl text-forest">Photo price, or we come look</h2>
               <p className="mt-4 max-w-xl text-lg leading-relaxed text-[#3c3832]">
-                Junk loads have posted trailer prices. Tear-downs do not. Text photos of the project. If it is too big to price from pictures, we come out and quote it on site.
+                Junk loads have posted trailer prices. Tear-downs do not. Text photos of the project. If it is too big to price from pictures, we come out and quote it on site. {HEAVY_MATERIAL_NOTE}
               </p>
               <p className="mt-3 text-[#3c3832]">
                 Shed removal in <Link to="/junk-removal-canby" className="font-semibold text-ember-deep">Canby</Link> and deck removal in <Link to="/junk-removal-oregon-city" className="font-semibold text-ember-deep">Oregon City</Link> work the same way as a job in <Link to="/junk-removal-molalla" className="font-semibold text-ember-deep">Molalla</Link>.

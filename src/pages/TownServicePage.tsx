@@ -7,7 +7,7 @@ import { HoursNote } from '../components/HoursNote';
 import { GoogleRatingBadge } from '../components/GoogleRatingBadge';
 import { demolitionNote } from '../data/demolitionNotes';
 import { townBySlug, townMetaDescription, townPath, townSeoTitle, type TownPage } from '../data/towns';
-import { BUSINESS_DAYS, DISCOUNT_NOTE, ESTIMATE_APPROVAL_NOTE, MINIMUM_PRICE_NOTE, ONSITE_QUOTE_NOTE, YOUTUBE_URL } from '../lib/contact';
+import { BUSINESS_DAYS, DISCOUNT_NOTE, ESTIMATE_APPROVAL_NOTE, HEAVY_MATERIAL_NOTE, MINIMUM_PRICE_NOTE, ONSITE_QUOTE_NOTE, YOUTUBE_URL } from '../lib/contact';
 import { canonicalUrl } from '../lib/paths';
 import { SINGLE_ITEM_FROM } from '../lib/pricing';
 
@@ -160,7 +160,7 @@ export function TownServicePage({ town }: { town: TownPage }) {
               />
             </div>
             <div className="flex flex-col justify-center px-4 py-8 sm:px-8 lg:py-12">
-              <p className="text-sm font-semibold text-[#E7E1D4]">Veteran-owned · Based in Molalla</p>
+              <p className="text-sm font-semibold text-[#E7E1D4]">Veteran-owned · Based in Molalla · {town.county}</p>
               <h1 className="mt-2 text-4xl text-cream sm:text-5xl">{town.h1}</h1>
               <p className="mt-4 font-semibold text-cream">{MINIMUM_PRICE_NOTE}</p>
               <GoogleRatingBadge tone="on-dark" className="mt-2" />
@@ -170,7 +170,7 @@ export function TownServicePage({ town }: { town: TownPage }) {
               <p className="mt-4 text-base leading-relaxed text-[#E7E1D4]">{town.lead}</p>
               <p className="mt-2">
                 <Link to="/pricing" className="inline-flex min-h-11 items-center text-sm font-semibold text-cream underline underline-offset-4">
-                  See the pricing calculator
+                  See junk removal pricing
                 </Link>
               </p>
             </div>
@@ -192,8 +192,9 @@ export function TownServicePage({ town }: { town: TownPage }) {
                 </li>
               ))}
             </ul>
+            <p className="mt-3 text-sm leading-relaxed text-[#3c3832]">{HEAVY_MATERIAL_NOTE}</p>
             <h2 className="mt-10 text-3xl text-forest">Light demolition in {town.city}</h2>
-            <p className="mt-3 text-lg leading-relaxed text-[#3c3832]">{demolitionNote(town.slug)}</p>
+            <p className="mt-3 text-lg leading-relaxed text-[#3c3832]">{demolitionNote(town.slug, town.city)}</p>
             <p className="mt-3 text-[#3c3832]">
               Sheds, decks, fences, interior tear-outs, playsets, gazebos, and hot tubs. Text photos. You approve the price before we start. Tear-downs are priced from photos or an onsite quote, not from the junk trailer tiers.
             </p>

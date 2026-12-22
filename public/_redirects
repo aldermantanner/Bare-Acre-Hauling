@@ -9,4 +9,5 @@
 /success                /index.html            200
 /thank-you              /index.html            200
 /thank-you/             /index.html            200
-/ad                     /index.html            200
+/ad                     /ad-landing/           301
+/ad/                    /ad-landing/           301

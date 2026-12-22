@@ -148,9 +148,9 @@ export function Hero() {
               >
                 Prefer a form? Request a quote
               </Link>
-              <a href="#load-builder" className="inline-flex min-h-11 items-center text-base font-semibold text-cream underline decoration-cream/50 underline-offset-4">
-                See what fits the trailer
-              </a>
+              <Link to="/pricing" className="inline-flex min-h-11 items-center text-base font-semibold text-cream underline decoration-cream/50 underline-offset-4">
+                See pricing
+              </Link>
             </div>
           </div>
         </div>

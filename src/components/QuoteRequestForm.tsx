@@ -2,26 +2,46 @@ import { useState, type FormEvent } from 'react';
 import { PHONE_DISPLAY, PHONE_SMS_HREF } from '../lib/contact';
 
 const SERVICES = ['Junk / yard debris', 'Demolition', 'Hot tub', 'Cleanout'] as const;
+const PHOTO_FIELDS = ['photo', 'photo-2', 'photo-3'] as const;
 const MAX_PHOTO_BYTES = 7 * 1024 * 1024;
+const MAX_TOTAL_BYTES = 8 * 1024 * 1024;
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
+
+function selectedPhotos(form: HTMLFormElement): File[] {
+  return PHOTO_FIELDS.flatMap((name) => {
+    const value = new FormData(form).get(name);
+    return value instanceof File && value.size > 0 ? [value] : [];
+  });
+}
 
 export function QuoteRequestForm() {
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState('');
+  const [photoCount, setPhotoCount] = useState(0);
+
+  const refreshPhotoCount = (form: HTMLFormElement) => {
+    setPhotoCount(selectedPhotos(form).length);
+  };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError('');
     const form = event.currentTarget;
     const data = new FormData(form);
-    const photo = data.get('photo');
-    if (photo instanceof File) {
-      if (photo.size === 0) data.delete('photo');
-      else if (photo.size > MAX_PHOTO_BYTES) {
-        setError(`That photo is over 7 MB. Remove it, or text the picture to ${PHONE_DISPLAY}.`);
-        return;
-      }
+    const photos = selectedPhotos(form);
+    for (const name of PHOTO_FIELDS) {
+      const photo = data.get(name);
+      if (photo instanceof File && photo.size === 0) data.delete(name);
+    }
+    if (photos.some((photo) => photo.size > MAX_PHOTO_BYTES)) {
+      setError(`One photo is over 7 MB. Remove it, or text the pictures to ${PHONE_DISPLAY}.`);
+      return;
+    }
+    const total = photos.reduce((sum, photo) => sum + photo.size, 0);
+    if (total > MAX_TOTAL_BYTES) {
+      setError(`Those photos add up to more than 8 MB. Send fewer, or text them to ${PHONE_DISPLAY}.`);
+      return;
     }
 
     setStatus('sending');
@@ -30,6 +50,7 @@ export function QuoteRequestForm() {
       if (!response.ok) throw new Error(String(response.status));
       setStatus('sent');
       form.reset();
+      setPhotoCount(0);
     } catch {
       setStatus('error');
     }
@@ -62,6 +83,7 @@ export function QuoteRequestForm() {
       data-netlify="true"
       netlify-honeypot="bot-field"
       onSubmit={handleSubmit}
+      onChange={(event) => refreshPhotoCount(event.currentTarget)}
       className="grid gap-4"
     >
       <input type="hidden" name="form-name" value="quote-request" />
@@ -138,17 +160,26 @@ export function QuoteRequestForm() {
         />
       </label>
 
-      <label className="block text-sm font-bold text-ink" htmlFor="quote-photo">
-        Photo, optional
-        <input
-          id="quote-photo"
-          name="photo"
-          type="file"
-          accept="image/*"
-          className="mt-1 block w-full text-base text-ink file:mr-3 file:min-h-11 file:border-0 file:bg-forest file:px-3 file:font-bold file:text-cream"
-        />
-        <span className="mt-1 block text-sm font-normal text-[#5C564C]">One photo, up to 7 MB. Text us if you have more.</span>
-      </label>
+      <fieldset className="grid gap-3">
+        <legend className="text-sm font-bold text-ink">Photos, optional</legend>
+        {PHOTO_FIELDS.map((name, index) => (
+          <label key={name} className="block text-sm font-bold text-ink" htmlFor={`quote-${name}`}>
+            Photo {index + 1}
+            <input
+              id={`quote-${name}`}
+              name={name}
+              type="file"
+              accept="image/*"
+              className="mt-1 block w-full text-base text-ink file:mr-3 file:min-h-11 file:border-0 file:bg-forest file:px-3 file:font-bold file:text-cream"
+            />
+          </label>
+        ))}
+        <p className="text-sm font-normal text-[#5C564C]">
+          {photoCount === 0
+            ? 'No photos selected. You can attach up to 3 photos, 8 MB total. Text us if you have more.'
+            : `${photoCount} photo${photoCount === 1 ? '' : 's'} selected. You can attach up to 3 photos, 8 MB total.`}
+        </p>
+      </fieldset>
 
       <label className="block text-sm font-bold text-ink" htmlFor="quote-day">
         Preferred day, optional

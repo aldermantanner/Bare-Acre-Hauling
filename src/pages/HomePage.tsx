@@ -8,8 +8,7 @@ import { Photo } from '../components/Photo';
 import { BeforeAfterSlider } from '../components/home/BeforeAfterSlider';
 import { Hero } from '../components/home/Hero';
 import { HowItWorks } from '../components/home/HowItWorks';
-import { LoadBuilder } from '../components/home/LoadBuilder';
-import { DISCOUNT_NOTE, ESTIMATE_APPROVAL_NOTE, BALLPARK_NOTE, GOOGLE_REVIEW_URL, ONSITE_QUOTE_NOTE, PHONE_DISPLAY, PHONE_SMS_HREF } from '../lib/contact';
+import { DISCOUNT_NOTE, ESTIMATE_APPROVAL_NOTE, BALLPARK_NOTE, GOOGLE_REVIEW_URL, HEAVY_MATERIAL_NOTE, ONSITE_QUOTE_NOTE, PHONE_DISPLAY, PHONE_SMS_HREF } from '../lib/contact';
 import { formatPriceRange, SINGLE_ITEM_FROM, TRAILER_CUBIC_YARDS, VOLUME_ORDER, VOLUME_PRICING } from '../lib/pricing';
 import { TOWN_GROUPS, TOWN_PAGES, townPath } from '../data/towns';
 import {
@@ -52,7 +51,6 @@ export function HomePage() {
       <BreadcrumbSchema />
 
       <Hero />
-      <LoadBuilder />
       <HowItWorks />
 
       <section id="demolition" className="bg-forest px-4 py-16 text-cream sm:px-6 lg:py-24">
@@ -91,7 +89,7 @@ export function HomePage() {
               className="aspect-[3/4] w-full object-cover"
             />
             <figcaption className="mt-2 text-sm text-[#E7E1D4]">
-              Tanner&apos;s truck and trailer on a junk haul, with the sidewalk sign out. This photo is not a demolition job.
+              Tanner&apos;s truck and trailer on a junk haul, with the sidewalk sign out.
             </figcaption>
           </figure>
         </div>
@@ -204,7 +202,7 @@ export function HomePage() {
         <div className="mx-auto max-w-6xl">
           <h2 id="recent-jobs-heading" className="text-5xl text-forest sm:text-6xl">Recent jobs</h2>
           <p className="mt-3 max-w-xl text-lg text-[#3c3832]">
-            Real hauls around the area. These photos are junk and yard piles, not demolition jobs.
+            Real hauls around the area.
           </p>
           <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {[
@@ -243,14 +241,14 @@ export function HomePage() {
           <div>
             <h2 className="text-5xl text-forest sm:text-6xl">What a load runs</h2>
             <p className="mt-4 text-lg leading-snug text-[#3c3832]">
-              Jobs start at ${SINGLE_ITEM_FROM}. One price for each load size, the same tiers as the booking form.
+              Jobs start at ${SINGLE_ITEM_FROM}. Household junk and yard debris use one price for each load size. Heavy debris gets a custom quote by text.
             </p>
             <p className="mt-4 text-base leading-relaxed text-[#3c3832]">
               We haul {HAULS.slice(0, -1).join(', ').toLowerCase()}, and {HAULS[HAULS.length - 1].toLowerCase()}. If it isn’t hazardous, ask. Tear-downs are priced from photos or an onsite quote, not from the table below.
             </p>
             <p className="mt-4">
               <Link to="/pricing" className="font-semibold text-ember-deep underline decoration-ember/40 underline-offset-4">
-                Open the pricing calculator
+                See junk removal pricing
               </Link>
             </p>
           </div>
@@ -267,8 +265,8 @@ export function HomePage() {
                 {VOLUME_ROWS.map((row) => (
                   <tr key={row.label} className="border-b border-forest/15">
                     <th scope="row" className="py-3 pr-4 font-semibold">
-                      {row.detail}
-                      <span className="mt-0.5 block text-sm font-normal text-[#5C564C]">{row.label}</span>
+                      {row.label}
+                      <span className="mt-0.5 block text-sm font-normal text-[#5C564C]">{row.detail}</span>
                     </th>
                     <td className="py-3 align-top">{formatPriceRange(row)}</td>
                   </tr>
@@ -283,6 +281,7 @@ export function HomePage() {
               </tbody>
             </table>
             <p className="mt-4 text-sm leading-relaxed text-[#3c3832]">{BALLPARK_NOTE} {ESTIMATE_APPROVAL_NOTE}</p>
+            <p className="mt-2 text-sm leading-relaxed text-[#3c3832]">{HEAVY_MATERIAL_NOTE}</p>
             <p className="mt-2 text-sm leading-relaxed text-[#3c3832]">{ONSITE_QUOTE_NOTE}</p>
             <p className="mt-2 text-sm font-semibold text-ink">{DISCOUNT_NOTE}</p>
           </div>
@@ -301,14 +300,14 @@ export function HomePage() {
             {TOWN_GROUPS.map((group) => (
               <div key={group.id}>
                 <h3 className="text-sm font-semibold text-[#5C564C]">{group.title}</h3>
-                <ul className="mt-2 grid grid-cols-2 gap-x-4 lg:grid-cols-4">
+                <ul className="mt-2 grid grid-cols-2 gap-x-4 sm:grid-cols-3 lg:grid-cols-4">
                   {TOWN_PAGES.filter((town) => town.group === group.id).map((town) => (
                     <li key={town.slug}>
                       <Link
                         to={townPath(town.slug)}
                         className="flex min-h-11 items-center text-base font-semibold text-forest hover:text-ember-deep"
                       >
-                        {town.city}
+                        {town.pickerName}
                       </Link>
                     </li>
                   ))}

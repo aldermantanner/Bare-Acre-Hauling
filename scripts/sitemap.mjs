@@ -1,12 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { townSlugs } from './town-slugs.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const origin = 'https://bareacrehauling.com';
-const towns = [
-  ...fs.readFileSync(path.join(root, 'src/data/towns.ts'), 'utf8').matchAll(/slug: '([^']+)'/g),
-].map((match) => match[1]);
+const towns = townSlugs(root);
 
 const pages = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
@@ -58,12 +57,16 @@ for (const servicePath of servicePages) {
   }
 }
 const expected = 13 + towns.length;
-if (towns.length !== 23) {
-  console.error(`Expected 23 town pages, found ${towns.length}`);
+if (towns.length < 23) {
+  console.error(`Expected the expanded town list, found ${towns.length}`);
   process.exit(1);
 }
-if (!towns.includes('junk-removal-tigard')) {
-  console.error('Sitemap is missing junk-removal-tigard');
+if (!towns.includes('junk-removal-tigard') || !towns.includes('junk-removal-tualatin') || !towns.includes('junk-removal-newberg')) {
+  console.error('Sitemap is missing Tigard, Tualatin, or Newberg');
+  process.exit(1);
+}
+if (towns.some((slug) => /portland|gresham/i.test(slug))) {
+  console.error('Sitemap must not include Portland or Gresham');
   process.exit(1);
 }
 console.log(`Wrote sitemap with ${expected + 2} URLs, lastmod ${lastmod}`);

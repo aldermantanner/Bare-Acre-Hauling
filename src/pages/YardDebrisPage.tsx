@@ -193,7 +193,7 @@ export function YardDebrisPage() {
           </ol>
 
           <h2 id="area-heading" className="mt-12 text-4xl text-forest">Service area</h2>
-          <p className="mt-2 text-[#3c3832]">Based in Molalla, serving Clackamas County and these Marion County towns.</p>
+          <p className="mt-2 text-[#3c3832]">Based in Molalla, serving Clackamas County and Marion County, plus Tigard, Tualatin, and Newberg.</p>
           <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
             {CITIES.map((city) => (
               <li key={city} className="text-base font-semibold text-ink">{city}</li>

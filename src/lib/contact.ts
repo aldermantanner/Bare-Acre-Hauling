@@ -35,9 +35,11 @@ export const ESTIMATE_APPROVAL_NOTE = 'You approve the price before we load.';
 
 export const ONSITE_QUOTE_NOTE = 'For bigger projects we can come out and give an onsite quote.';
 
-/** Prefills the town and load size. */
-export function photoQuoteSmsHref(town: string, loadPhrase: string): string {
-  const body = `Hi, I'd like a junk removal quote for ${loadPhrase} in ${town}. Here's a photo:`;
+/** Prefills the town, material, and load size. Heavy debris asks for a custom quote. */
+export function photoQuoteSmsHref(town: string, loadPhrase: string, materialPhrase?: string): string {
+  const material = materialPhrase ? ` of ${materialPhrase}` : '';
+  const ask = materialPhrase === 'heavy debris' ? 'a custom quote' : 'a junk removal quote';
+  const body = `Hi, I'd like ${ask} for ${loadPhrase}${material} in ${town}. Here's a photo:`;
   return smsHref(body);
 }
 
@@ -62,7 +64,10 @@ export const DISCOUNT_NOTE =
 export const REPLY_TIME = 'We usually reply within a few hours during business hours.';
 
 export const HEAVY_MATERIAL_NOTE =
-  'Concrete, dirt, brick, and other heavy materials get a custom quote by text. You approve the price before we load.';
+  'Concrete, dirt, rock, brick, tile, sod, shingles and roofing, and heavy remodel debris get a custom quote by text. You approve the price before we load.';
+
+export const DISTANCE_PRICE_NOTE =
+  "Price depends on the load, what's in it, and where you are. Text a photo and your town for your exact price.";
 
 export const BALLPARK_NOTE = 'Ballpark only. Text a photo for a real price.';
 
