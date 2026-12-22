@@ -57,8 +57,8 @@ for (const servicePath of servicePages) {
   }
 }
 const expected = 13 + towns.length;
-if (towns.length < 23) {
-  console.error(`Expected the expanded town list, found ${towns.length}`);
+if (towns.length !== 63) {
+  console.error(`Expected 63 town pages, found ${towns.length}`);
   process.exit(1);
 }
 if (!towns.includes('junk-removal-tigard') || !towns.includes('junk-removal-tualatin') || !towns.includes('junk-removal-newberg')) {

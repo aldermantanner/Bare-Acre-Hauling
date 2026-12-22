@@ -18,7 +18,7 @@ export function townSlugs(root) {
   const catalog = fs.readFileSync(path.join(root, 'src/data/townCatalog.ts'), 'utf8');
   const core = [...townsTs.matchAll(/slug: '([^']+)'/g)].map((match) => match[1]);
   const extra = [];
-  const blocks = catalog.split(/\n  \{/);
+  const blocks = catalog.split(/\n\s*\{/);
   for (const block of blocks) {
     const city = block.match(/"city": "([^"]+)"/);
     if (!city) continue;
