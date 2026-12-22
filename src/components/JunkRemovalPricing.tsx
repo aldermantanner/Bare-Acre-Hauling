@@ -5,9 +5,11 @@ import { PRICING_TOWN_GROUPS } from '../data/serviceArea';
 import { DUMP_TRAILER_UNLOADING } from '../data/jobPhotos';
 import { Photo } from './Photo';
 import {
+  DISTANCE_PRICE_NOTE,
   ESTIMATE_APPROVAL_NOTE,
   ESTIMATE_DISCOUNT_NOTE,
   GOOGLE_REVIEW_URL,
+  HEAVY_MATERIAL_NOTE,
   ONSITE_QUOTE_NOTE,
   PHONE_DISPLAY,
   PHONE_TEL_HREF,
@@ -23,6 +25,13 @@ type LoadChoice = {
   detail: string;
 };
 
+type MaterialChoice = {
+  id: string;
+  label: string;
+  phrase: string;
+  customQuote: boolean;
+};
+
 const LOAD_CHOICES: LoadChoice[] = [
   { id: 'one', label: '1 item', phrase: '1 item', detail: 'A couch, mattress, or appliance' },
   { id: 'few', label: '2–3 items', phrase: '2–3 items', detail: 'A few pieces, not a trailer load' },
@@ -31,6 +40,12 @@ const LOAD_CHOICES: LoadChoice[] = [
   { id: 'threeQuarter', label: '3/4 trailer', phrase: 'a three-quarter trailer', detail: 'Most of the trailer' },
   { id: 'full', label: 'Full trailer', phrase: 'a full trailer', detail: 'The 7×14 trailer with 4 ft sides' },
   { id: 'two', label: 'More than 1 trailer', phrase: 'more than one trailer', detail: 'A bigger project' },
+];
+
+const MATERIAL_CHOICES: MaterialChoice[] = [
+  { id: 'household', label: 'Household junk', phrase: 'household junk', customQuote: false },
+  { id: 'yard', label: 'Yard debris', phrase: 'yard debris', customQuote: false },
+  { id: 'heavy', label: 'Heavy debris — custom quote', phrase: 'heavy debris', customQuote: true },
 ];
 
 const TOWN_GROUPS = PRICING_TOWN_GROUPS;
@@ -49,9 +64,11 @@ export function JunkRemovalPricing({ compact = false }: { compact?: boolean }) {
   const [town, setTown] = useState('Molalla');
   const [townQuery, setTownQuery] = useState('');
   const [loadId, setLoadId] = useState(LOAD_CHOICES[0].id);
+  const [materialId, setMaterialId] = useState(MATERIAL_CHOICES[0].id);
 
   const load = LOAD_CHOICES.find((item) => item.id === loadId) ?? LOAD_CHOICES[0];
-  const smsHref = photoQuoteSmsHref(town, load.phrase);
+  const material = MATERIAL_CHOICES.find((item) => item.id === materialId) ?? MATERIAL_CHOICES[0];
+  const smsHref = photoQuoteSmsHref(town, load.phrase, material.phrase);
 
   const townSearch = townQuery.trim().toLowerCase();
   const visibleTownGroups = useMemo(
@@ -69,12 +86,14 @@ export function JunkRemovalPricing({ compact = false }: { compact?: boolean }) {
     <div className={compact ? 'mx-auto max-w-xl' : 'mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16'}>
       <div>
         <h2 id={headingId} className="text-4xl text-forest sm:text-5xl">
-          See your estimate
+          See pricing
         </h2>
         <p className="mt-3 text-2xl font-semibold text-ink">Single items from ${SINGLE_ITEM_FROM}</p>
-        <p className="mt-1 text-base text-[#5C564C]">Text a photo for your exact price.</p>
+        <p className="mt-1 text-base text-[#5C564C]">
+          These posted prices are for household junk and yard debris. Pricing is confirmed by text and photo.
+        </p>
         <table className="mt-6 w-full border-collapse text-left">
-          <caption className="sr-only">Junk removal prices</caption>
+          <caption className="sr-only">Junk removal prices for household junk and yard debris</caption>
           <thead>
             <tr className="border-b-2 border-forest text-sm font-semibold text-forest">
               <th scope="col" className="py-3 pr-4 font-semibold">Load</th>
@@ -87,8 +106,8 @@ export function JunkRemovalPricing({ compact = false }: { compact?: boolean }) {
               return (
                 <tr key={key} className="border-b border-forest/15">
                   <th scope="row" className="py-3 pr-4 font-semibold">
-                    {row.detail}
-                    <span className="mt-0.5 block text-sm font-normal text-[#5C564C]">{row.label}</span>
+                    {row.label}
+                    <span className="mt-0.5 block text-sm font-normal text-[#5C564C]">{row.detail}</span>
                   </th>
                   <td className="py-3 align-top">{formatPriceRange(row)}</td>
                 </tr>
@@ -96,13 +115,22 @@ export function JunkRemovalPricing({ compact = false }: { compact?: boolean }) {
             })}
             <tr>
               <th scope="row" className="py-3 pr-4 font-semibold">
-                More than a full trailer
-                <span className="mt-0.5 block text-sm font-normal text-[#5C564C]">Over {TRAILER_CUBIC_YARDS} yards</span>
+                Over {TRAILER_CUBIC_YARDS} yd
+                <span className="mt-0.5 block text-sm font-normal text-[#5C564C]">More than a full trailer</span>
               </th>
               <td className="py-3 align-top">Onsite quote</td>
             </tr>
           </tbody>
         </table>
+
+        <div className="mt-6 border border-forest/20 bg-[#EFEADF] px-4 py-4">
+          <h3 className="text-2xl text-forest">Household junk and yard debris vs. heavy debris</h3>
+          <p className="mt-2 text-base leading-relaxed text-[#3c3832]">
+            Household junk and yard debris use the volume prices above. Heavy debris is different: concrete, dirt, rock, brick, tile, sod, shingles and roofing, and heavy remodel debris. Those loads get a custom quote by text, not the standard volume tiers.
+          </p>
+          <p className="mt-2 text-sm leading-relaxed text-[#3c3832]">{HEAVY_MATERIAL_NOTE}</p>
+          <p className="mt-2 text-sm leading-relaxed text-[#3c3832]">{DISTANCE_PRICE_NOTE}</p>
+        </div>
 
         <div className="mt-5">
           {!compact && (
@@ -137,7 +165,7 @@ export function JunkRemovalPricing({ compact = false }: { compact?: boolean }) {
             {visibleTownGroups.map((group) => (
               <optgroup key={group.county} label={group.county}>
                 {group.towns.map((city) => (
-                  <option key={city} value={city}>
+                  <option key={`${group.county}-${city}`} value={city}>
                     {city}
                   </option>
                 ))}
@@ -148,6 +176,33 @@ export function JunkRemovalPricing({ compact = false }: { compact?: boolean }) {
             <p className="mt-2 text-sm text-[#5C564C]">No town matches. Text a photo and say where you are.</p>
           )}
         </div>
+
+        <fieldset className="mt-5">
+          <legend className="text-base font-bold text-ink">What is in the load?</legend>
+          <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
+            {MATERIAL_CHOICES.map((item) => {
+              const active = materialId === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setMaterialId(item.id)}
+                  className={`min-h-14 border px-3 py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember ${
+                    active ? 'border-forest bg-forest' : 'border-forest/25 bg-transparent'
+                  }`}
+                >
+                  <span className="flex items-center justify-between gap-2">
+                    <span className={`text-sm font-bold sm:text-base ${active ? 'text-cream' : 'text-ink'}`}>
+                      {item.label}
+                    </span>
+                    {active && <Check className="h-4 w-4 shrink-0 text-cream" aria-hidden="true" />}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
 
         <fieldset className="mt-5">
           <legend className="text-base font-bold text-ink">How much are we hauling?</legend>
@@ -177,8 +232,14 @@ export function JunkRemovalPricing({ compact = false }: { compact?: boolean }) {
           </div>
         </fieldset>
 
+        <p className="mt-4 text-sm leading-relaxed text-[#3c3832]">
+          {material.customQuote
+            ? 'Heavy debris is priced by custom quote. The text below asks for that quote. Tanner confirms the price from your photo and town.'
+            : 'Pick a town, material, and load size to pre-fill the text. Tanner confirms the price from your photo. The posted table is a starting point, not a final quote.'}
+        </p>
+
         <p className="sr-only" aria-live="polite">
-          {`Text a photo for your exact price. ${load.label} in ${town}. ${ESTIMATE_APPROVAL_NOTE} ${ONSITE_QUOTE_NOTE}`}
+          {`Text a photo for your exact price. ${load.label} of ${material.label} in ${town}. ${ESTIMATE_APPROVAL_NOTE} ${ONSITE_QUOTE_NOTE}`}
         </p>
 
         <div className="mt-5 grid grid-cols-1 gap-3">

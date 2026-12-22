@@ -36,7 +36,7 @@ export const FAQS: FaqItem[] = [
   {
     question: 'What areas do you serve?',
     answer:
-      'We serve Molalla and surrounding communities throughout Clackamas, Marion, Washington, and Yamhill Counties, including Canby, Oregon City, Woodburn, Silverton, Estacada, Wilsonville, West Linn, Lake Oswego, Gladstone, Milwaukie, Sandy, Salem, Keizer, Tigard, Tualatin, and Newberg. Contact us to confirm service to your specific area.',
+      'We serve the cities and unincorporated communities in Clackamas County and Marion County, plus Tigard, Tualatin, and Newberg. See the service areas page for the full list. Contact us to confirm service to your specific area.',
   },
   {
     question: 'Do you remove appliances?',

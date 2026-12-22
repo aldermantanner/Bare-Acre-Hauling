@@ -117,7 +117,7 @@ export function CleanoutPage() {
           <div className="mx-auto max-w-6xl">
             <h2 id="cleanout-photos-heading" className="text-5xl text-forest">Recent cleanout photos</h2>
             <p className="mt-3 max-w-xl text-[#3c3832]">
-              Real junk hauls. These are not demolition jobs.
+              Real junk hauls and cleanouts.
             </p>
             <div className="mt-8 grid gap-10 lg:grid-cols-2">
               <BeforeAfterSlider
