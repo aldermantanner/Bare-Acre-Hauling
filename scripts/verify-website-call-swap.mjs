@@ -344,6 +344,23 @@ try {
       bookingPlaceholder: booking.placeholders,
     };
 
+    await page.goto(`${origin}/carpet-removal-landing`, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => typeof window.__bahSimulateWebsiteCall === 'function');
+    await page.waitForFunction(() => document.body.innerText.includes('503-874-3705'));
+    await preventContactNavigation(page);
+    const carpetBefore = await readSurface(page);
+    assert(carpetBefore.hasGtag, 'carpet-removal-landing full load is missing the Google tag');
+    assert(carpetBefore.hasCallScript, 'carpet-removal-landing is missing /website-call-tracking.js');
+    assert(carpetBefore.text.includes('503-874-3705'), 'carpet-removal-landing did not render the real number on first load');
+    await simulate(page);
+    await page.waitForFunction((next) => document.body.innerText.includes(next), formatted);
+    const carpetFresh = await readSurface(page);
+    assertSwapped(carpetFresh, 'carpet-removal-landing first load');
+    report.carpetLandingFirstLoad = {
+      tel: carpetFresh.tel.slice(0, 3),
+      sms: carpetFresh.sms.slice(0, 2),
+    };
+
     const mobileContext = await browser.newContext({
       bypassCSP: true,
       viewport: { width: 390, height: 844 },

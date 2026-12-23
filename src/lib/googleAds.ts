@@ -1,6 +1,6 @@
 /**
  * Website call conversion label from Google Ads.
- * This is the only place the label lives. The SPA (including /ad-landing/)
+ * This is the only place the label lives. The SPA (including /ad-landing/ and /carpet-removal-landing/)
  * and the static pages (404 and quote-received) all read this constant.
  * websiteCallSendTo() turns it into AW-18481474642/Iii_CKy_w9IdENLY0-xE.
  *
