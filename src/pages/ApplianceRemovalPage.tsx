@@ -9,16 +9,11 @@ import { areaServedPlaces } from '../data/serviceArea';
 import { DISCOUNT_NOTE, HOURS_LINE, ONSITE_QUOTE_NOTE } from '../lib/contact';
 import { canonicalUrl } from '../lib/paths';
 import { FULL_LOAD_PRICE, SINGLE_ITEM_FROM } from '../lib/pricing';
+import { CREW_LOADING } from '../data/jobPhotos';
 
 const LOAD_PHOTO = {
-  webp: '/crew-loading.webp',
-  jpg: '/crew-loading.jpg',
-  avif: '/crew-loading.avif',
-  webpSrcSet: '/crew-loading-640.webp 640w, /crew-loading.webp 1280w',
-  avifSrcSet: '/crew-loading-640.avif 640w, /crew-loading.avif 1280w',
+  ...CREW_LOADING,
   alt: 'Bare Acre Hauling crew loading a refrigerator onto the trailer, with an armchair and a mattress already on board',
-  width: 1280,
-  height: 853,
 };
 
 const ITEMS = [

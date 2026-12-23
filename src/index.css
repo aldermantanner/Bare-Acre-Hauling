@@ -26,10 +26,6 @@
   input, textarea, select {
     font-size: 16px;
   }
-
-  img {
-    content-visibility: auto;
-  }
 }
 
 @keyframes slide-in {

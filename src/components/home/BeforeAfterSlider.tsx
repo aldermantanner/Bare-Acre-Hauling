@@ -8,6 +8,7 @@ type Shot = {
   avifSrcSet?: string;
   webpSrcSet?: string;
   jpgSrcSet?: string;
+  sizes?: string;
   alt: string;
   width: number;
   height: number;
@@ -18,9 +19,16 @@ type BeforeAfterSliderProps = {
   before: Shot;
   after: Shot;
   caption: string;
+  /** Frame aspect. Portrait job photos use 3/4 so object-cover does not zoom them. */
+  aspectClassName?: string;
 };
 
-export function BeforeAfterSlider({ before, after, caption }: BeforeAfterSliderProps) {
+export function BeforeAfterSlider({
+  before,
+  after,
+  caption,
+  aspectClassName = 'aspect-[4/3]',
+}: BeforeAfterSliderProps) {
   const frameRef = useRef<HTMLDivElement>(null);
   const [value, setValue] = useState(56);
 
@@ -37,7 +45,7 @@ export function BeforeAfterSlider({ before, after, caption }: BeforeAfterSliderP
     <figure>
       <div
         ref={frameRef}
-        className="relative aspect-[4/3] cursor-ew-resize select-none overflow-hidden bg-forest touch-none sm:aspect-[16/10]"
+        className={`relative ${aspectClassName} cursor-ew-resize select-none overflow-hidden bg-forest touch-none`}
         onPointerDown={(event) => {
           event.currentTarget.setPointerCapture(event.pointerId);
           setFromClient(event.clientX);
@@ -49,7 +57,7 @@ export function BeforeAfterSlider({ before, after, caption }: BeforeAfterSliderP
       >
         <Photo
           {...after}
-          sizes="(min-width: 1024px) 960px, 100vw"
+          sizes="(min-width: 1024px) 36rem, 100vw"
           pictureClassName="absolute inset-0"
           className="h-full w-full object-cover"
           objectPosition={after.objectPosition}
@@ -57,7 +65,7 @@ export function BeforeAfterSlider({ before, after, caption }: BeforeAfterSliderP
         <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - value}% 0 0)` }}>
           <Photo
             {...before}
-            sizes="(min-width: 1024px) 960px, 100vw"
+            sizes="(min-width: 1024px) 36rem, 100vw"
             pictureClassName="absolute inset-0"
             className="h-full w-full object-cover"
             objectPosition={before.objectPosition}

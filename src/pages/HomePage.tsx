@@ -21,6 +21,9 @@ import {
   SIDE_YARD_BEFORE,
   SIDE_YARD_CARRY_OUT,
   SIDE_YARD_LOADING,
+  AFTER_REAL,
+  BEFORE_REAL,
+  OWNER_TANNER,
   TRUCK_SIGN,
   WOOD_DEBRIS_AFTER,
   WOOD_DEBRIS_BEFORE,
@@ -98,11 +101,8 @@ export function HomePage() {
       <section className="bg-cream" aria-labelledby="owner-heading">
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[18rem_1fr] lg:gap-16 lg:py-24">
           <Photo
-            webp="/owner-tanner.webp"
-            jpg="/owner-tanner.jpg"
-            alt="Tanner Alderman, owner of Bare Acre Hauling, standing by the dump trailer"
-            width={600}
-            height={1056}
+            {...OWNER_TANNER}
+            sizes="(min-width: 1024px) 18rem, 20rem"
             pictureClassName="rise mx-auto w-full max-w-xs lg:max-w-none"
             className="aspect-[3/4] w-full object-cover object-[center_18%]"
           />
@@ -133,27 +133,12 @@ export function HomePage() {
           <div className="mt-8 grid gap-10 lg:grid-cols-2">
             <BeforeAfterSlider
               caption="Driveway cleanout"
-              before={{
-                avif: '/before-real.avif',
-                webp: '/before-real.webp',
-                jpg: '/before-real.jpg',
-                alt: 'Driveway covered in junk and debris before removal',
-                width: 1200,
-                height: 900,
-                objectPosition: 'center 35%',
-              }}
-              after={{
-                avif: '/after.avif',
-                webp: '/after.webp',
-                jpg: '/after.jpg',
-                alt: 'Clean cleared driveway after junk removal',
-                width: 1050,
-                height: 1400,
-                objectPosition: 'center 55%',
-              }}
+              before={BEFORE_REAL}
+              after={AFTER_REAL}
             />
             <BeforeAfterSlider
               caption="Yard debris and scrap wood"
+              aspectClassName="aspect-[3/4]"
               before={{
                 avif: '/work/yard-cleanup-before-1200.avif',
                 webp: '/work/yard-cleanup-before-1200.webp',
@@ -181,16 +166,19 @@ export function HomePage() {
             />
             <BeforeAfterSlider
               caption="Driveway pile, before and after. Bags, a pop-up canopy, a mattress pad, and a scooter."
+              aspectClassName="aspect-[3/4]"
               before={DRIVEWAY_BEFORE}
               after={DRIVEWAY_AFTER}
             />
             <BeforeAfterSlider
               caption="Same side-yard job, before and after. A box spring, headboard, grill, wheelbarrow, and boards. The angles differ a bit."
+              aspectClassName="aspect-[3/4]"
               before={SIDE_YARD_BEFORE}
               after={SIDE_YARD_AFTER}
             />
             <BeforeAfterSlider
               caption="Same spot. Scrap lumber and bags, then the lot cleared."
+              aspectClassName="aspect-[3/4]"
               before={WOOD_DEBRIS_BEFORE}
               after={WOOD_DEBRIS_AFTER}
             />

@@ -61,7 +61,7 @@ export function HotTubPage() {
                 {...TRUCK_SIGN}
                 sizes="(min-width: 1024px) 28rem, 100vw"
                 pictureClassName="block"
-                className="aspect-[16/10] w-full object-cover lg:aspect-[3/4]"
+                className="aspect-[3/4] w-full object-cover"
                 loading="eager"
                 fetchPriority="high"
               />

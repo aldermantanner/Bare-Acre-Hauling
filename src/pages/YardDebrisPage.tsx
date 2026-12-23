@@ -4,7 +4,7 @@ import { AdLandingActions, AdLandingShell, CustomerReviews } from '../components
 import { BeforeAfterSlider } from '../components/home/BeforeAfterSlider';
 import { Photo } from '../components/Photo';
 import { YardCleanupPhotos } from '../components/YardCleanupPhotos';
-import { WOOD_DEBRIS_AFTER, WOOD_DEBRIS_BEFORE, YARD_DEBRIS_LOAD_ESTACADA, YARD_DEBRIS_RAMP_ESTACADA } from '../data/jobPhotos';
+import { OWNER_TANNER, WOOD_DEBRIS_AFTER, WOOD_DEBRIS_BEFORE, YARD_DEBRIS_LOAD_ESTACADA, YARD_DEBRIS_RAMP_ESTACADA } from '../data/jobPhotos';
 import { AFTER_HOURS_NOTE, HOURS_LINE } from '../lib/contact';
 import { SINGLE_ITEM_FROM } from '../lib/pricing';
 
@@ -167,6 +167,7 @@ export function YardDebrisPage() {
           <div className="mt-6">
             <BeforeAfterSlider
               caption="Same spot. Scrap lumber and bags, then the lot cleared."
+              aspectClassName="aspect-[3/4]"
               before={WOOD_DEBRIS_BEFORE}
               after={WOOD_DEBRIS_AFTER}
             />
@@ -208,11 +209,8 @@ export function YardDebrisPage() {
       <section className="bg-cream px-4 py-12" aria-labelledby="owner-heading">
         <div className="mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-[16rem_1fr]">
           <Photo
-            webp="/owner-tanner.webp"
-            jpg="/owner-tanner.jpg"
-            alt="Tanner Alderman, owner of Bare Acre Hauling, standing by the dump trailer"
-            width={600}
-            height={1056}
+            {...OWNER_TANNER}
+            sizes="16rem"
             pictureClassName="mx-auto w-full max-w-[16rem]"
             className="aspect-[3/4] w-full object-cover object-[center_18%]"
           />

@@ -12,7 +12,9 @@ import { canonicalUrl } from '../lib/paths';
 const CARPET_PHOTO = {
   webp: '/carpet-removal.webp',
   jpg: '/carpet-removal.jpg',
+  avif: '/carpet-removal.avif',
   webpSrcSet: '/carpet-removal-640.webp 640w, /carpet-removal.webp 1280w',
+  avifSrcSet: '/carpet-removal-640.avif 640w, /carpet-removal.avif 1280w',
   jpgSrcSet: '/carpet-removal-640.jpg 640w, /carpet-removal.jpg 1280w',
   alt: 'Bare Acre Hauling owner ripping up old carpet and pad during a carpet removal job',
   width: 1280,

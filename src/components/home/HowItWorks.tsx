@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Photo } from '../Photo';
 import { useScrub } from '../premium/useScrub';
-import { DRIVEWAY_AFTER, DRIVEWAY_BEFORE } from '../../data/jobPhotos';
+import { CREW_LOADING_PORTRAIT, DRIVEWAY_AFTER, DRIVEWAY_BEFORE, OWNER_TANNER } from '../../data/jobPhotos';
 import { ONSITE_QUOTE_NOTE } from '../../lib/contact';
 
 const STEPS = [
@@ -13,26 +13,12 @@ const STEPS = [
   {
     title: 'We send a price',
     text: 'Tanner looks at the photo and texts a price for that load.',
-    webp: '/owner-tanner.webp',
-    jpg: '/owner-tanner.jpg',
-    avif: '/owner-tanner.avif',
-    alt: 'Tanner Alderman, owner of Bare Acre Hauling, standing by the dump trailer',
-    width: 600,
-    height: 1056,
-    objectPosition: 'center 18%',
+    ...OWNER_TANNER,
   },
   {
     title: 'You approve the price before we load anything',
     text: 'If the price isn’t right, nothing goes on the trailer.',
-    webp: '/crew-loading.webp',
-    jpg: '/crew-loading.jpg',
-    avif: '/crew-loading.avif',
-    webpSrcSet: '/crew-loading-640.webp 640w, /crew-loading.webp 1280w',
-    avifSrcSet: '/crew-loading-640.avif 640w, /crew-loading.avif 1280w',
-    alt: 'Loading a refrigerator, mattress, and furniture onto the trailer',
-    width: 1280,
-    height: 853,
-    objectPosition: 'center 30%',
+    ...CREW_LOADING_PORTRAIT,
   },
   {
     title: 'We haul it and clean up',
@@ -40,6 +26,8 @@ const STEPS = [
     ...DRIVEWAY_AFTER,
   },
 ];
+
+const PHOTO_SIZES = '(min-width: 1024px) 57vw, 100vw';
 
 export function HowItWorks() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -57,7 +45,7 @@ export function HowItWorks() {
       link.href = step.avif;
       if (step.avifSrcSet) {
         link.imageSrcset = step.avifSrcSet;
-        link.imageSizes = '(min-width: 1024px) 56vw, 100vw';
+        link.imageSizes = PHOTO_SIZES;
       }
       document.head.appendChild(link);
       return link;
@@ -107,12 +95,14 @@ export function HowItWorks() {
                   avif={step.avif}
                   avifSrcSet={step.avifSrcSet}
                   webpSrcSet={step.webpSrcSet}
+                  jpgSrcSet={step.jpgSrcSet}
+                  sizes={PHOTO_SIZES}
                   alt={step.alt}
                   width={step.width}
                   height={step.height}
                   objectPosition={step.objectPosition}
                   pictureClassName="mt-4 block lg:hidden"
-                  className="aspect-[4/3] w-full object-cover"
+                  className="aspect-[3/4] w-full object-cover"
                   loading="eager"
                   fetchPriority="high"
                 />
@@ -130,6 +120,8 @@ export function HowItWorks() {
                 avif={step.avif}
                 avifSrcSet={step.avifSrcSet}
                 webpSrcSet={step.webpSrcSet}
+                jpgSrcSet={step.jpgSrcSet}
+                sizes={PHOTO_SIZES}
                 alt=""
                 width={step.width}
                 height={step.height}

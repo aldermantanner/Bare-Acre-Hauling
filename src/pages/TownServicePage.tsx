@@ -6,6 +6,7 @@ import { QuoteActions } from '../components/QuoteActions';
 import { HoursNote } from '../components/HoursNote';
 import { GoogleRatingBadge } from '../components/GoogleRatingBadge';
 import { demolitionNote } from '../data/demolitionNotes';
+import { OWNER_TANNER } from '../data/jobPhotos';
 import { townBySlug, townMetaDescription, townPath, townSeoTitle, type TownPage } from '../data/towns';
 import { BUSINESS_DAYS, DISCOUNT_NOTE, ESTIMATE_APPROVAL_NOTE, HEAVY_MATERIAL_NOTE, MINIMUM_PRICE_NOTE, ONSITE_QUOTE_NOTE, YOUTUBE_URL } from '../lib/contact';
 import { canonicalUrl } from '../lib/paths';
@@ -204,14 +205,20 @@ export function TownServicePage({ town }: { town: TownPage }) {
               </Link>
             </p>
             <figure className="mt-8">
-              <img
-                src="/work/yard-cleanup-before-600.webp"
+              <Photo
+                webp="/work/yard-cleanup-before-1200.webp"
+                jpg="/work/yard-cleanup-before-1200.jpg"
+                avif="/work/yard-cleanup-before-1200.avif"
+                webpSrcSet="/work/yard-cleanup-before-600.webp 600w, /work/yard-cleanup-before-1200.webp 1200w"
+                avifSrcSet="/work/yard-cleanup-before-600.avif 600w, /work/yard-cleanup-before-1200.avif 1200w"
+                jpgSrcSet="/work/yard-cleanup-before-600.jpg 600w, /work/yard-cleanup-before-1200.jpg 1200w"
+                sizes="(min-width: 768px) 28rem, 100vw"
                 alt="Pile of yard debris and scrap wood in front of a white truck and dump trailer"
-                width={600}
-                height={800}
-                className="w-full max-w-md"
+                width={1200}
+                height={1600}
+                pictureClassName="block w-full max-w-md"
+                className="aspect-[3/4] w-full object-cover"
                 loading="lazy"
-                decoding="async"
               />
               <figcaption className="mt-2 text-sm text-[#5C564C]">Yard debris and scrap wood</figcaption>
             </figure>
@@ -226,14 +233,17 @@ export function TownServicePage({ town }: { town: TownPage }) {
             </div>
             {town.slug === 'junk-removal-molalla' && (
               <figure className="mt-8">
-                <img
-                  src="/images/bare-acre-local-junk-hauling.jpg"
+                <Photo
+                  webp="/images/bare-acre-local-junk-hauling.webp"
+                  jpg="/images/bare-acre-local-junk-hauling.jpg"
+                  avif="/images/bare-acre-local-junk-hauling.avif"
+                  sizes="(min-width: 768px) 28rem, 100vw"
                   alt="Tanner Alderman and a customer standing beside a loaded Bare Acre Hauling trailer, with banners reading Local Junk Hauling and Call 503-874-3705 for Molalla, Clackamas and Marion County"
                   width={1080}
                   height={1350}
-                  className="w-full max-w-md"
+                  pictureClassName="block w-full max-w-md"
+                  className="h-auto w-full"
                   loading="lazy"
-                  decoding="async"
                 />
               </figure>
             )}
@@ -264,11 +274,8 @@ export function TownServicePage({ town }: { town: TownPage }) {
           </div>
           <aside className="lg:pt-1">
             <Photo
-              webp="/owner-tanner.webp"
-              jpg="/owner-tanner.jpg"
-              alt="Tanner Alderman, owner of Bare Acre Hauling, standing by the dump trailer"
-              width={600}
-              height={1056}
+              {...OWNER_TANNER}
+              sizes="7rem"
               pictureClassName="block w-28"
               className="aspect-[3/4] w-28 object-cover object-[center_16%]"
               loading="lazy"
