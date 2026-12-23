@@ -21,6 +21,7 @@ const routes = [
   '/privacypolicy',
   '/termsandconditions',
   '/ad-landing',
+  '/carpet-removal-landing',
   '/yard-debris',
   '/demolition',
   '/hot-tub-removal',
