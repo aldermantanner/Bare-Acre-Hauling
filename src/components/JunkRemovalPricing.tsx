@@ -277,7 +277,7 @@ export function JunkRemovalPricing({ compact = false }: { compact?: boolean }) {
               width={1200}
               height={1600}
               pictureClassName="block overflow-hidden"
-              className="aspect-[4/3] w-full object-cover object-[center_62%]"
+              className="aspect-[3/4] w-full object-cover object-[center_62%]"
             />
             <figcaption className="mt-2 text-sm text-[#5C564C]">Yard debris and scrap wood cleanup</figcaption>
           </figure>
@@ -285,11 +285,9 @@ export function JunkRemovalPricing({ compact = false }: { compact?: boolean }) {
           <figure className="mt-8">
             <Photo
               {...DUMP_TRAILER_UNLOADING}
-              width={800}
-              height={600}
               sizes="(min-width: 768px) 28rem, 100vw"
               pictureClassName="mx-auto block w-full max-w-md"
-              className="aspect-[4/3] w-full object-cover"
+              className="aspect-[3/4] w-full object-cover"
               objectPosition="center bottom"
             />
             <figcaption className="mt-2 text-sm text-[#5C564C]">

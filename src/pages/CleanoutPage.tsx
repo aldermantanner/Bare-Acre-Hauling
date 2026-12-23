@@ -122,11 +122,13 @@ export function CleanoutPage() {
             <div className="mt-8 grid gap-10 lg:grid-cols-2">
               <BeforeAfterSlider
                 caption="Driveway pile, before and after. Bags, a pop-up canopy, a mattress pad, and a scooter."
+                aspectClassName="aspect-[3/4]"
                 before={DRIVEWAY_BEFORE}
                 after={DRIVEWAY_AFTER}
               />
               <BeforeAfterSlider
                 caption="Same side-yard job, before and after. A box spring, headboard, grill, wheelbarrow, and boards. The angles differ a bit."
+                aspectClassName="aspect-[3/4]"
                 before={SIDE_YARD_BEFORE}
                 after={SIDE_YARD_AFTER}
               />

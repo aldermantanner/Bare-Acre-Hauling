@@ -172,3 +172,76 @@ export const DUMP_TRAILER_UNLOADING = jobPhoto(
   800,
   [400, 600],
 );
+
+/** Owner portrait restored from the 1080×1350 original already in the repo. */
+export const OWNER_TANNER = {
+  webp: '/owner-tanner.webp',
+  jpg: '/owner-tanner.jpg',
+  avif: '/owner-tanner.avif',
+  webpSrcSet: '/owner-tanner-640.webp 640w, /owner-tanner.webp 1080w',
+  avifSrcSet: '/owner-tanner-640.avif 640w, /owner-tanner.avif 1080w',
+  jpgSrcSet: '/owner-tanner-640.jpg 640w, /owner-tanner.jpg 1080w',
+  alt: 'Tanner Alderman, owner of Bare Acre Hauling, standing by the dump trailer',
+  width: 1080,
+  height: 1350,
+  objectPosition: 'center 18%',
+};
+
+/** Landscape crop of the original trailer-loading photo, regenerated at 1536×1024. */
+export const CREW_LOADING = {
+  webp: '/crew-loading.webp',
+  jpg: '/crew-loading.jpg',
+  avif: '/crew-loading.avif',
+  webpSrcSet: '/crew-loading-640.webp 640w, /crew-loading-1000.webp 1000w, /crew-loading.webp 1536w',
+  avifSrcSet: '/crew-loading-640.avif 640w, /crew-loading-1000.avif 1000w, /crew-loading.avif 1536w',
+  jpgSrcSet: '/crew-loading-640.jpg 640w, /crew-loading-1000.jpg 1000w, /crew-loading.jpg 1536w',
+  alt: 'Loading a refrigerator, mattress, and furniture onto the trailer',
+  width: 1536,
+  height: 1024,
+  objectPosition: 'center 30%',
+};
+
+/** Full original trailer-loading photo, 1536×2048, used where a portrait frame fits. */
+export const CREW_LOADING_PORTRAIT = {
+  webp: '/crew-loading-portrait.webp',
+  jpg: '/crew-loading-portrait.jpg',
+  avif: '/crew-loading-portrait.avif',
+  webpSrcSet:
+    '/crew-loading-portrait-640.webp 640w, /crew-loading-portrait-1000.webp 1000w, /crew-loading-portrait.webp 1536w',
+  avifSrcSet:
+    '/crew-loading-portrait-640.avif 640w, /crew-loading-portrait-1000.avif 1000w, /crew-loading-portrait.avif 1536w',
+  jpgSrcSet:
+    '/crew-loading-portrait-640.jpg 640w, /crew-loading-portrait-1000.jpg 1000w, /crew-loading-portrait.jpg 1536w',
+  alt: 'Loading a refrigerator, mattress, and furniture onto the trailer',
+  width: 1536,
+  height: 2048,
+  objectPosition: 'center 42%',
+};
+
+/** Driveway junk pile restored from the 2048×1536 original. */
+export const BEFORE_REAL = {
+  webp: '/before-real.webp',
+  jpg: '/before-real.jpg',
+  avif: '/before-real.avif',
+  webpSrcSet: '/before-real-640.webp 640w, /before-real-1200.webp 1200w, /before-real.webp 2048w',
+  avifSrcSet: '/before-real-640.avif 640w, /before-real-1200.avif 1200w, /before-real.avif 2048w',
+  jpgSrcSet: '/before-real-640.jpg 640w, /before-real-1200.jpg 1200w, /before-real.jpg 2048w',
+  alt: 'Driveway covered in junk and debris before removal',
+  width: 2048,
+  height: 1536,
+  objectPosition: 'center 35%',
+};
+
+/** Cleared driveway restored from the 1536×2048 original. */
+export const AFTER_REAL = {
+  webp: '/after.webp',
+  jpg: '/after.jpg',
+  avif: '/after.avif',
+  webpSrcSet: '/after-640.webp 640w, /after-1000.webp 1000w, /after.webp 1536w',
+  avifSrcSet: '/after-640.avif 640w, /after-1000.avif 1000w, /after.avif 1536w',
+  jpgSrcSet: '/after-640.jpg 640w, /after-1000.jpg 1000w, /after.jpg 1536w',
+  alt: 'Clean cleared driveway after junk removal',
+  width: 1536,
+  height: 2048,
+  objectPosition: 'center 55%',
+};

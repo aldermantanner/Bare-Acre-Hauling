@@ -46,7 +46,7 @@ export function Photo({
       <img
         src={jpg}
         srcSet={jpgSrcSet}
-        sizes={jpgSrcSet ? sizes : undefined}
+        sizes={jpgSrcSet || webpSrcSet || avifSrcSet ? (sizes ?? '100vw') : sizes}
         alt={alt}
         width={width}
         height={height}

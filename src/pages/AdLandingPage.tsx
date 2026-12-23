@@ -3,7 +3,7 @@ import { SEOHead } from '../components/SEOHead';
 import { AdLandingActions, AdLandingShell, CustomerReviews } from '../components/AdLandingChrome';
 import { BeforeAfterSlider } from '../components/home/BeforeAfterSlider';
 import { Photo } from '../components/Photo';
-import { SIDE_YARD_BEFORE, TRUCK_SIGN } from '../data/jobPhotos';
+import { AFTER_REAL, BEFORE_REAL, CREW_LOADING, OWNER_TANNER, SIDE_YARD_BEFORE, TRUCK_SIGN } from '../data/jobPhotos';
 import { AD_HOURS_LINE, AFTER_HOURS_NOTE, ESTIMATE_APPROVAL_NOTE, PHONE_DISPLAY } from '../lib/contact';
 
 const HAUL_ITEMS = [
@@ -117,15 +117,9 @@ export function AdLandingPage() {
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <figure>
               <Photo
-                webp="/crew-loading.webp"
-                jpg="/crew-loading.jpg"
-                avif="/crew-loading.avif"
-                webpSrcSet="/crew-loading-640.webp 640w, /crew-loading.webp 1280w"
-                avifSrcSet="/crew-loading-640.avif 640w, /crew-loading.avif 1280w"
+                {...CREW_LOADING}
                 sizes="(min-width: 640px) 50vw, 100vw"
                 alt="Loading a refrigerator for appliance removal, with a mattress and couch already on the trailer"
-                width={1280}
-                height={853}
                 pictureClassName="block overflow-hidden"
                 className="aspect-[4/3] w-full object-cover"
                 objectPosition="center 42%"
@@ -172,22 +166,8 @@ export function AdLandingPage() {
           <div className="mt-6">
             <BeforeAfterSlider
               caption="Driveway cleanout"
-              before={{
-                webp: '/before-real.webp',
-                jpg: '/before-real.jpg',
-                alt: 'Driveway covered in junk and debris before removal',
-                width: 1200,
-                height: 900,
-                objectPosition: 'center 35%',
-              }}
-              after={{
-                webp: '/after.webp',
-                jpg: '/after.jpg',
-                alt: 'Clean cleared driveway after junk removal',
-                width: 1050,
-                height: 1400,
-                objectPosition: 'center 55%',
-              }}
+              before={BEFORE_REAL}
+              after={AFTER_REAL}
             />
           </div>
           <div className="mt-6">
@@ -199,11 +179,8 @@ export function AdLandingPage() {
       <section className="bg-forest px-4 py-12 text-cream" aria-labelledby="owner-heading">
         <div className="mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-[16rem_1fr] lg:gap-12">
           <Photo
-            webp="/owner-tanner.webp"
-            jpg="/owner-tanner.jpg"
-            alt="Tanner Alderman, owner of Bare Acre Hauling, standing by the dump trailer"
-            width={600}
-            height={1056}
+            {...OWNER_TANNER}
+            sizes="16rem"
             pictureClassName="mx-auto w-full max-w-[16rem]"
             className="aspect-[3/4] w-full object-cover object-[center_18%]"
           />

@@ -1,12 +1,15 @@
 import { SEOHead } from '../components/SEOHead';
 import { AdLandingActions, AdLandingShell, CustomerReviews } from '../components/AdLandingChrome';
 import { Photo } from '../components/Photo';
+import { OWNER_TANNER } from '../data/jobPhotos';
 import { AD_HOURS_LINE, AFTER_HOURS_NOTE, ESTIMATE_APPROVAL_NOTE, PHONE_DISPLAY } from '../lib/contact';
 
 const CARPET_PHOTO = {
   webp: '/carpet-removal.webp',
   jpg: '/carpet-removal.jpg',
+  avif: '/carpet-removal.avif',
   webpSrcSet: '/carpet-removal-640.webp 640w, /carpet-removal.webp 1280w',
+  avifSrcSet: '/carpet-removal-640.avif 640w, /carpet-removal.avif 1280w',
   jpgSrcSet: '/carpet-removal-640.jpg 640w, /carpet-removal.jpg 1280w',
   alt: 'Bare Acre Hauling owner ripping up old carpet and pad during a carpet removal job',
   width: 1280,
@@ -162,11 +165,8 @@ export function CarpetRemovalLandingPage() {
       <section className="bg-forest px-4 py-12 text-cream" aria-labelledby="owner-heading">
         <div className="mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-[16rem_1fr] lg:gap-12">
           <Photo
-            webp="/owner-tanner.webp"
-            jpg="/owner-tanner.jpg"
-            alt="Tanner Alderman, owner of Bare Acre Hauling, standing by the dump trailer"
-            width={600}
-            height={1056}
+            {...OWNER_TANNER}
+            sizes="16rem"
             pictureClassName="mx-auto w-full max-w-[16rem]"
             className="aspect-[3/4] w-full object-cover object-[center_18%]"
           />
