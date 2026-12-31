@@ -1,7 +1,6 @@
 import { SEOHead } from '../components/SEOHead';
 import { AdLandingActions, AdLandingShell } from '../components/AdLandingChrome';
 import { Photo } from '../components/Photo';
-import { OWNER_TANNER } from '../data/jobPhotos';
 import { AD_HOURS_LINE, GOOGLE_PROFILE_URL, PHONE_DISPLAY } from '../lib/contact';
 import { canonicalUrl } from '../lib/paths';
 
@@ -258,13 +257,7 @@ export function HotTubShedRemovalLandingPage() {
       </section>
 
       <section className="bg-forest px-4 py-12 text-cream" aria-labelledby="owner-heading">
-        <div className="mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-[16rem_1fr] lg:gap-12">
-          <Photo
-            {...OWNER_TANNER}
-            sizes="16rem"
-            pictureClassName="mx-auto w-full max-w-[16rem]"
-            className="aspect-[3/4] w-full object-cover object-[center_18%]"
-          />
+        <div className="mx-auto max-w-5xl">
           <div>
             <h2 id="owner-heading" className="text-4xl text-cream sm:text-5xl">You deal with Tanner directly.</h2>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-[#E7E1D4]">

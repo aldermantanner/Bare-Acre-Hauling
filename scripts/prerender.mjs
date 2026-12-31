@@ -83,6 +83,7 @@ function routeChunkName(route, fileName) {
     '/reviews': 'ReviewsPage-',
     '/ad-landing': 'AdLandingPage-',
     '/carpet-removal-landing': 'CarpetRemovalLandingPage-',
+    '/hot-tub-shed-removal': 'HotTubShedRemovalLandingPage-',
     '/yard-debris': 'YardDebrisPage-',
     '/demolition': 'DemolitionPage-',
     '/hot-tub-removal': 'HotTubPage-',

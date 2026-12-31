@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ComponentProps } from 'react';
 import { Photo } from '../Photo';
 import { useScrub } from '../premium/useScrub';
 import { CREW_LOADING_PORTRAIT, DRIVEWAY_AFTER, DRIVEWAY_BEFORE, ON_THE_WAY_TRUCK, OWNER_TANNER } from '../../data/jobPhotos';
@@ -33,6 +33,32 @@ const STEPS = [
 ];
 
 const PHOTO_SIZES = '(min-width: 1024px) 57vw, 100vw';
+
+/** Keep step photos out of the first load so they do not compete with the hero LCP image. */
+function NearViewportPhoto(props: ComponentProps<typeof Photo> & { frameClassName: string }) {
+  const { frameClassName, ...photoProps } = props;
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) setVisible(true);
+      },
+      { rootMargin: '200px 0px' },
+    );
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={frameRef} className={frameClassName}>
+      {visible ? <Photo {...photoProps} pictureClassName="block h-full w-full" /> : null}
+    </div>
+  );
+}
 
 export function HowItWorks() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -77,7 +103,7 @@ export function HowItWorks() {
                     <p className="mt-2 max-w-md text-base leading-snug text-[#E7E1D4]">{step.text}</p>
                   </div>
                 </div>
-                <Photo
+                <NearViewportPhoto
                   webp={step.webp}
                   jpg={step.jpg}
                   avif={step.avif}
@@ -89,8 +115,8 @@ export function HowItWorks() {
                   width={step.width}
                   height={step.height}
                   objectPosition={step.objectPosition}
-                  pictureClassName="mt-4 block lg:hidden"
-                  className="aspect-[3/4] w-full object-cover"
+                  frameClassName="mt-4 aspect-[3/4] w-full lg:hidden"
+                  className="h-full w-full object-cover"
                   loading="lazy"
                   fetchPriority="low"
                 />
@@ -102,7 +128,7 @@ export function HowItWorks() {
         <div className="relative hidden h-full min-h-[70vh] lg:block">
           {wide && STEPS.map((step, index) => (
             <div key={step.title} data-photo className={`how-photo absolute inset-0 ${index === 0 ? 'is-active' : ''}`}>
-              <Photo
+              <NearViewportPhoto
                 webp={step.webp}
                 jpg={step.jpg}
                 avif={step.avif}
@@ -114,7 +140,7 @@ export function HowItWorks() {
                 width={step.width}
                 height={step.height}
                 objectPosition={step.objectPosition}
-                pictureClassName="absolute inset-0"
+                frameClassName="absolute inset-0"
                 className="h-full w-full object-cover"
                 loading="lazy"
                 fetchPriority="low"
