@@ -53,7 +53,7 @@ export function Photo({
         className={className}
         style={objectPosition ? { objectPosition } : undefined}
         loading={loading}
-        decoding={fetchPriority === 'high' ? 'sync' : 'async'}
+        decoding="async"
         onLoad={onLoad}
         {...(fetchPriority !== 'auto'
           ? ({ fetchpriority: fetchPriority } as { fetchpriority: 'high' | 'low' })

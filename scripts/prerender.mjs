@@ -167,7 +167,10 @@ try {
         '<link rel="preload" as="image" type="image/avif" href="/work/jobs/truck-sign-800.avif" imagesrcset="/work/jobs/truck-sign-640.avif 640w, /work/jobs/truck-sign-800.avif 800w, /work/jobs/truck-sign-1000.avif 1000w, /work/jobs/truck-sign-1500.avif 1500w" imagesizes="100vw" fetchpriority="high" />';
       // Homepage hero preload belongs on / only. Other routes inherit the shell.
       if (route === '/') {
-        html = html.replace('</title>', `</title>\n    ${heroPreload}`);
+        html = html.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    ${heroPreload}`);
+        if (!html.includes('truck-sign-800.avif')) {
+          html = html.replace('</title>', `</title>\n    ${heroPreload}`);
+        }
       } else {
         const assetDir = path.join(dist, 'assets');
         const fonts = fs.readdirSync(assetDir).filter((name) => name.endsWith('.woff2'));
