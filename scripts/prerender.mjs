@@ -167,7 +167,9 @@ try {
         '<link rel="preload" as="image" type="image/avif" href="/work/jobs/truck-sign-800.avif" imagesrcset="/work/jobs/truck-sign-640.avif 640w, /work/jobs/truck-sign-800.avif 800w, /work/jobs/truck-sign-1000.avif 1000w, /work/jobs/truck-sign-1500.avif 1500w" imagesizes="100vw" fetchpriority="high" />';
       // Homepage hero preload belongs on / only. Other routes inherit the shell.
       if (route === '/') {
-        html = html.replace(/<meta charset="UTF-8"\s*\/?>/, (match) => `${match}\n    ${heroPreload}`);
+        // Keep this after the viewport tag. A preload scanner that runs earlier
+        // can assume a desktop width and fetch the 1500px hero on mobile.
+        html = html.replace(/<meta name="viewport"[^>]*>/, (match) => `${match}\n    ${heroPreload}`);
         if (!html.includes('rel="preload" as="image"')) {
           html = html.replace('</title>', `</title>\n    ${heroPreload}`);
         }
