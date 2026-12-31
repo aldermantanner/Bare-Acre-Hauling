@@ -68,7 +68,7 @@ export function SiteHeader() {
   };
 
   const onParentClick = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    const desktop = window.matchMedia('(min-width: 1024px)').matches;
+    const desktop = window.matchMedia('(min-width: 1120px)').matches;
     const coarse = window.matchMedia('(pointer: coarse)').matches;
     if (!desktop || !coarse) return;
     if (openMenuRef.current !== id || Date.now() - openedAt.current < 500) {
@@ -125,17 +125,17 @@ export function SiteHeader() {
       <HolidayHeaderDecor />
       <nav
         ref={navRef}
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-4 lg:px-6"
+        className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-3 sm:gap-4 sm:px-4 lg:px-6"
         aria-label="Primary"
       >
-        <a href="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
+        <a href="/" className="flex shrink-0 items-center gap-2 sm:gap-3">
           <Logo className="h-9 w-9 shrink-0 object-contain sm:h-11 sm:w-11" />
           <span className="font-display whitespace-nowrap text-[clamp(1.05rem,4.2vw,1.55rem)] uppercase leading-none tracking-tight text-cream lg:text-[1.45rem]">
             Bare Acre Hauling
           </span>
         </a>
 
-        <div className="hidden h-full items-center gap-1 lg:flex">
+        <div className="hidden h-full shrink-0 items-center gap-1 min-[1120px]:flex">
           {NAV_GROUPS.map((group) => (
             <DesktopGroup
               key={group.id}
@@ -189,7 +189,7 @@ export function SiteHeader() {
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <a
             href={PHONE_TEL_HREF}
-            className="hidden items-center gap-1.5 text-sm font-bold text-cream hover:text-white lg:inline-flex"
+            className="hidden items-center gap-1.5 text-sm font-bold text-cream hover:text-white min-[1120px]:inline-flex"
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
             {PHONE_DISPLAY}
@@ -208,7 +208,7 @@ export function SiteHeader() {
           </a>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center text-cream lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center text-cream min-[1120px]:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
@@ -220,7 +220,7 @@ export function SiteHeader() {
       </nav>
 
       {mobileOpen && (
-        <div id="mobile-nav" className="border-t border-[#2C4A35] px-4 py-3 lg:hidden">
+        <div id="mobile-nav" className="border-t border-[#2C4A35] px-4 py-3 min-[1120px]:hidden">
           <a href={PHONE_TEL_HREF} className="flex min-h-12 items-center gap-2 text-lg font-bold text-cream">
             <Phone className="h-5 w-5" aria-hidden="true" />
             Call {PHONE_DISPLAY}
