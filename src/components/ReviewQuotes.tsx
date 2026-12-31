@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { reviewsByIds, type Testimonial } from '../data/testimonials';
+import { REVIEW_EXCERPTS, reviewsByIds, type Testimonial } from '../data/testimonials';
 import { GOOGLE_PROFILE_URL } from '../lib/contact';
 import { GOOGLE_RATING } from '../lib/googleRating';
 
@@ -9,6 +9,8 @@ type ReviewQuotesProps = {
   heading?: string;
   showAllLink?: boolean;
   compact?: boolean;
+  /** Use the shortened verbatim excerpt when one exists. */
+  excerpt?: boolean;
 };
 
 function Stars() {
@@ -25,6 +27,7 @@ export function ReviewQuotes({
   heading = 'Google reviews',
   showAllLink = true,
   compact = false,
+  excerpt = false,
 }: ReviewQuotesProps) {
   const reviews = reviewsByIds(ids);
   const dark = tone === 'on-dark';
@@ -57,7 +60,7 @@ export function ReviewQuotes({
         </div>
         <ul className={`mt-5 grid gap-4 ${compact ? '' : 'md:grid-cols-2 lg:grid-cols-3'}`}>
           {reviews.map((review) => (
-            <ReviewCard key={review.id} review={review} tone={tone} />
+            <ReviewCard key={review.id} review={review} tone={tone} excerpt={excerpt} />
           ))}
         </ul>
       </div>
@@ -65,16 +68,25 @@ export function ReviewQuotes({
   );
 }
 
-export function ReviewCard({ review, tone = 'on-light' }: { review: Testimonial; tone?: 'on-dark' | 'on-light' }) {
+export function ReviewCard({
+  review,
+  tone = 'on-light',
+  excerpt = false,
+}: {
+  review: Testimonial;
+  tone?: 'on-dark' | 'on-light';
+  excerpt?: boolean;
+}) {
   const dark = tone === 'on-dark';
+  const text = excerpt ? (REVIEW_EXCERPTS[review.id] ?? review.review_text) : review.review_text;
   return (
-    <li className={`border px-4 py-4 ${dark ? 'border-cream/25 bg-forest/40' : 'border-forest/15 bg-[#EFEADF]'}`}>
+    <li className={`border px-4 py-4 ${dark ? 'border-cream/25 bg-forest' : 'border-forest/15 bg-[#EFEADF]'}`}>
       <p className="text-sm">
         <Stars />
         <span className="sr-only">{review.rating} out of 5 stars</span>
       </p>
       <blockquote className={`mt-2 text-base leading-relaxed ${dark ? 'text-cream' : 'text-ink'}`}>
-        “{review.review_text}”
+        “{text}”
       </blockquote>
       <p className={`mt-3 text-sm font-semibold ${dark ? 'text-[#E7E1D4]' : 'text-[#3c3832]'}`}>{review.customer_name}</p>
     </li>

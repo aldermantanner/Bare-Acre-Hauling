@@ -88,6 +88,7 @@ export function Hero() {
     link.href = TRUCK_SIGN.avif;
     link.imageSrcset = TRUCK_SIGN.avifSrcSet;
     link.imageSizes = '100vw';
+    link.setAttribute('fetchpriority', 'high');
     document.head.appendChild(link);
     return () => link.remove();
   }, []);

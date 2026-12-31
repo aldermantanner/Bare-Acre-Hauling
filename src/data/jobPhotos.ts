@@ -45,6 +45,9 @@ export const TRUCK_SIGN = jobPhoto(
   'truck-sign',
   "Tanner's white Ram dually and branded dump trailer in a customer's driveway, with a Bare Acre Hauling sidewalk sign that says junk removal in progress",
   'center 30%',
+  1500,
+  2000,
+  [640, 800, 1000, 1500],
 );
 
 /** Curbside pile at a circular driveway, then the same driveway cleared. */
@@ -214,7 +217,7 @@ export const LOAD_1_2_GRILL = jobPhoto(
   'center 46%',
   1131,
   848,
-  [400, 640, 1000, 1131],
+  [400, 640, 800, 1000, 1131],
 );
 
 export const LOAD_3_4_SIDE_YARD = jobPhoto(
@@ -223,7 +226,7 @@ export const LOAD_3_4_SIDE_YARD = jobPhoto(
   'center 48%',
   1131,
   848,
-  [400, 640, 1000, 1131],
+  [400, 640, 800, 1000, 1131],
 );
 
 export const LOAD_5_7_LUMBER = jobPhoto(
@@ -239,19 +242,22 @@ export const LOAD_8_11_TRAILER = jobPhoto(
   'load-8-11-trailer',
   'Dump trailer partly loaded with lumber and debris on a gravel drive, an example of an 8 to 11 yard load',
   'center 48%',
+  1500,
+  2000,
+  [640, 800, 1000, 1500],
 );
 
 export const LOAD_FULL_TRAILER = jobPhoto(
   'load-full-trailer',
   'Dump trailer filled with lumber, logs, a hand truck, and household debris, an example of a full trailer load',
   'center 42%',
+  1500,
+  2000,
+  [640, 800, 1000, 1500],
 );
 
-export const AD_LANDING_HERO = jobPhoto(
-  'ad-landing-hero',
-  'Bare Acre Hauling dump trailer parked in front of a log home during a junk removal job',
-  'center 48%',
-);
+/** Side-yard job with the grill still out and the trailer waiting. No rental banner in frame. */
+export const AD_LANDING_HERO = SIDE_YARD_LOADING;
 
 export const ON_THE_WAY_TRUCK = jobPhoto(
   'on-the-way-truck',

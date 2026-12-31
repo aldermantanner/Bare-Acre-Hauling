@@ -123,6 +123,8 @@ export function JunkRemovalPricing({ compact = false }: { compact?: boolean }) {
                     sizes="(min-width: 768px) 42rem, 100vw"
                     pictureClassName="block overflow-hidden"
                     className="aspect-[4/3] w-full object-cover"
+                    loading="lazy"
+                    fetchPriority="low"
                   />
                   <figcaption className="mt-3">
                     <p className="text-lg font-semibold text-ink">

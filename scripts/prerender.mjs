@@ -73,6 +73,30 @@ function outputFile(route) {
   return path.join(dist, route.slice(1), 'index.html');
 }
 
+function routeChunkName(route, fileName) {
+  const prefixes = {
+    '/pricing': 'PricingPage-',
+    '/booking': 'BookingPage-',
+    '/faq': 'FaqPage-',
+    '/about': 'AboutPage-',
+    '/reviews': 'ReviewsPage-',
+    '/ad-landing': 'AdLandingPage-',
+    '/carpet-removal-landing': 'CarpetRemovalLandingPage-',
+    '/yard-debris': 'YardDebrisPage-',
+    '/demolition': 'DemolitionPage-',
+    '/hot-tub-removal': 'HotTubPage-',
+    '/cleanouts': 'CleanoutPage-',
+    '/carpet-removal': 'CarpetRemovalPage-',
+    '/furniture-removal': 'FurnitureRemovalPage-',
+    '/appliance-removal': 'ApplianceRemovalPage-',
+    '/mattress-removal': 'MattressRemovalPage-',
+    '/privacypolicy': 'PrivacyPolicyPage-',
+    '/termsandconditions': 'TermsAndConditionsPage-',
+  };
+  const prefix = prefixes[route];
+  return Boolean(prefix && fileName.startsWith(prefix));
+}
+
 const preview = spawn(
   'npx',
   ['vite', 'preview', '--host', '127.0.0.1', '--port', String(port), '--strictPort'],
@@ -105,7 +129,7 @@ try {
   });
 
   try {
-    const page = await browser.newPage();
+    const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     await page.route('**/*', (route) => {
       const url = route.request().url();
       if (/google|gstatic|doubleclick|googlesyndication|facebook\.net|openstreetmap/.test(url)) {
@@ -135,14 +159,28 @@ try {
       });
       let html = await page.content();
       html = html.replaceAll(origin, '');
+      html = html.replace(/<link rel="preload" as="image"[^>]*>/g, '');
+      html = html.replace(/<link rel="modulepreload"[^>]*>/g, '');
+      const heroPreload =
+        '<link rel="preload" as="image" type="image/avif" href="/work/jobs/truck-sign-800.avif" imagesrcset="/work/jobs/truck-sign-640.avif 640w, /work/jobs/truck-sign-800.avif 800w, /work/jobs/truck-sign-1000.avif 1000w, /work/jobs/truck-sign-1500.avif 1500w" imagesizes="100vw" fetchpriority="high" />';
       // Homepage hero preload belongs on / only. Other routes inherit the shell.
-      if (route !== '/') {
-        html = html.replace(/<link rel="preload" as="image"[^>]*truck-sign[^>]*>/g, '');
-      } else if (!html.includes('truck-sign-1000.avif')) {
-        html = html.replace(
-          '</title>',
-          '</title>\n    <link rel="preload" as="image" type="image/avif" href="/work/jobs/truck-sign-1000.avif" imagesrcset="/work/jobs/truck-sign-640.avif 640w, /work/jobs/truck-sign-1000.avif 1000w, /work/jobs/truck-sign-1500.avif 1500w" imagesizes="100vw" />',
-        );
+      if (route === '/') {
+        html = html.replace('</title>', `</title>\n    ${heroPreload}`);
+      } else {
+        const assetDir = path.join(dist, 'assets');
+        const fonts = fs.readdirSync(assetDir).filter((name) => name.endsWith('.woff2'));
+        const fontPreloads = fonts
+          .filter((name) => /source-sans-3-latin-400|barlow-condensed-latin-700/.test(name))
+          .map((name) => `<link rel="preload" as="font" type="font/woff2" href="/assets/${name}" crossorigin />`)
+          .join('\n    ');
+        if (fontPreloads) html = html.replace('</title>', `</title>\n    ${fontPreloads}`);
+        const chunks = fs
+          .readdirSync(assetDir)
+          .filter((name) => name.endsWith('.js') && routeChunkName(route, name));
+        const modulePreloads = chunks
+          .map((name) => `<link rel="modulepreload" as="script" crossorigin href="/assets/${name}" />`)
+          .join('\n    ');
+        if (modulePreloads) html = html.replace('</title>', `</title>\n    ${modulePreloads}`);
       }
       const file = outputFile(route);
       fs.mkdirSync(path.dirname(file), { recursive: true });

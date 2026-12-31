@@ -102,8 +102,18 @@ export const TESTIMONIALS: Testimonial[] = [
 ];
 
 export const HOME_REVIEW_IDS = ['brian-k', 'austin-c', 'sally-b', 'marie-g', 'suzanne-b'] as const;
-export const AD_LANDING_REVIEW_IDS = ['suzanne-b', 'vicki-m', 'toni-b'] as const;
-export const CARPET_LANDING_REVIEW_IDS = ['austin-c', 'sally-b', 'suzanne-b'] as const;
+export const AD_LANDING_REVIEW_IDS = ['brian-k', 'joy-f', 'austin-c'] as const;
+export const CARPET_LANDING_REVIEW_IDS = ['brian-k', 'austin-c', 'joy-f'] as const;
+
+/** Shortened only by cutting at a word boundary and adding an ellipsis. Wording is unchanged. */
+export const REVIEW_EXCERPTS: Record<string, string> = {
+  'brian-k':
+    'I hired Bare Acre Hauling to clear out the storeroom at Big Burger Drive-In in Molalla, and they were excellent start to finish.',
+  'joy-f':
+    'I highly recommend Bare Acre Hauling. I hired them to move my baby grand piano, it wasn\'t an easy job but Tanner and Tori were amazing. They showed up on time, took care not to make a mess…',
+  'austin-c':
+    'I hired Tanner and his crew at Bare Acre Hauling for pre-construction demolition and post-construction cleanup, and they did an excellent job!',
+};
 
 export function reviewsByIds(ids: readonly string[]): Testimonial[] {
   return ids.map((id) => {

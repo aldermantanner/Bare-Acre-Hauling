@@ -1,7 +1,6 @@
 import { SEOHead } from '../components/SEOHead';
-import { AdLandingActions, AdLandingShell, CustomerReviews } from '../components/AdLandingChrome';
+import { AdLandingActions, AdLandingReviewCta, AdLandingShell, CustomerReviews } from '../components/AdLandingChrome';
 import { Photo } from '../components/Photo';
-import { ReviewQuotes } from '../components/ReviewQuotes';
 import { CARPET_LANDING_REVIEW_IDS } from '../data/testimonials';
 import { AD_HOURS_LINE, AFTER_HOURS_NOTE, ESTIMATE_APPROVAL_NOTE, PHONE_DISPLAY } from '../lib/contact';
 
@@ -64,7 +63,7 @@ export function CarpetRemovalLandingPage() {
         />
       }
     >
-      <section className="relative min-h-[100svh] bg-forest text-cream">
+      <section className="relative min-h-[70svh] bg-forest text-cream">
         <Photo
           {...CARPET_PHOTO}
           sizes="100vw"
@@ -75,7 +74,7 @@ export function CarpetRemovalLandingPage() {
           fetchPriority="high"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-forest via-forest/60 to-forest/25" />
-        <div className="relative z-10 flex min-h-[100svh] flex-col justify-end px-4 pb-36 pt-24 sm:px-8 lg:pb-16">
+        <div className="relative z-10 flex min-h-[70svh] flex-col justify-end px-4 pb-10 pt-24 sm:px-8">
           <div className="mx-auto w-full max-w-3xl">
             <p className="text-sm font-semibold text-cream">Veteran-owned · Molalla, OR</p>
             <h1 className="mt-2 max-w-3xl text-5xl text-cream sm:text-7xl">
@@ -87,21 +86,13 @@ export function CarpetRemovalLandingPage() {
             <p className="mt-2 text-base text-[#E7E1D4]">
               Free upfront estimates. Call or text a photo to {PHONE_DISPLAY} for a quote.
             </p>
-            <div className="mt-5">
-              <AdLandingActions tone="on-dark" hero showReviews showRequestForm />
-            </div>
-            <ReviewQuotes
-              ids={CARPET_LANDING_REVIEW_IDS}
-              tone="on-dark"
-              heading="Google reviews"
-              compact
-            />
             <p className="mt-3 text-sm text-[#E7E1D4]">
               Veteran-owned and based in Molalla. Rooms, stairs, basements, rental turnovers, and pre-listing cleanouts.
             </p>
           </div>
         </div>
       </section>
+      <AdLandingReviewCta ids={CARPET_LANDING_REVIEW_IDS} />
 
       <section className="border-b border-forest/15 bg-cream px-4 py-12" aria-labelledby="takes-heading">
         <div className="mx-auto max-w-5xl">

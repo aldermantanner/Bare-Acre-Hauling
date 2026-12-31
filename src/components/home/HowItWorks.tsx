@@ -42,23 +42,6 @@ export function HowItWorks() {
   );
 
   useEffect(() => {
-    const links = STEPS.map((step) => {
-      const link = document.createElement('link');
-      link.rel = 'preload';
-      link.as = 'image';
-      link.type = 'image/avif';
-      link.href = step.avif;
-      if (step.avifSrcSet) {
-        link.imageSrcset = step.avifSrcSet;
-        link.imageSizes = PHOTO_SIZES;
-      }
-      document.head.appendChild(link);
-      return link;
-    });
-    return () => links.forEach((link) => link.remove());
-  }, []);
-
-  useEffect(() => {
     const query = window.matchMedia('(min-width: 1024px)');
     const apply = () => setWide(query.matches);
     apply();
@@ -108,8 +91,8 @@ export function HowItWorks() {
                   objectPosition={step.objectPosition}
                   pictureClassName="mt-4 block lg:hidden"
                   className="aspect-[3/4] w-full object-cover"
-                  loading="eager"
-                  fetchPriority="high"
+                  loading="lazy"
+                  fetchPriority="low"
                 />
               </li>
             ))}
@@ -133,8 +116,8 @@ export function HowItWorks() {
                 objectPosition={step.objectPosition}
                 pictureClassName="absolute inset-0"
                 className="h-full w-full object-cover"
-                loading="eager"
-                fetchPriority="high"
+                loading="lazy"
+                fetchPriority="low"
               />
             </div>
           ))}

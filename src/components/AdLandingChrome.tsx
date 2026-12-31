@@ -2,7 +2,9 @@ import { useEffect, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { MessageSquare, Phone, Youtube } from 'lucide-react';
 import { GoogleRatingBadge } from './GoogleRatingBadge';
-import { ReviewQuotes } from './ReviewQuotes';
+import { ReviewCard, ReviewQuotes } from './ReviewQuotes';
+import { reviewsByIds } from '../data/testimonials';
+import { GOOGLE_RATING } from '../lib/googleRating';
 import { Logo } from './Logo';
 import { QuoteActions } from './QuoteActions';
 import { LocalBusinessSchema } from './LocalBusinessSchema';
@@ -124,6 +126,37 @@ export function HeroCallText() {
         </a>
       </div>
     </div>
+  );
+}
+
+/** Solid review block: one card, then Call/Text, then the rest. */
+export function AdLandingReviewCta({ ids }: { ids: readonly string[] }) {
+  const reviews = reviewsByIds(ids);
+  const [first, ...rest] = reviews;
+  return (
+    <section className="bg-cream px-4 py-8 text-ink" aria-label="Google reviews">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="text-3xl text-forest sm:text-4xl">Google reviews</h2>
+        <p className="mt-1 text-sm font-semibold text-[#3c3832]">
+          {GOOGLE_RATING.rating} stars / {GOOGLE_RATING.count} Google reviews
+        </p>
+        {first ? (
+          <ul className="mt-4">
+            <ReviewCard review={first} excerpt />
+          </ul>
+        ) : null}
+        <div className="mt-5">
+          <AdLandingActions tone="on-light" hero showReviews showRequestForm />
+        </div>
+        {rest.length > 0 ? (
+          <ul className="mt-5 grid gap-4">
+            {rest.map((review) => (
+              <ReviewCard key={review.id} review={review} excerpt />
+            ))}
+          </ul>
+        ) : null}
+      </div>
+    </section>
   );
 }
 
