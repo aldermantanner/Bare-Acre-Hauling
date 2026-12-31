@@ -361,6 +361,23 @@ try {
       sms: carpetFresh.sms.slice(0, 2),
     };
 
+    await page.goto(`${origin}/hot-tub-shed-removal`, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => typeof window.__bahSimulateWebsiteCall === 'function');
+    await page.waitForFunction(() => document.body.innerText.includes('503-874-3705'));
+    await preventContactNavigation(page);
+    const shedBefore = await readSurface(page);
+    assert(shedBefore.hasGtag, 'hot-tub-shed-removal full load is missing the Google tag');
+    assert(shedBefore.hasCallScript, 'hot-tub-shed-removal is missing /website-call-tracking.js');
+    assert(shedBefore.text.includes('503-874-3705'), 'hot-tub-shed-removal did not render the real number on first load');
+    await simulate(page);
+    await page.waitForFunction((next) => document.body.innerText.includes(next), formatted);
+    const shedFresh = await readSurface(page);
+    assertSwapped(shedFresh, 'hot-tub-shed-removal first load');
+    report.hotTubShedLandingFirstLoad = {
+      tel: shedFresh.tel.slice(0, 3),
+      sms: shedFresh.sms.slice(0, 2),
+    };
+
     const mobileContext = await browser.newContext({
       bypassCSP: true,
       viewport: { width: 390, height: 844 },
