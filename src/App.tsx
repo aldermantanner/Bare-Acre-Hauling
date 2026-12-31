@@ -45,6 +45,7 @@ const CustomerPortalPage = lazy(() => import('./pages/CustomerPortalPage').then(
 const PaymentSuccessPage = lazy(() => import('./pages/PaymentSuccessPage').then(m => ({ default: m.PaymentSuccessPage })));
 const AdLandingPage = lazy(() => import('./pages/AdLandingPage').then(m => ({ default: m.AdLandingPage })));
 const CarpetRemovalLandingPage = lazy(() => import('./pages/CarpetRemovalLandingPage').then(m => ({ default: m.CarpetRemovalLandingPage })));
+const HotTubShedRemovalLandingPage = lazy(() => import('./pages/HotTubShedRemovalLandingPage').then(m => ({ default: m.HotTubShedRemovalLandingPage })));
 const YardDebrisPage = lazy(() => import('./pages/YardDebrisPage').then(m => ({ default: m.YardDebrisPage })));
 const DemolitionPage = lazy(() => import('./pages/DemolitionPage').then(m => ({ default: m.DemolitionPage })));
 const HotTubPage = lazy(() => import('./pages/HotTubPage').then(m => ({ default: m.HotTubPage })));
@@ -103,6 +104,8 @@ function App() {
               <Route path="/ad/" element={<Navigate to="/ad-landing/" replace />} />
               <Route path="/ad-landing" element={<AdLandingPage />} />
               <Route path="/carpet-removal-landing" element={<CarpetRemovalLandingPage />} />
+              <Route path="/hot-tub-shed-removal" element={<HotTubShedRemovalLandingPage />} />
+              <Route path="/hot-tub-shed-removal/" element={<HotTubShedRemovalLandingPage />} />
               <Route path="/yard-debris" element={<YardDebrisPage />} />
               <Route path="/demolition" element={<Layout><DemolitionPage /></Layout>} />
               <Route path="/hot-tub-removal" element={<Layout><HotTubPage /></Layout>} />
