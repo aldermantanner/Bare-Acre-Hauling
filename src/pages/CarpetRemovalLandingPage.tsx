@@ -1,7 +1,6 @@
 import { SEOHead } from '../components/SEOHead';
 import { AdLandingActions, AdLandingShell, CustomerReviews } from '../components/AdLandingChrome';
 import { Photo } from '../components/Photo';
-import { OWNER_TANNER } from '../data/jobPhotos';
 import { ReviewQuotes } from '../components/ReviewQuotes';
 import { CARPET_LANDING_REVIEW_IDS } from '../data/testimonials';
 import { AD_HOURS_LINE, AFTER_HOURS_NOTE, ESTIMATE_APPROVAL_NOTE, PHONE_DISPLAY } from '../lib/contact';
@@ -120,18 +119,6 @@ export function CarpetRemovalLandingPage() {
               </li>
             ))}
           </ul>
-          <figure className="mt-6 max-w-3xl">
-            <Photo
-              {...CARPET_PHOTO}
-              sizes="(min-width: 768px) 48rem, 100vw"
-              pictureClassName="block overflow-hidden"
-              className="aspect-video w-full object-cover"
-              objectPosition="center 22%"
-            />
-            <figcaption className="mt-2 text-sm text-[#5C564C]">
-              Carpet and pad pulled up, with the tack strip still along the wall.
-            </figcaption>
-          </figure>
           <p className="mt-4 text-sm text-[#3c3832]">Veteran-owned and fully insured. Text a photo for a quote.</p>
           <div className="mt-6">
             <AdLandingActions tone="on-light" />
@@ -172,12 +159,6 @@ export function CarpetRemovalLandingPage() {
 
       <section className="bg-forest px-4 py-12 text-cream" aria-labelledby="owner-heading">
         <div className="mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-[16rem_1fr] lg:gap-12">
-          <Photo
-            {...OWNER_TANNER}
-            sizes="16rem"
-            pictureClassName="mx-auto w-full max-w-[16rem]"
-            className="aspect-[3/4] w-full object-cover object-[center_18%]"
-          />
           <div>
             <h2 id="owner-heading" className="text-4xl text-cream sm:text-5xl">You deal with Tanner directly.</h2>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-[#E7E1D4]">

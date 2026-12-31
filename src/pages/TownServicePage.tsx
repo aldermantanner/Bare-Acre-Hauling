@@ -6,21 +6,20 @@ import { QuoteActions } from '../components/QuoteActions';
 import { HoursNote } from '../components/HoursNote';
 import { GoogleRatingBadge } from '../components/GoogleRatingBadge';
 import { demolitionNote } from '../data/demolitionNotes';
-import { OWNER_TANNER } from '../data/jobPhotos';
 import { townBySlug, townMetaDescription, townPath, townSeoTitle, type TownPage } from '../data/towns';
 import { BUSINESS_DAYS, DISCOUNT_NOTE, ESTIMATE_APPROVAL_NOTE, HEAVY_MATERIAL_NOTE, MINIMUM_PRICE_NOTE, ONSITE_QUOTE_NOTE, YOUTUBE_URL } from '../lib/contact';
 import { canonicalUrl } from '../lib/paths';
 import { SINGLE_ITEM_FROM } from '../lib/pricing';
 
 const HAULS: { label: string; to?: string }[] = [
-  { label: 'Furniture removal', to: '/furniture-removal' },
-  { label: 'Appliance removal', to: '/appliance-removal' },
-  { label: 'Mattress removal', to: '/mattress-removal' },
-  { label: 'Yard debris', to: '/yard-debris' },
-  { label: 'Garage and estate cleanouts', to: '/cleanouts' },
-  { label: 'Light demolition', to: '/demolition' },
-  { label: 'Carpet removal', to: '/carpet-removal' },
-  { label: 'Hot tub removal', to: '/hot-tub-removal' },
+  { label: 'Furniture removal', to: '/furniture-removal/' },
+  { label: 'Appliance removal', to: '/appliance-removal/' },
+  { label: 'Mattress removal', to: '/mattress-removal/' },
+  { label: 'Yard debris', to: '/yard-debris/' },
+  { label: 'Garage and estate cleanouts', to: '/cleanouts/' },
+  { label: 'Light demolition', to: '/demolition/' },
+  { label: 'Carpet removal', to: '/carpet-removal/' },
+  { label: 'Hot tub removal', to: '/hot-tub-removal/' },
   { label: 'Construction and remodel debris' },
 ];
 
@@ -148,7 +147,8 @@ export function TownServicePage({ town }: { town: TownPage }) {
       />
       <article>
         <div className="bg-forest text-cream">
-          <div className="mx-auto grid max-w-6xl lg:grid-cols-[1.15fr_0.85fr]">
+          <div className={`mx-auto grid max-w-6xl ${town.hero ? 'lg:grid-cols-[1.15fr_0.85fr]' : ''}`}>
+            {town.hero ? (
             <div className="relative h-[42vh] min-h-[14rem] max-h-[28rem] lg:h-auto lg:max-h-none lg:min-h-[32rem]">
               <Photo
                 webp={town.hero.webp}
@@ -168,6 +168,7 @@ export function TownServicePage({ town }: { town: TownPage }) {
                 fetchPriority="high"
               />
             </div>
+            ) : null}
             <div className="flex flex-col justify-center px-4 py-8 sm:px-8 lg:py-12">
               <p className="text-sm font-semibold text-[#E7E1D4]">Veteran-owned · Based in Molalla · {town.county}</p>
               <h1 className="mt-2 text-4xl text-cream sm:text-5xl">{town.h1}</h1>
@@ -263,14 +264,7 @@ export function TownServicePage({ town }: { town: TownPage }) {
             </p>
           </div>
           <aside className="lg:pt-1">
-            <Photo
-              {...OWNER_TANNER}
-              sizes="7rem"
-              pictureClassName="block w-28"
-              className="aspect-[3/4] w-28 object-cover object-[center_16%]"
-              loading="lazy"
-            />
-            <p className="mt-3 text-[#3c3832]">
+            <p className="text-[#3c3832]">
               Tanner Alderman owns Bare Acre Hauling in Molalla. You deal directly with him.
             </p>
             <div className="mt-6">

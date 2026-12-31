@@ -247,6 +247,12 @@ export const LOAD_FULL_TRAILER = jobPhoto(
   'center 42%',
 );
 
+export const AD_LANDING_HERO = jobPhoto(
+  'ad-landing-hero',
+  'Bare Acre Hauling dump trailer parked in front of a log home during a junk removal job',
+  'center 48%',
+);
+
 export const ON_THE_WAY_TRUCK = jobPhoto(
   'on-the-way-truck',
   'Bare Acre Hauling truck and branded dump trailer parked on a roadside before a job',

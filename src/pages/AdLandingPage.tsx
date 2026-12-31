@@ -1,9 +1,8 @@
 import { Link } from 'react-router-dom';
 import { SEOHead } from '../components/SEOHead';
 import { AdLandingActions, AdLandingShell, CustomerReviews } from '../components/AdLandingChrome';
-import { BeforeAfterSlider } from '../components/home/BeforeAfterSlider';
 import { Photo } from '../components/Photo';
-import { AFTER_REAL, BEFORE_REAL, CREW_LOADING, OWNER_TANNER, SIDE_YARD_BEFORE, TRUCK_SIGN } from '../data/jobPhotos';
+import { AD_LANDING_HERO } from '../data/jobPhotos';
 import { AD_LANDING_REVIEW_IDS } from '../data/testimonials';
 import { AD_HOURS_LINE, AFTER_HOURS_NOTE, ESTIMATE_APPROVAL_NOTE, PHONE_DISPLAY } from '../lib/contact';
 import { ReviewQuotes } from '../components/ReviewQuotes';
@@ -78,7 +77,7 @@ export function AdLandingPage() {
     >
       <section className="relative min-h-[100svh] bg-forest text-cream">
         <Photo
-          {...TRUCK_SIGN}
+          {...AD_LANDING_HERO}
           sizes="100vw"
           pictureClassName="absolute inset-0"
           className="h-full w-full object-cover"
@@ -122,35 +121,6 @@ export function AdLandingPage() {
               </li>
             ))}
           </ul>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            <figure>
-              <Photo
-                {...CREW_LOADING}
-                sizes="(min-width: 640px) 50vw, 100vw"
-                alt="Loading a refrigerator for appliance removal, with a mattress and couch already on the trailer"
-                pictureClassName="block overflow-hidden"
-                className="aspect-[4/3] w-full object-cover"
-                objectPosition="center 42%"
-              />
-            </figure>
-            <figure>
-              <Photo
-                webp={SIDE_YARD_BEFORE.webp}
-                jpg={SIDE_YARD_BEFORE.jpg}
-                avif={SIDE_YARD_BEFORE.avif}
-                webpSrcSet={SIDE_YARD_BEFORE.webpSrcSet}
-                jpgSrcSet={SIDE_YARD_BEFORE.jpgSrcSet}
-                avifSrcSet={SIDE_YARD_BEFORE.avifSrcSet}
-                sizes="(min-width: 640px) 50vw, 100vw"
-                alt="Box spring and furniture in a side yard before mattress removal and junk removal"
-                width={SIDE_YARD_BEFORE.width}
-                height={SIDE_YARD_BEFORE.height}
-                pictureClassName="block overflow-hidden"
-                className="aspect-[4/3] w-full object-cover"
-                objectPosition={SIDE_YARD_BEFORE.objectPosition}
-              />
-            </figure>
-          </div>
           <p className="mt-4 text-sm text-[#3c3832]">Veteran-owned and fully insured. Text a photo for a quote.</p>
           <div className="mt-6">
             <AdLandingActions tone="on-light" />
@@ -167,31 +137,8 @@ export function AdLandingPage() {
         <AdLandingActions tone="on-light" />
       </CustomerReviews>
 
-      <section className="bg-[#EFEADF] px-4 py-12" aria-labelledby="results-heading">
-        <div className="mx-auto max-w-5xl">
-          <h2 id="results-heading" className="text-4xl text-forest sm:text-5xl">A driveway we cleared</h2>
-          <p className="mt-2 max-w-xl text-[#3c3832]">You approve the price before we load.</p>
-          <div className="mt-6">
-            <BeforeAfterSlider
-              caption="Driveway cleanout"
-              before={BEFORE_REAL}
-              after={AFTER_REAL}
-            />
-          </div>
-          <div className="mt-6">
-            <AdLandingActions tone="on-light" />
-          </div>
-        </div>
-      </section>
-
       <section className="bg-forest px-4 py-12 text-cream" aria-labelledby="owner-heading">
-        <div className="mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-[16rem_1fr] lg:gap-12">
-          <Photo
-            {...OWNER_TANNER}
-            sizes="16rem"
-            pictureClassName="mx-auto w-full max-w-[16rem]"
-            className="aspect-[3/4] w-full object-cover object-[center_18%]"
-          />
+        <div className="mx-auto max-w-5xl">
           <div>
             <h2 id="owner-heading" className="text-4xl text-cream sm:text-5xl">You deal with Tanner directly.</h2>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-[#E7E1D4]">

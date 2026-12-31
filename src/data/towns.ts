@@ -75,17 +75,8 @@ export type TownPage = {
   h1: string;
   lead: string;
   detail: string;
-  hero: TownHero;
+  hero?: TownHero;
   faqs?: { question: string; answer: string }[];
-};
-
-const YARD: TownHero = {
-  webp: '/towns/yard-debris.webp',
-  jpg: '/towns/yard-debris.jpg',
-  width: 1000,
-  height: 1333,
-  alt: 'Dump trailer loaded with yard debris, branches, and an old lawn mower',
-  objectPosition: 'center 68%',
 };
 
 const OWNER_UNLOADING: TownHero = {
@@ -225,7 +216,6 @@ const CORE_TOWN_PAGES: TownPage[] = [
       'Mulino is the next stop north of Molalla on OR-213, a short drive before the highway keeps going toward Oregon City. Houses sit on bigger lots, with small acreage mixed in.',
     detail:
       'Garage cleanouts, brush, and junk from a shop or outbuilding are the usual jobs. Text a photo and we\'ll send a price.',
-    hero: YARD,
   },
   {
     slug: 'junk-removal-beavercreek',
@@ -471,7 +461,6 @@ const CORE_TOWN_PAGES: TownPage[] = [
       'Hubbard is a small town on 99E, south of Aurora and north of Woodburn. From Molalla we take OR-211 west, then a short hop up the highway.',
     detail:
       'Garage cleanouts, appliances, and yard debris, in town and on the acreage at the edge. Text a photo and we\'ll send a price.',
-    hero: YARD,
   },
   {
     slug: 'junk-removal-aurora',
@@ -489,7 +478,6 @@ const CORE_TOWN_PAGES: TownPage[] = [
       'Aurora sits on 99E, north of Hubbard and south of Canby. The old downtown has colony-era houses and antique shops along the highway, with homes on the streets behind them. From Molalla we come across to 99E.',
     detail:
       'Furniture and estate cleanouts in the older houses. Garage loads and yard debris on the newer streets. Text a photo and we\'ll price it.',
-    hero: LOG_HOME_LOADED,
   },
   {
     slug: 'junk-removal-salem',
@@ -564,7 +552,6 @@ const CORE_TOWN_PAGES: TownPage[] = [
       'Estacada is east of Molalla. OR-211 heads toward the Clackamas River, and OR-224 brings you into town. About half an hour east of Molalla. Downtown is small, with acreage and houses set back off the road on the way in.',
     detail:
       'Garage cleanouts, yard debris, and junk from shops and outbuildings. Estate cleanouts too, when a house in town is being cleared. Text a photo and we\'ll set the price.',
-    hero: UNLOADING_WOOD,
   },
   {
     slug: 'junk-removal-sandy',
@@ -678,7 +665,6 @@ const CORE_TOWN_PAGES: TownPage[] = [
       'Happy Valley is east of I-205, in the newer subdivisions off Sunnyside Road and 172nd, uphill from Clackamas. From Molalla we drive north, then east of Oregon City.',
     detail:
       'Garage cleanouts, furniture after a move, appliances, and yard debris. Text a photo and we\'ll send a price.',
-    hero: TRUCK,
   },
   {
     slug: 'junk-removal-tualatin',
@@ -696,7 +682,6 @@ const CORE_TOWN_PAGES: TownPage[] = [
       'Tualatin is northwest of Molalla on the I-5 side, past Wilsonville. Tualatin-Sherwood Road and the downtown blocks by the Tualatin River.',
     detail:
       'Furniture, appliances, garage cleanouts, and move-outs from houses and townhouses. Text a photo and we\'ll send a price.',
-    hero: YARD,
   },
   {
     slug: 'junk-removal-lake-oswego',

@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { GoogleRatingBadge } from '../components/GoogleRatingBadge';
 import { JsonLd } from '../components/JsonLd';
-import { Photo } from '../components/Photo';
 import { QuoteActions } from '../components/QuoteActions';
 import { SEOHead } from '../components/SEOHead';
 import { TownLinks } from '../components/TownLinks';
@@ -9,13 +8,6 @@ import { areaServedPlaces } from '../data/serviceArea';
 import { DISCOUNT_NOTE, HOURS_LINE, ONSITE_QUOTE_NOTE } from '../lib/contact';
 import { canonicalUrl } from '../lib/paths';
 import { FULL_LOAD_PRICE, SINGLE_ITEM_FROM } from '../lib/pricing';
-import { CREW_LOADING } from '../data/jobPhotos';
-
-const LOAD_PHOTO = {
-  ...CREW_LOADING,
-  alt: 'Bare Acre Hauling crew loading a refrigerator onto the trailer, with an armchair and a mattress already on board',
-};
-
 const ITEMS = [
   { title: 'Couches', text: 'Sofas from a living room, a basement, or the curb.' },
   { title: 'Sectionals', text: 'Big sectionals that come apart. Text a photo of each piece if you can.' },
@@ -76,17 +68,6 @@ export function FurnitureRemovalPage() {
       <article>
         <header className="bg-forest text-cream">
           <div className="mx-auto grid max-w-6xl lg:grid-cols-[1.05fr_0.95fr]">
-            <div className="relative h-56 sm:h-80 lg:h-auto lg:min-h-[36rem]">
-              <Photo
-                {...LOAD_PHOTO}
-                sizes="(min-width: 1024px) 48vw, 100vw"
-                pictureClassName="absolute inset-0"
-                className="h-full w-full object-cover"
-                objectPosition="center 40%"
-                loading="eager"
-                fetchPriority="high"
-              />
-            </div>
             <div className="flex flex-col justify-center px-4 py-10 sm:px-8 lg:py-14">
               <p className="text-sm font-semibold text-[#E7E1D4]">Veteran-owned · Molalla, OR</p>
               <h1 className="mt-2 text-5xl text-cream sm:text-6xl">Furniture removal</h1>
@@ -145,18 +126,6 @@ export function FurnitureRemovalPage() {
                 <Link to="/appliance-removal/" className="font-semibold text-ember-deep">Appliance removal</Link>
               </p>
             </div>
-            <figure>
-              <Photo
-                {...LOAD_PHOTO}
-                sizes="20rem"
-                pictureClassName="block"
-                className="aspect-[3/2] w-full object-cover"
-                objectPosition="center 40%"
-              />
-              <figcaption className="mt-2 text-sm text-[#5C564C]">
-                An armchair on the trailer during a junk haul, with a mattress behind it.
-              </figcaption>
-            </figure>
           </div>
         </section>
 

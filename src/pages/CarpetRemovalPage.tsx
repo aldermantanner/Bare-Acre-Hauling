@@ -1,25 +1,12 @@
 import { Link } from 'react-router-dom';
 import { GoogleRatingBadge } from '../components/GoogleRatingBadge';
 import { JsonLd } from '../components/JsonLd';
-import { Photo } from '../components/Photo';
 import { QuoteActions } from '../components/QuoteActions';
 import { SEOHead } from '../components/SEOHead';
 import { TownLinks } from '../components/TownLinks';
 import { areaServedPlaces } from '../data/serviceArea';
 import { DISCOUNT_NOTE, HOURS_LINE, ONSITE_QUOTE_NOTE } from '../lib/contact';
 import { canonicalUrl } from '../lib/paths';
-
-const CARPET_PHOTO = {
-  webp: '/carpet-removal.webp',
-  jpg: '/carpet-removal.jpg',
-  avif: '/carpet-removal.avif',
-  webpSrcSet: '/carpet-removal-640.webp 640w, /carpet-removal.webp 1280w',
-  avifSrcSet: '/carpet-removal-640.avif 640w, /carpet-removal.avif 1280w',
-  jpgSrcSet: '/carpet-removal-640.jpg 640w, /carpet-removal.jpg 1280w',
-  alt: 'Bare Acre Hauling owner ripping up old carpet and pad during a carpet removal job',
-  width: 1280,
-  height: 720,
-};
 
 const TAKES = [
   { title: 'Carpet', text: 'Wall-to-wall carpet in one room, several rooms, or a whole house.' },
@@ -81,17 +68,6 @@ export function CarpetRemovalPage() {
       <article>
         <header className="bg-forest text-cream">
           <div className="mx-auto grid max-w-6xl lg:grid-cols-[1.05fr_0.95fr]">
-            <div className="relative h-56 sm:h-80 lg:h-auto lg:min-h-[36rem]">
-              <Photo
-                {...CARPET_PHOTO}
-                sizes="(min-width: 1024px) 48vw, 100vw"
-                pictureClassName="absolute inset-0"
-                className="h-full w-full object-cover"
-                objectPosition="center 22%"
-                loading="eager"
-                fetchPriority="high"
-              />
-            </div>
             <div className="flex flex-col justify-center px-4 py-10 sm:px-8 lg:py-14">
               <p className="text-sm font-semibold text-[#E7E1D4]">Veteran-owned · Molalla, OR</p>
               <h1 className="mt-2 text-5xl text-cream sm:text-6xl">Carpet removal</h1>
@@ -146,17 +122,6 @@ export function CarpetRemovalPage() {
                 ))}
               </ul>
             </div>
-            <figure>
-              <Photo
-                {...CARPET_PHOTO}
-                sizes="20rem"
-                pictureClassName="block"
-                className="aspect-video w-full object-cover"
-              />
-              <figcaption className="mt-2 text-sm text-[#5C564C]">
-                Carpet and pad pulled up, with the tack strip still along the wall.
-              </figcaption>
-            </figure>
           </div>
         </section>
 

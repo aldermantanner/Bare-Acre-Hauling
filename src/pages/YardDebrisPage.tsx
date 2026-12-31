@@ -4,7 +4,7 @@ import { AdLandingActions, AdLandingShell, CustomerReviews } from '../components
 import { BeforeAfterSlider } from '../components/home/BeforeAfterSlider';
 import { Photo } from '../components/Photo';
 import { YardCleanupPhotos } from '../components/YardCleanupPhotos';
-import { OWNER_TANNER, WOOD_DEBRIS_AFTER, WOOD_DEBRIS_BEFORE, YARD_DEBRIS_LOAD_ESTACADA, YARD_DEBRIS_RAMP_ESTACADA } from '../data/jobPhotos';
+import { WOOD_DEBRIS_AFTER, WOOD_DEBRIS_BEFORE, YARD_DEBRIS_LOAD_ESTACADA, YARD_DEBRIS_RAMP_ESTACADA } from '../data/jobPhotos';
 import { AFTER_HOURS_NOTE, HOURS_LINE } from '../lib/contact';
 import { SINGLE_ITEM_FROM } from '../lib/pricing';
 
@@ -208,12 +208,6 @@ export function YardDebrisPage() {
 
       <section className="bg-cream px-4 py-12" aria-labelledby="owner-heading">
         <div className="mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-[16rem_1fr]">
-          <Photo
-            {...OWNER_TANNER}
-            sizes="16rem"
-            pictureClassName="mx-auto w-full max-w-[16rem]"
-            className="aspect-[3/4] w-full object-cover object-[center_18%]"
-          />
           <div>
             <h2 id="owner-heading" className="text-4xl text-forest sm:text-5xl">You deal with Tanner directly.</h2>
             <p className="mt-3 text-base leading-relaxed text-[#3c3832]">

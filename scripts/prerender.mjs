@@ -135,6 +135,15 @@ try {
       });
       let html = await page.content();
       html = html.replaceAll(origin, '');
+      // Homepage hero preload belongs on / only. Other routes inherit the shell.
+      if (route !== '/') {
+        html = html.replace(/<link rel="preload" as="image"[^>]*truck-sign[^>]*>/g, '');
+      } else if (!html.includes('truck-sign-1000.avif')) {
+        html = html.replace(
+          '</title>',
+          '</title>\n    <link rel="preload" as="image" type="image/avif" href="/work/jobs/truck-sign-1000.avif" imagesrcset="/work/jobs/truck-sign-640.avif 640w, /work/jobs/truck-sign-1000.avif 1000w, /work/jobs/truck-sign-1500.avif 1500w" imagesizes="100vw" />',
+        );
+      }
       const file = outputFile(route);
       fs.mkdirSync(path.dirname(file), { recursive: true });
       fs.writeFileSync(file, html);

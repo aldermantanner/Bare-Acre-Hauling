@@ -1,11 +1,9 @@
 import { Link } from 'react-router-dom';
 import { GoogleRatingBadge } from '../components/GoogleRatingBadge';
 import { JsonLd } from '../components/JsonLd';
-import { Photo } from '../components/Photo';
 import { QuoteActions } from '../components/QuoteActions';
 import { SEOHead } from '../components/SEOHead';
 import { TownLinks } from '../components/TownLinks';
-import { TRUCK_SIGN } from '../data/jobPhotos';
 import { areaServedPlaces } from '../data/serviceArea';
 import { DISCOUNT_NOTE } from '../lib/contact';
 import { canonicalUrl } from '../lib/paths';
@@ -56,20 +54,7 @@ export function HotTubPage() {
       <article>
         <header className="bg-forest px-4 py-14 text-cream sm:px-6 lg:py-20">
           <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
-            <figure className="lg:order-last">
-              <Photo
-                {...TRUCK_SIGN}
-                sizes="(min-width: 1024px) 28rem, 100vw"
-                pictureClassName="block"
-                className="aspect-[3/4] w-full object-cover"
-                loading="eager"
-                fetchPriority="high"
-              />
-              <figcaption className="mt-2 text-sm text-[#E7E1D4]">
-                Tanner&apos;s truck and trailer, the rig that shows up for a haul.
-              </figcaption>
-            </figure>
-            <div className="lg:order-first">
+            <div>
               <p className="text-sm font-semibold text-[#E7E1D4]">Veteran-owned · Molalla, OR</p>
               <h1 className="mt-2 text-5xl text-cream sm:text-6xl">Hot tub removal</h1>
               <p className="mt-4 max-w-xl text-lg leading-relaxed text-[#E7E1D4]">

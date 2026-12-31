@@ -145,18 +145,6 @@ export function ApplianceRemovalPage() {
                 <Link to="/mattress-removal/" className="font-semibold text-ember-deep">Mattress removal</Link>
               </p>
             </div>
-            <figure>
-              <Photo
-                {...LOAD_PHOTO}
-                sizes="20rem"
-                pictureClassName="block"
-                className="aspect-[3/2] w-full object-cover"
-                objectPosition="left center"
-              />
-              <figcaption className="mt-2 text-sm text-[#5C564C]">
-                A refrigerator going onto the trailer on a junk haul.
-              </figcaption>
-            </figure>
           </div>
         </section>
 
