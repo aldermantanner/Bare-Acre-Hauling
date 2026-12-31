@@ -95,14 +95,14 @@ export function MattressRemovalPage() {
               <p className="mt-3 font-semibold text-cream">You approve the price before we load.</p>
               <p className="mt-3 text-[#E7E1D4]">Hours are {HOURS_LINE}.</p>
               <p className="mt-3 text-[#E7E1D4]">
-                Jobs start at ${SINGLE_ITEM_FROM}. See the <Link to="/pricing" className="font-semibold text-cream underline underline-offset-4">trailer prices</Link>.
+                Jobs start at ${SINGLE_ITEM_FROM}. See the <Link to="/pricing/" className="font-semibold text-cream underline underline-offset-4">trailer prices</Link>.
               </p>
               <GoogleRatingBadge tone="on-dark" className="mt-3" />
               <div className="mt-6">
                 <QuoteActions tone="on-dark" appearance="premium" showRequestForm={false} />
               </div>
               <p className="mt-4">
-                <Link to="/booking" className="font-semibold text-cream underline underline-offset-4">
+                <Link to="/booking/" className="font-semibold text-cream underline underline-offset-4">
                   Or send a request on this site
                 </Link>
               </p>
@@ -125,7 +125,7 @@ export function MattressRemovalPage() {
               ))}
             </ul>
             <p className="mt-4 text-[#3c3832]">
-              We haul them away for disposal, recycling, or donation where that is possible. The bed frame is <Link to="/furniture-removal" className="font-semibold text-ember-deep">furniture removal</Link>.
+              We haul them away for disposal, recycling, or donation where that is possible. The bed frame is <Link to="/furniture-removal/" className="font-semibold text-ember-deep">furniture removal</Link>.
             </p>
           </div>
         </section>
@@ -138,9 +138,9 @@ export function MattressRemovalPage() {
                 One mattress, or a mattress with its box spring, fits a normal junk load. Say the size if you know it. A rental turnover with several beds is a bigger project, so that gets an onsite quote.
               </p>
               <p className="mt-3 text-[#3c3832]">
-                <Link to="/furniture-removal" className="font-semibold text-ember-deep">Furniture removal</Link>
+                <Link to="/furniture-removal/" className="font-semibold text-ember-deep">Furniture removal</Link>
                 {' · '}
-                <Link to="/appliance-removal" className="font-semibold text-ember-deep">Appliance removal</Link>
+                <Link to="/appliance-removal/" className="font-semibold text-ember-deep">Appliance removal</Link>
               </p>
             </div>
             <figure>
@@ -174,7 +174,7 @@ export function MattressRemovalPage() {
             </ol>
             <p className="mt-4 text-sm font-semibold text-ink">{DISCOUNT_NOTE}</p>
             <p className="mt-3 text-[#3c3832]">
-              {ONSITE_QUOTE_NOTE} You approve the price before we load. The posted prices are on the <Link to="/pricing" className="font-semibold text-ember-deep">pricing page</Link>.
+              {ONSITE_QUOTE_NOTE} You approve the price before we load. The posted prices are on the <Link to="/pricing/" className="font-semibold text-ember-deep">pricing page</Link>.
             </p>
             <div className="mt-6">
               <QuoteActions tone="on-light" appearance="premium" showRequestForm={false} />
@@ -186,7 +186,7 @@ export function MattressRemovalPage() {
           <div className="mx-auto max-w-6xl">
             <h2 id="mattress-towns-heading" className="text-5xl text-forest">Where we haul mattresses</h2>
             <p className="mt-3 max-w-xl text-[#3c3832]">
-              Based in Molalla. Mattress removal in <Link to="/junk-removal-oregon-city" className="font-semibold text-ember-deep">Oregon City</Link>, <Link to="/junk-removal-canby" className="font-semibold text-ember-deep">Canby</Link>, <Link to="/junk-removal-salem" className="font-semibold text-ember-deep">Salem</Link>, and the rest of Clackamas County works the same way.
+              Based in Molalla. Mattress removal in <Link to="/junk-removal-oregon-city/" className="font-semibold text-ember-deep">Oregon City</Link>, <Link to="/junk-removal-canby/" className="font-semibold text-ember-deep">Canby</Link>, <Link to="/junk-removal-salem/" className="font-semibold text-ember-deep">Salem</Link>, and the rest of Clackamas County works the same way.
             </p>
             <TownLinks />
           </div>

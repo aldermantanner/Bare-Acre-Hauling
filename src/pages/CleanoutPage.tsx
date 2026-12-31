@@ -84,7 +84,7 @@ export function CleanoutPage() {
               <QuoteActions tone="on-dark" appearance="premium" showRequestForm={false} />
             </div>
             <p className="mt-4">
-              <Link to="/booking" className="font-semibold text-cream underline underline-offset-4">
+              <Link to="/booking/" className="font-semibold text-cream underline underline-offset-4">
                 Or send a request on this site
               </Link>
             </p>
@@ -103,12 +103,12 @@ export function CleanoutPage() {
               ))}
             </ul>
             <p className="mt-4 text-[#3c3832]">
-              The trailer is 7 by 14 with 4 ft sides, about {TRAILER_CUBIC_YARDS} cubic yards. A full load is ${FULL_LOAD_PRICE}. Over that is an onsite quote. See the <Link to="/pricing" className="font-semibold text-ember-deep">pricing tiers</Link>.
+              The trailer is 7 by 14 with 4 ft sides, about {TRAILER_CUBIC_YARDS} cubic yards. A full load is ${FULL_LOAD_PRICE}. Over that is an onsite quote. See the <Link to="/pricing/" className="font-semibold text-ember-deep">pricing tiers</Link>.
             </p>
             <p className="mt-3 text-sm font-semibold text-ink">{DISCOUNT_NOTE}</p>
             <p className="mt-2 text-sm text-[#3c3832]">{ESTIMATE_APPROVAL_NOTE} {ONSITE_QUOTE_NOTE}</p>
             <p className="mt-4 text-[#3c3832]">
-              If the cleanout includes a shed, deck, cabinets, or a hot tub that has to be torn out, that is <Link to="/demolition" className="font-semibold text-ember-deep">light demolition</Link>. Text photos. Those jobs are priced from the pictures or an onsite quote, not from the trailer tiers.
+              If the cleanout includes a shed, deck, cabinets, or a hot tub that has to be torn out, that is <Link to="/demolition/" className="font-semibold text-ember-deep">light demolition</Link>. Text photos. Those jobs are priced from the pictures or an onsite quote, not from the trailer tiers.
             </p>
           </div>
         </section>

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { areaServedPlaces } from '../data/serviceArea';
 import { FACEBOOK_URL, GOOGLE_PROFILE_URL, TIKTOK_URL, YOUTUBE_URL } from '../lib/contact';
 import { SINGLE_ITEM_FROM } from '../lib/pricing';
+import { GOOGLE_RATING } from '../lib/googleRating';
 
 export function LocalBusinessSchema({
   closes = '19:00',
@@ -59,6 +60,17 @@ export function LocalBusinessSchema({
       "areaServed": areaServedPlaces(),
       "additionalType": "https://en.wikipedia.org/wiki/Veteran-owned_business",
       "description": "Veteran-owned junk removal and light demolition in Molalla, Oregon. Appliance removal, debris removal, garage and estate cleanouts, yard cleanup, shed and deck removal, and hot tub tear-down.",
+      ...(GOOGLE_RATING.rating != null && GOOGLE_RATING.count != null
+        ? {
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: String(GOOGLE_RATING.rating),
+              reviewCount: String(GOOGLE_RATING.count),
+              bestRating: "5",
+              worstRating: "1",
+            },
+          }
+        : {}),
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Junk Removal Services",

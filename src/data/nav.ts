@@ -19,11 +19,11 @@ export const JUNK_REMOVAL_NAV: NavGroup = {
   href: '/',
   overviewLabel: 'All junk removal',
   items: [
-    { label: 'Furniture removal', href: '/furniture-removal' },
-    { label: 'Appliance removal', href: '/appliance-removal' },
-    { label: 'Mattress removal', href: '/mattress-removal' },
-    { label: 'Yard debris', href: '/yard-debris' },
-    { label: 'Garage and estate cleanouts', href: '/cleanouts' },
+    { label: 'Furniture removal', href: '/furniture-removal/' },
+    { label: 'Appliance removal', href: '/appliance-removal/' },
+    { label: 'Mattress removal', href: '/mattress-removal/' },
+    { label: 'Yard debris', href: '/yard-debris/' },
+    { label: 'Garage and estate cleanouts', href: '/cleanouts/' },
   ],
 };
 
@@ -35,21 +35,23 @@ export const JUNK_REMOVAL_NAV: NavGroup = {
 export const DEMOLITION_NAV: NavGroup = {
   id: 'demolition',
   label: 'Demolition',
-  href: '/demolition',
+  href: '/demolition/',
   overviewLabel: 'All light demolition',
   items: [
-    { label: 'Carpet removal', href: '/carpet-removal' },
-    { label: 'Shed removal', href: '/demolition#shed-removal' },
-    { label: 'Light structure removal', href: '/demolition#light-structure-removal' },
-    { label: 'Interior demolition', href: '/demolition#interior-demolition' },
-    { label: 'Hot tub removal', href: '/hot-tub-removal' },
+    { label: 'Carpet removal', href: '/carpet-removal/' },
+    { label: 'Shed removal', href: '/demolition/#shed-removal' },
+    { label: 'Light structure removal', href: '/demolition/#light-structure-removal' },
+    { label: 'Interior demolition', href: '/demolition/#interior-demolition' },
+    { label: 'Hot tub removal', href: '/hot-tub-removal/' },
   ],
 };
 
 export const NAV_GROUPS: NavGroup[] = [JUNK_REMOVAL_NAV, DEMOLITION_NAV];
 
-export const PRICING_LINK: NavLink = { label: 'Pricing', href: '/pricing' };
-export const FAQ_LINK: NavLink = { label: 'FAQ', href: '/faq' };
+export const PRICING_LINK: NavLink = { label: 'Pricing', href: '/pricing/' };
+export const FAQ_LINK: NavLink = { label: 'FAQ', href: '/faq/' };
+export const ABOUT_LINK: NavLink = { label: 'About', href: '/about/' };
+export const REVIEWS_LINK: NavLink = { label: 'Reviews', href: '/reviews/' };
 
 export function navPath(href: string): string {
   const path = href.split('#')[0].replace(/\/+$/, '');

@@ -21,12 +21,41 @@ export function townMetaDescription(city: string): string {
 export type TownHero = {
   webp: string;
   jpg: string;
+  avif?: string;
+  webpSrcSet?: string;
+  jpgSrcSet?: string;
+  avifSrcSet?: string;
   width: number;
   height: number;
   alt: string;
   /** CSS object-position so the subject stays in the hero crop. */
   objectPosition: string;
 };
+
+function jobHero(
+  stem: string,
+  alt: string,
+  objectPosition: string,
+  width: number,
+  height: number,
+  widths: readonly number[],
+): TownHero {
+  const fallback = widths.includes(1000) ? 1000 : widths[widths.length - 1];
+  const set = (ext: 'avif' | 'webp' | 'jpg') =>
+    widths.map((item) => `/work/jobs/${stem}-${item}.${ext} ${item}w`).join(', ');
+  return {
+    webp: `/work/jobs/${stem}-${fallback}.webp`,
+    jpg: `/work/jobs/${stem}-${fallback}.jpg`,
+    avif: `/work/jobs/${stem}-${fallback}.avif`,
+    webpSrcSet: set('webp'),
+    jpgSrcSet: set('jpg'),
+    avifSrcSet: set('avif'),
+    width,
+    height,
+    alt,
+    objectPosition,
+  };
+}
 
 export type TownCounty = 'Clackamas County' | 'Marion County' | 'Washington County' | 'Yamhill County';
 
@@ -47,6 +76,7 @@ export type TownPage = {
   lead: string;
   detail: string;
   hero: TownHero;
+  faqs?: { question: string; answer: string }[];
 };
 
 const YARD: TownHero = {
@@ -63,7 +93,7 @@ const OWNER_UNLOADING: TownHero = {
   jpg: '/towns/owner-unloading.jpg',
   width: 901,
   height: 1600,
-  alt: 'Bare Acre Hauling owner in a green shirt unloading junk from the trailer at a transfer station',
+  alt: 'Bare Acre Hauling owner in a green shirt unloading junk from the dump trailer',
   objectPosition: '68% 24%',
 };
 
@@ -101,15 +131,6 @@ const LOG_HOME_LOADED: TownHero = {
   height: 1227,
   alt: 'Trailer loaded with scrap lumber parked in front of a log home',
   objectPosition: 'center 40%',
-};
-
-const WOODED: TownHero = {
-  webp: '/towns/wooded-lot.webp',
-  jpg: '/towns/wooded-lot.jpg',
-  width: 840,
-  height: 1120,
-  alt: 'Logs and a tarp on a wooded lot before junk removal',
-  objectPosition: 'center 36%',
 };
 
 const OWNER_CUSTOMER: TownHero = {
@@ -151,7 +172,7 @@ export const TOWN_GROUPS: { id: TownPage['group']; title: string; note: string }
 const CORE_TOWN_PAGES: TownPage[] = [
   {
     slug: 'junk-removal-molalla',
-    photoKey: 'owner-and-customer',
+    photoKey: 'town-molalla-street',
     city: 'Molalla',
     pickerName: 'Molalla',
     county: 'Clackamas County',
@@ -162,10 +183,31 @@ const CORE_TOWN_PAGES: TownPage[] = [
     description: townMetaDescription('Molalla'),
     h1: 'Junk Removal in Molalla, OR',
     lead:
-      'This is home. Downtown is a few minutes away. OR-213 runs north toward Mulino, and OR-211 heads east and west. We do garage cleanouts, furniture and appliances, yard debris, and cleanups on the acreage outside town.',
+      'Bare Acre Hauling is based in Molalla. Downtown, the neighborhoods off OR-213, and the acreage toward the Molalla River are all a short drive from the shop. Garage cleanouts, furniture, appliances, yard debris, and shop piles are everyday work here.',
     detail:
-      'Out by the Molalla River, the pile is often behind a shop or along a fence line. Text a photo and we\'ll send a price.',
-    hero: OWNER_CUSTOMER,
+      'A lot of Molalla jobs sit behind a shop, along a fence, or in a garage that filled up over a few winters. Text a photo from the driveway or the back lot and Tanner will send a price. You approve it before anything is loaded.',
+    hero: jobHero(
+      'town-molalla-street',
+      'Bare Acre Hauling dump trailer loaded with household junk, parked on a Molalla street',
+      'center 48%',
+      1500,
+      2000,
+      [400, 640, 1000, 1200, 1500],
+    ),
+    faqs: [
+      {
+        question: 'Are you based in Molalla?',
+        answer: 'Yes. Bare Acre Hauling is based in Molalla. Tanner prices the job, and you deal directly with him.',
+      },
+      {
+        question: 'Do you haul shop and acreage piles around Molalla?',
+        answer: 'Yes. Garage cleanouts, furniture, appliances, yard debris, and junk behind a shop or along a fence are regular Molalla jobs. Text a photo for a price.',
+      },
+      {
+        question: 'How do I get a price in Molalla?',
+        answer: 'Text a photo of what you need hauled. You approve the price before we load.',
+      },
+    ],
   },
   {
     slug: 'junk-removal-mulino',
@@ -205,7 +247,7 @@ const CORE_TOWN_PAGES: TownPage[] = [
   },
   {
     slug: 'junk-removal-canby',
-    photoKey: 'owner-unloading',
+    photoKey: 'town-canby-load',
     city: 'Canby',
     pickerName: 'Canby',
     county: 'Clackamas County',
@@ -216,14 +258,35 @@ const CORE_TOWN_PAGES: TownPage[] = [
     description: townMetaDescription('Canby'),
     h1: 'Junk Removal in Canby, OR',
     lead:
-      'Canby is just north of us, on the 99E side of Clackamas County, between Molalla and Oregon City. Neighborhoods and acreage both.',
+      'Canby sits just north of Molalla, on the 99E side of Clackamas County. We haul from in-town neighborhoods and from the acreage roads outside the city. A fridge, a packed garage, or furniture after a move is a normal Canby call.',
     detail:
-      'We come up for garages that turned into storage, a washer or fridge, furniture after a move, brush, and estate or move-out cleanouts. Text a photo of the pile.',
-    hero: OWNER_UNLOADING,
+      'Canby jobs often mix household junk with a washer, a couch, or a mattress that will not fit in a car. Text a photo of the pile and the nearest cross street. You approve the price before we load.',
+    hero: jobHero(
+      'town-canby-load',
+      'Dump trailer on a gravel drive loaded with a refrigerator, mattress, and couch',
+      'center 46%',
+      1380,
+      2000,
+      [400, 640, 1000, 1200, 1380],
+    ),
+    faqs: [
+      {
+        question: 'Do you pick up appliances in Canby?',
+        answer: 'Yes. Refrigerators, washers, dryers, and similar household appliances are part of junk removal in Canby. Text a photo for a price.',
+      },
+      {
+        question: 'Can you clear a Canby garage or move-out?',
+        answer: 'Yes. Garage cleanouts and move-out loads are regular Canby work. You approve the price before we load.',
+      },
+      {
+        question: 'How far is Canby from Molalla?',
+        answer: 'Canby is just north of Molalla. Text a photo and your street, and we will send a price for that job.',
+      },
+    ],
   },
   {
     slug: 'junk-removal-oregon-city',
-    photoKey: 'lumber-pile',
+    photoKey: 'town-oregon-city-wood',
     city: 'Oregon City',
     pickerName: 'Oregon City',
     county: 'Clackamas County',
@@ -234,10 +297,31 @@ const CORE_TOWN_PAGES: TownPage[] = [
     description: townMetaDescription('Oregon City'),
     h1: 'Junk Removal in Oregon City, OR',
     lead:
-      'Oregon City is north of Molalla on OR-213, where the Willamette runs and the neighborhoods climb the hill above the river. Older streets near downtown, and houses farther out.',
+      'Oregon City is north of Molalla on OR-213, with older streets near the river and houses climbing the hill above it. Hill lots often collect lumber, brick, and remodel leftovers that are hard to haul in a pickup.',
     detail:
-      'Appliances, furniture, a packed garage, a full estate cleanout, plus yard debris and remodel leftovers on the hill lots. Text a photo and we\'ll get you a price.',
-    hero: LUMBER,
+      'We come up for appliances, furniture, packed garages, estate cleanouts, and yard debris. On the hill streets, access can be tight, so a photo of the pile and the driveway helps us price the job. You approve the price before we load.',
+    hero: jobHero(
+      'town-oregon-city-wood',
+      'Weathered lumber, broken brick, and a leaf blower on a gravel strip beside brush',
+      'center 40%',
+      768,
+      1024,
+      [400, 640, 768],
+    ),
+    faqs: [
+      {
+        question: 'Do you haul remodel leftovers in Oregon City?',
+        answer: 'Yes. Lumber, brick, and similar remodel leftovers can be hauled. Heavy debris such as concrete, dirt, and rock gets a custom quote by text.',
+      },
+      {
+        question: 'Can you work the hill streets above the river?',
+        answer: 'Yes. Text a photo of the pile and the driveway so we can see access. You approve the price before we load.',
+      },
+      {
+        question: 'Do you do estate cleanouts in Oregon City?',
+        answer: 'Yes. Furniture, appliances, and a full house or garage cleanout are part of junk removal in Oregon City.',
+      },
+    ],
   },
   {
     slug: 'junk-removal-gladstone',
@@ -277,7 +361,7 @@ const CORE_TOWN_PAGES: TownPage[] = [
   },
   {
     slug: 'junk-removal-silverton',
-    photoKey: 'wooded-lot',
+    photoKey: 'town-silverton-yard',
     city: 'Silverton',
     pickerName: 'Silverton',
     county: 'Marion County',
@@ -288,10 +372,31 @@ const CORE_TOWN_PAGES: TownPage[] = [
     description: townMetaDescription('Silverton'),
     h1: 'Junk Removal in Silverton, OR',
     lead:
-      'Silverton is south of Molalla on OR-213, about twenty minutes south of Molalla. Older downtown, and houses out toward the Oregon Garden side of town.',
+      'Silverton is south of Molalla on OR-213. Older downtown streets and houses toward the Oregon Garden side both fill up with leaves, yard debris, and garage overflow. We haul those loads, plus furniture and appliances.',
     detail:
-      'Garage cleanouts, furniture, appliances, yard debris, and estate cleanouts. From Mt. Angel over to Silverton is an easy loop for us. Text a photo and we\'ll price the job.',
-    hero: WOODED,
+      'A Silverton yard pile is often leaves, branches, and garden waste boxed in behind a fence. Text a photo of the pile and we will send a price. You approve it before we load.',
+    hero: jobHero(
+      'town-silverton-yard',
+      'Wooden yard box filled with leaves and garden debris in a fenced Silverton backyard',
+      'center 42%',
+      1204,
+      1599,
+      [400, 640, 1000, 1200, 1204],
+    ),
+    faqs: [
+      {
+        question: 'Do you haul yard debris in Silverton?',
+        answer: 'Yes. Leaves, branches, and garden debris are part of junk removal in Silverton. Text a photo for a price.',
+      },
+      {
+        question: 'Do you come to Silverton from Molalla?',
+        answer: 'Yes. Silverton is south of Molalla on OR-213. Text a photo and we will send a price for that job.',
+      },
+      {
+        question: 'Can you clear a Silverton garage or estate?',
+        answer: 'Yes. Garage cleanouts, furniture, appliances, and estate cleanouts are regular Silverton work. You approve the price before we load.',
+      },
+    ],
   },
   {
     slug: 'junk-removal-mt-angel',
@@ -313,7 +418,7 @@ const CORE_TOWN_PAGES: TownPage[] = [
   },
   {
     slug: 'junk-removal-woodburn',
-    photoKey: 'owner-and-customer',
+    photoKey: 'town-woodburn-appliances',
     city: 'Woodburn',
     pickerName: 'Woodburn',
     county: 'Marion County',
@@ -324,10 +429,31 @@ const CORE_TOWN_PAGES: TownPage[] = [
     description: townMetaDescription('Woodburn'),
     h1: 'Junk Removal in Woodburn, OR',
     lead:
-      'Woodburn is west of Molalla, where OR-211 meets I-5. About twenty minutes west of Molalla. Downtown, 99E, and the neighborhoods around the outlet shops.',
+      'Woodburn is west of Molalla, where OR-211 meets I-5. House garages, rental move-outs, and appliance swaps are common here, from downtown and 99E out to the neighborhoods around the outlet shops.',
     detail:
-      'House garages, rental move-outs, furniture and appliances by the driveway, and estate cleanouts when an older house turns over. Text a photo so we can see the pile.',
-    hero: OWNER_CUSTOMER,
+      'A Woodburn job is often a portable AC, a dehumidifier, or a garage that filled up between tenants. Text a photo so we can see the pile. You approve the price before we load.',
+    hero: jobHero(
+      'town-woodburn-appliances',
+      'Portable air conditioners and a dehumidifier staged in a garage for haul-away',
+      'center 40%',
+      1200,
+      1600,
+      [400, 640, 1000, 1200],
+    ),
+    faqs: [
+      {
+        question: 'Do you haul portable AC units in Woodburn?',
+        answer: 'Yes. Portable air conditioners, dehumidifiers, and other household appliances are part of junk removal in Woodburn. Text a photo for a price.',
+      },
+      {
+        question: 'Can you clear a Woodburn rental after a move-out?',
+        answer: 'Yes. Rental move-outs, furniture, and garage cleanouts are regular Woodburn work. You approve the price before we load.',
+      },
+      {
+        question: 'How do I get a Woodburn price?',
+        answer: 'Text a photo of what you need hauled and say you are in Woodburn. We will send a price for that job.',
+      },
+    ],
   },
   {
     slug: 'junk-removal-hubbard',
@@ -367,7 +493,7 @@ const CORE_TOWN_PAGES: TownPage[] = [
   },
   {
     slug: 'junk-removal-salem',
-    photoKey: 'owner-unloading',
+    photoKey: 'town-salem-headboard',
     city: 'Salem',
     pickerName: 'Salem',
     county: 'Marion County',
@@ -378,10 +504,31 @@ const CORE_TOWN_PAGES: TownPage[] = [
     description: townMetaDescription('Salem'),
     h1: 'Junk Removal in Salem, OR',
     lead:
-      'Salem is the state capital, southwest of Molalla in Marion County. Downtown streets, then neighborhoods spread out from there.',
+      'Salem is southwest of Molalla in Marion County. Apartment furniture, a mattress and headboard, a packed garage, or a whole-house cleanout are all Salem jobs. Neighborhoods spread out from downtown, so the cross street helps.',
     detail:
-      'One apartment of furniture or a whole house. We come down for furniture, appliances, garages, yard debris, and estate cleanouts. Text a photo and the cross street and we\'ll send a price.',
-    hero: OWNER_UNLOADING,
+      'We come down for furniture, appliances, garages, yard debris, and estate cleanouts. Text a photo and the nearest cross street. You approve the price before we load.',
+    hero: jobHero(
+      'town-salem-headboard',
+      'Gray upholstered headboard and a wrapped mattress leaning against a backyard fence',
+      'center 48%',
+      1131,
+      848,
+      [400, 640, 1000, 1131],
+    ),
+    faqs: [
+      {
+        question: 'Do you haul mattresses and furniture in Salem?',
+        answer: 'Yes. Mattresses, headboards, couches, and other furniture are part of junk removal in Salem. Text a photo for a price.',
+      },
+      {
+        question: 'Can you clear one Salem apartment or a whole house?',
+        answer: 'Yes. A single apartment load and a full estate cleanout are both Salem work. You approve the price before we load.',
+      },
+      {
+        question: 'What should I include with a Salem quote request?',
+        answer: 'Text a photo of the pile and the nearest cross street. We will send a price for that job.',
+      },
+    ],
   },
   {
     slug: 'junk-removal-keizer',
@@ -421,7 +568,7 @@ const CORE_TOWN_PAGES: TownPage[] = [
   },
   {
     slug: 'junk-removal-sandy',
-    photoKey: 'log-home-trailer',
+    photoKey: 'town-sandy-cleared',
     city: 'Sandy',
     pickerName: 'Sandy',
     county: 'Clackamas County',
@@ -432,14 +579,35 @@ const CORE_TOWN_PAGES: TownPage[] = [
     description: townMetaDescription('Sandy'),
     h1: 'Junk Removal in Sandy, OR',
     lead:
-      'Sandy is where OR-211 from Molalla meets US-26, at the start of the Mount Hood highway. We cover downtown and the streets off the highway.',
+      'Sandy is where OR-211 from Molalla meets US-26. Wooded lots off the highway often need brush, household junk, or an outbuilding cleared. We cover downtown and the streets off the highway.',
     detail:
-      'Furniture, appliances, garage cleanouts, and yard debris. Places between Estacada and Sandy along 211 are the same kind of work: brush, an outbuilding, household junk. Text a photo and we\'ll send a price.',
-    hero: LOG_HOME_TRAILER,
+      'After a Sandy haul, the goal is a clear drive or pad, with the junk gone. Text a photo of the pile and the access. You approve the price before we load.',
+    hero: jobHero(
+      'town-sandy-cleared',
+      'Cleared gravel pad in a wooded Sandy lot after junk and debris were hauled away',
+      'center 55%',
+      1500,
+      2000,
+      [400, 640, 1000, 1200, 1500],
+    ),
+    faqs: [
+      {
+        question: 'Do you haul from wooded lots in Sandy?',
+        answer: 'Yes. Furniture, appliances, garage cleanouts, yard debris, and junk on wooded lots are Sandy work. Text a photo of the pile and the access.',
+      },
+      {
+        question: 'Do you cover streets off US-26 in Sandy?',
+        answer: 'Yes. We cover downtown Sandy and the streets off the highway. Text a photo and we will send a price.',
+      },
+      {
+        question: 'Can you clear brush and household junk in the same Sandy trip?',
+        answer: 'Yes. Household junk and yard debris can go on the same job. You approve the price before we load.',
+      },
+    ],
   },
   {
     slug: 'junk-removal-wilsonville',
-    photoKey: 'wooded-lot',
+    photoKey: 'town-wilsonville-drive',
     city: 'Wilsonville',
     pickerName: 'Wilsonville',
     county: 'Clackamas County',
@@ -450,10 +618,31 @@ const CORE_TOWN_PAGES: TownPage[] = [
     description: townMetaDescription('Wilsonville'),
     h1: 'Junk Removal in Wilsonville, OR',
     lead:
-      'Wilsonville is north of Canby, where I-5 crosses the Willamette. Villebois is on the west side, older streets are closer to the river, and Wilsonville Road is the commercial strip. From Molalla we come up through Canby, about half an hour.',
+      'Wilsonville is north of Canby, where I-5 crosses the Willamette. Villebois, the older streets closer to the river, and the neighborhoods off Wilsonville Road all have driveways where a trailer can stage for a furniture or appliance haul.',
     detail:
-      'Apartment and house furniture, appliances, garage cleanouts, and move-outs. Text a photo with the nearest cross street and we\'ll send a price.',
-    hero: WOODED,
+      'Apartment and house furniture, appliances, garage cleanouts, and move-outs are regular Wilsonville work. Text a photo with the nearest cross street. You approve the price before we load.',
+    hero: jobHero(
+      'town-wilsonville-drive',
+      'Bare Acre Hauling truck and loaded dump trailer parked in a Wilsonville driveway, with a sidewalk sign out',
+      'center 46%',
+      1500,
+      2000,
+      [400, 640, 1000, 1200, 1500],
+    ),
+    faqs: [
+      {
+        question: 'Do you haul apartment furniture in Wilsonville?',
+        answer: 'Yes. Apartment and house furniture, appliances, and move-out loads are part of junk removal in Wilsonville. Text a photo for a price.',
+      },
+      {
+        question: 'Can the trailer stage in a Wilsonville driveway?',
+        answer: 'Often yes. Text a photo of the pile and the driveway so we can see access. You approve the price before we load.',
+      },
+      {
+        question: 'How do you get to Wilsonville from Molalla?',
+        answer: 'From Molalla we come up through Canby. Text a photo and the nearest cross street, and we will send a price.',
+      },
+    ],
   },
   {
     slug: 'junk-removal-west-linn',
@@ -529,7 +718,7 @@ const CORE_TOWN_PAGES: TownPage[] = [
   },
   {
     slug: 'junk-removal-newberg',
-    photoKey: 'lumber-pile',
+    photoKey: 'town-newberg-mattress',
     city: 'Newberg',
     pickerName: 'Newberg',
     county: 'Yamhill County',
@@ -540,14 +729,35 @@ const CORE_TOWN_PAGES: TownPage[] = [
     description: townMetaDescription('Newberg'),
     h1: 'Junk Removal in Newberg, OR',
     lead:
-      'Newberg is west of the Willamette in Yamhill County, on OR-99W. Downtown, and the streets up the hill toward George Fox. From Molalla we head west toward Woodburn and across, or up through Wilsonville.',
+      'Newberg is west of the Willamette in Yamhill County, on OR-99W. Downtown and the streets up the hill toward George Fox both turn over mattresses, furniture, and garage loads. From Molalla we head west toward Woodburn, or up through Wilsonville.',
     detail:
-      'Furniture, appliances, garage cleanouts, yard debris, and estate cleanouts. Text a photo and we\'ll send a price.',
-    hero: LUMBER,
+      'A Newberg pickup is often a mattress and a headboard set out by a fence, plus whatever else has to leave the house. Text a photo and we will send a price. You approve it before we load.',
+    hero: jobHero(
+      'town-newberg-mattress',
+      'Wrapped mattress and gray headboard set out by a wooden fence for haul-away',
+      'center 50%',
+      1500,
+      1125,
+      [400, 640, 1000, 1200, 1500],
+    ),
+    faqs: [
+      {
+        question: 'Do you haul mattresses in Newberg?',
+        answer: 'Yes. Mattresses, headboards, and other furniture are part of junk removal in Newberg. Text a photo for a price.',
+      },
+      {
+        question: 'Do you serve Newberg from Molalla?',
+        answer: 'Yes. Newberg is in the service area. Text a photo and we will send a price for that job.',
+      },
+      {
+        question: 'Can you clear a Newberg garage or estate?',
+        answer: 'Yes. Garage cleanouts, appliances, yard debris, and estate cleanouts are Newberg work. You approve the price before we load.',
+      },
+    ],
   },
   {
     slug: 'junk-removal-tigard',
-    photoKey: 'truck-and-trailer',
+    photoKey: 'town-tigard-truck',
     city: 'Tigard',
     pickerName: 'Tigard',
     county: 'Washington County',
@@ -558,10 +768,31 @@ const CORE_TOWN_PAGES: TownPage[] = [
     description: townMetaDescription('Tigard'),
     h1: 'Junk Removal in Tigard, OR',
     lead:
-      'Tigard is west of Tualatin, on the Washington County side of the Willamette. From Molalla we come up through Wilsonville and Tualatin.',
+      'Tigard is west of Tualatin, on the Washington County side of the Willamette. Neighborhood streets here often have a couch, a garage cleanout, or yard debris waiting at the curb or in the driveway. From Molalla we come up through Wilsonville and Tualatin.',
     detail:
-      'Furniture, appliances, garage cleanouts, and yard debris. Text a photo and we\'ll send a price.',
-    hero: TRUCK,
+      'Furniture, appliances, garage cleanouts, and yard debris are regular Tigard work. Text a photo and the nearest cross street. You approve the price before we load.',
+    hero: jobHero(
+      'town-tigard-truck',
+      'Tarped Bare Acre Hauling dump trailer parked on a Tigard neighborhood street',
+      'center 48%',
+      1500,
+      2000,
+      [400, 640, 1000, 1200, 1500],
+    ),
+    faqs: [
+      {
+        question: 'Do you haul junk in Tigard?',
+        answer: 'Yes. Furniture, appliances, garage cleanouts, and yard debris are part of junk removal in Tigard. Text a photo for a price.',
+      },
+      {
+        question: 'How do you get to Tigard from Molalla?',
+        answer: 'From Molalla we come up through Wilsonville and Tualatin. Text a photo and we will send a price for that job.',
+      },
+      {
+        question: 'Can you pick up from a Tigard driveway or curb?',
+        answer: 'Yes. Text a photo of the pile and where it sits. You approve the price before we load.',
+      },
+    ],
   },
 ];
 
@@ -572,7 +803,7 @@ export const TOWN_PAGES: TownPage[] = [...CORE_TOWN_PAGES, ...EXTRA_TOWN_PAGES].
 });
 
 export function townPath(slug: string) {
-  return `/${slug}`;
+  return `/${slug}/`;
 }
 
 export function townBySlug(slug: string) {

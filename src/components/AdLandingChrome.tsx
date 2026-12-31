@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { MessageSquare, Phone, Youtube } from 'lucide-react';
 import { GoogleRatingBadge } from './GoogleRatingBadge';
+import { ReviewQuotes } from './ReviewQuotes';
 import { Logo } from './Logo';
 import { QuoteActions } from './QuoteActions';
 import { LocalBusinessSchema } from './LocalBusinessSchema';
@@ -9,7 +10,7 @@ import {
   AD_HOURS_CLOSES,
   AD_HOURS_LINE,
   DISCOUNT_NOTE,
-  GOOGLE_REVIEW_URL,
+  GOOGLE_PROFILE_URL,
   PHONE_DISPLAY,
   PHONE_SMS_HREF,
   PHONE_TEL_HREF,
@@ -64,7 +65,7 @@ function DiscountLine({ tone }: { tone: 'on-dark' | 'on-light' }) {
 export function GoogleReviewsLink({ tone }: { tone: 'on-dark' | 'on-light' }) {
   return (
     <a
-      href={GOOGLE_REVIEW_URL}
+      href={GOOGLE_PROFILE_URL}
       target="_blank"
       rel="noopener noreferrer"
       className={`inline-flex min-h-11 items-center justify-center text-center text-sm font-bold underline underline-offset-4 ${
@@ -81,7 +82,7 @@ function RequestFormLink({ tone }: { tone: 'on-dark' | 'on-light' }) {
     tone === 'on-dark' ? 'text-slate-200 hover:text-white' : 'text-slate-600 hover:text-slate-900';
   return (
     <Link
-      to="/booking"
+      to="/booking/"
       className={`inline-flex min-h-11 items-center justify-center text-center text-sm font-medium underline underline-offset-2 ${tertiary}`}
     >
       Prefer a form? Request a quote
@@ -126,11 +127,23 @@ export function HeroCallText() {
   );
 }
 
-export function CustomerReviews({ children }: { children?: ReactNode }) {
+export function CustomerReviews({
+  children,
+  reviewIds,
+}: {
+  children?: ReactNode;
+  reviewIds?: readonly string[];
+}) {
   return (
     <section className="bg-cream px-4 py-8" aria-label="Google reviews">
       <div className="mx-auto flex max-w-3xl flex-col items-center gap-4">
-        <GoogleReviewsLink tone="on-light" />
+        {reviewIds ? (
+          <div className="w-full">
+            <ReviewQuotes ids={reviewIds} heading="What customers said" compact />
+          </div>
+        ) : (
+          <GoogleReviewsLink tone="on-light" />
+        )}
         {children}
       </div>
     </section>
@@ -244,11 +257,11 @@ function AdLandingFooter() {
         </a>
       </p>
       <p className="mt-4">
-        <a href="/privacypolicy" className="underline underline-offset-2 hover:text-white">
+        <a href="/privacypolicy/" className="underline underline-offset-2 hover:text-white">
           Privacy Policy
         </a>
         <span className="mx-2 text-slate-500">|</span>
-        <a href="/termsandconditions" className="underline underline-offset-2 hover:text-white">
+        <a href="/termsandconditions/" className="underline underline-offset-2 hover:text-white">
           Terms & Conditions
         </a>
       </p>

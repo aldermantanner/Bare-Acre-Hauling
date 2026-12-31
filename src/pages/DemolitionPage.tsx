@@ -16,7 +16,7 @@ const JOBS = [
     id: 'carpet-removal',
     title: 'Carpet removal',
     text: 'Carpet, pad, and tack strip. Rooms, whole houses, rentals, and remodels. This has its own page.',
-    href: '/carpet-removal',
+    href: '/carpet-removal/',
   },
   {
     id: 'shed-removal',
@@ -32,14 +32,14 @@ const JOBS = [
     id: 'interior-demolition',
     title: 'Interior demolition',
     text: 'Kitchen and bath cabinets, drywall, and flooring. We load it and haul it out. Carpet, pad, and tack strip are on the carpet removal page.',
-    href: '/carpet-removal',
+    href: '/carpet-removal/',
     linkLabel: 'Carpet removal',
   },
   {
     id: 'hot-tub-removal',
     title: 'Hot tub tear-down and removal',
     text: 'We break the tub down and haul it. This has its own page if that is the whole job.',
-    href: '/hot-tub-removal',
+    href: '/hot-tub-removal/',
   },
 ];
 
@@ -117,7 +117,7 @@ export function DemolitionPage() {
                 <QuoteActions tone="on-dark" appearance="premium" showRequestForm={false} />
               </div>
               <p className="mt-4">
-                <Link to="/booking" className="font-semibold text-cream underline underline-offset-4">
+                <Link to="/booking/" className="font-semibold text-cream underline underline-offset-4">
                   Or send a request on this site
                 </Link>
               </p>
@@ -184,13 +184,13 @@ export function DemolitionPage() {
                 Junk loads have posted trailer prices. Tear-downs do not. Text photos of the project. If it is too big to price from pictures, we come out and quote it on site. {HEAVY_MATERIAL_NOTE}
               </p>
               <p className="mt-3 text-[#3c3832]">
-                Shed removal in <Link to="/junk-removal-canby" className="font-semibold text-ember-deep">Canby</Link> and deck removal in <Link to="/junk-removal-oregon-city" className="font-semibold text-ember-deep">Oregon City</Link> work the same way as a job in <Link to="/junk-removal-molalla" className="font-semibold text-ember-deep">Molalla</Link>.
+                Shed removal in <Link to="/junk-removal-canby/" className="font-semibold text-ember-deep">Canby</Link> and deck removal in <Link to="/junk-removal-oregon-city/" className="font-semibold text-ember-deep">Oregon City</Link> work the same way as a job in <Link to="/junk-removal-molalla/" className="font-semibold text-ember-deep">Molalla</Link>.
               </p>
               <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-                <Link to="/carpet-removal" className="font-semibold text-forest underline underline-offset-4">Carpet removal</Link>
-                <Link to="/hot-tub-removal" className="font-semibold text-forest underline underline-offset-4">Hot tub removal</Link>
-                <Link to="/cleanouts" className="font-semibold text-forest underline underline-offset-4">Garage and estate cleanouts</Link>
-                <Link to="/pricing" className="font-semibold text-forest underline underline-offset-4">Junk load pricing</Link>
+                <Link to="/carpet-removal/" className="font-semibold text-forest underline underline-offset-4">Carpet removal</Link>
+                <Link to="/hot-tub-removal/" className="font-semibold text-forest underline underline-offset-4">Hot tub removal</Link>
+                <Link to="/cleanouts/" className="font-semibold text-forest underline underline-offset-4">Garage and estate cleanouts</Link>
+                <Link to="/pricing/" className="font-semibold text-forest underline underline-offset-4">Junk load pricing</Link>
               </p>
             </div>
             <figure>
@@ -213,7 +213,7 @@ export function DemolitionPage() {
             <p className="mt-3 max-w-xl text-[#3c3832]">Based in Molalla. Text photos and the town.</p>
             <TownLinks />
             <p className="mt-4">
-              <Link to="/service-areas" className="font-semibold text-forest underline underline-offset-4">
+              <Link to="/service-areas/" className="font-semibold text-forest underline underline-offset-4">
                 All service areas
               </Link>
             </p>

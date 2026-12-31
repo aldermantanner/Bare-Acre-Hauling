@@ -4,7 +4,9 @@ import { AdLandingActions, AdLandingShell, CustomerReviews } from '../components
 import { BeforeAfterSlider } from '../components/home/BeforeAfterSlider';
 import { Photo } from '../components/Photo';
 import { AFTER_REAL, BEFORE_REAL, CREW_LOADING, OWNER_TANNER, SIDE_YARD_BEFORE, TRUCK_SIGN } from '../data/jobPhotos';
+import { AD_LANDING_REVIEW_IDS } from '../data/testimonials';
 import { AD_HOURS_LINE, AFTER_HOURS_NOTE, ESTIMATE_APPROVAL_NOTE, PHONE_DISPLAY } from '../lib/contact';
+import { ReviewQuotes } from '../components/ReviewQuotes';
 
 const HAUL_ITEMS = [
   'Furniture',
@@ -94,6 +96,12 @@ export function AdLandingPage() {
             <div className="mt-5">
               <AdLandingActions tone="on-dark" hero showReviews showRequestForm />
             </div>
+            <ReviewQuotes
+              ids={AD_LANDING_REVIEW_IDS}
+              tone="on-dark"
+              heading="Google reviews"
+              compact
+            />
             <p className="mt-3 text-sm text-[#E7E1D4]">Veteran-owned and based in Molalla. We haul appliances, mattresses, and couches.</p>
           </div>
         </div>
@@ -155,7 +163,7 @@ export function AdLandingPage() {
         <p className="mx-auto mt-2 max-w-3xl text-center text-sm text-[#5C564C]">{AFTER_HOURS_NOTE}</p>
       </section>
 
-      <CustomerReviews>
+      <CustomerReviews reviewIds={AD_LANDING_REVIEW_IDS}>
         <AdLandingActions tone="on-light" />
       </CustomerReviews>
 
@@ -221,9 +229,9 @@ export function AdLandingPage() {
           </ul>
           <p className="mt-4 text-sm text-[#3c3832]">
             Hot tub and other tear-downs are priced from photos or an onsite quote.{' '}
-            <Link to="/demolition" className="font-semibold text-ember-deep">Light demolition</Link>
+            <Link to="/demolition/" className="font-semibold text-ember-deep">Light demolition</Link>
             {' · '}
-            <Link to="/hot-tub-removal" className="font-semibold text-ember-deep">Hot tub removal</Link>
+            <Link to="/hot-tub-removal/" className="font-semibold text-ember-deep">Hot tub removal</Link>
           </p>
 
           <h2 id="area-heading" className="mt-12 text-4xl text-forest">Service area</h2>

@@ -222,7 +222,7 @@ export function BookingForm() {
                 for a fast, accurate quote. Or fill out the form below for an estimate.
               </p>
               <Link
-                to="/pricing"
+                to="/pricing/"
                 onClick={() => window.scrollTo(0, 0)}
                 className="text-blue-600 font-semibold hover:underline text-sm"
               >

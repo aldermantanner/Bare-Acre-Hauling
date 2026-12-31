@@ -5,6 +5,9 @@ import { SEOHead } from '../components/SEOHead';
 import { ServiceSchema } from '../components/ServiceSchema';
 import { BreadcrumbSchema } from '../components/BreadcrumbSchema';
 import { Photo } from '../components/Photo';
+import { ReviewQuotes } from '../components/ReviewQuotes';
+import { ReviewSchema } from '../components/ReviewSchema';
+import { HOME_REVIEW_IDS } from '../data/testimonials';
 import { BeforeAfterSlider } from '../components/home/BeforeAfterSlider';
 import { Hero } from '../components/home/Hero';
 import { HowItWorks } from '../components/home/HowItWorks';
@@ -52,9 +55,11 @@ export function HomePage() {
       />
       <ServiceSchema />
       <BreadcrumbSchema />
+      <ReviewSchema />
 
       <Hero />
       <HowItWorks />
+      <ReviewQuotes ids={HOME_REVIEW_IDS} heading="What customers said on Google" />
 
       <section id="demolition" className="bg-forest px-4 py-16 text-cream sm:px-6 lg:py-24">
         <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
@@ -70,16 +75,16 @@ export function HomePage() {
               ))}
             </ul>
             <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
-              <Link to="/demolition" className="inline-flex min-h-11 items-center font-bold text-cream underline decoration-cream/40 underline-offset-4">
+              <Link to="/demolition/" className="inline-flex min-h-11 items-center font-bold text-cream underline decoration-cream/40 underline-offset-4">
                 See light demolition
               </Link>
-              <Link to="/carpet-removal" className="inline-flex min-h-11 items-center font-semibold text-[#E7E1D4] underline underline-offset-4">
+              <Link to="/carpet-removal/" className="inline-flex min-h-11 items-center font-semibold text-[#E7E1D4] underline underline-offset-4">
                 Carpet removal
               </Link>
-              <Link to="/hot-tub-removal" className="inline-flex min-h-11 items-center font-semibold text-[#E7E1D4] underline underline-offset-4">
+              <Link to="/hot-tub-removal/" className="inline-flex min-h-11 items-center font-semibold text-[#E7E1D4] underline underline-offset-4">
                 Hot tub removal
               </Link>
-              <Link to="/cleanouts" className="inline-flex min-h-11 items-center font-semibold text-[#E7E1D4] underline underline-offset-4">
+              <Link to="/cleanouts/" className="inline-flex min-h-11 items-center font-semibold text-[#E7E1D4] underline underline-offset-4">
                 Garage and estate cleanouts
               </Link>
             </p>
@@ -112,7 +117,10 @@ export function HomePage() {
               Tanner Alderman owns Bare Acre Hauling in Molalla. He served in the U.S. military from 2015 to 2021. You text him. He prices the load. You approve it before anything is loaded.
             </p>
             <p className="mt-4 max-w-xl text-base font-semibold text-ink">{DISCOUNT_NOTE}</p>
-            <p className="mt-4">
+            <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+              <Link to="/about/" className="inline-flex min-h-11 items-center font-semibold text-ember-deep underline decoration-ember/40 underline-offset-4">
+                About Tanner
+              </Link>
               <a
                 href={GOOGLE_REVIEW_URL}
                 target="_blank"
@@ -217,7 +225,7 @@ export function HomePage() {
             ))}
           </div>
           <p className="mt-6">
-            <Link to="/cleanouts" className="font-semibold text-ember-deep underline decoration-ember/40 underline-offset-4">
+            <Link to="/cleanouts/" className="font-semibold text-ember-deep underline decoration-ember/40 underline-offset-4">
               Garage and estate cleanouts
             </Link>
           </p>
@@ -235,7 +243,7 @@ export function HomePage() {
               We haul {HAULS.slice(0, -1).join(', ').toLowerCase()}, and {HAULS[HAULS.length - 1].toLowerCase()}. If it isn’t hazardous, ask. Tear-downs are priced from photos or an onsite quote, not from the table below.
             </p>
             <p className="mt-4">
-              <Link to="/pricing" className="font-semibold text-ember-deep underline decoration-ember/40 underline-offset-4">
+              <Link to="/pricing/" className="font-semibold text-ember-deep underline decoration-ember/40 underline-offset-4">
                 See junk removal pricing
               </Link>
             </p>
@@ -280,7 +288,7 @@ export function HomePage() {
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="text-5xl text-forest">Around Molalla</h2>
-            <Link to="/service-areas" className="font-semibold text-ember-deep underline decoration-ember/40 underline-offset-4">
+            <Link to="/service-areas/" className="font-semibold text-ember-deep underline decoration-ember/40 underline-offset-4">
               All service areas
             </Link>
           </div>
@@ -333,7 +341,7 @@ export function HomePage() {
                 Text a photo for a price
               </a>
               <Link
-                to="/booking"
+                to="/booking/"
                 className="inline-flex min-h-11 items-center text-sm font-semibold text-cream underline decoration-cream/50 underline-offset-4"
               >
                 Prefer a form? Request a quote

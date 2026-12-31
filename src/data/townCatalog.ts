@@ -2,7 +2,7 @@ import type { TownHero, TownPage } from './towns';
 
 const HEROES: Record<string, TownHero> = {
   'yard-debris': { webp: '/towns/yard-debris.webp', jpg: '/towns/yard-debris.jpg', width: 1000, height: 1333, alt: 'Dump trailer loaded with yard debris, branches, and an old lawn mower', objectPosition: 'center 68%' },
-  'owner-unloading': { webp: '/towns/owner-unloading.webp', jpg: '/towns/owner-unloading.jpg', width: 901, height: 1600, alt: 'Bare Acre Hauling owner in a green shirt unloading junk from the trailer at a transfer station', objectPosition: '68% 24%' },
+  'owner-unloading': { webp: '/towns/owner-unloading.webp', jpg: '/towns/owner-unloading.jpg', width: 901, height: 1600, alt: 'Bare Acre Hauling owner in a green shirt unloading junk from the dump trailer', objectPosition: '68% 24%' },
   'log-home-trailer': { webp: '/towns/log-home-trailer.webp', jpg: '/towns/log-home-trailer.jpg', width: 920, height: 1227, alt: 'Dump trailer and wheelbarrow parked in front of a log home during a cleanup', objectPosition: 'center 38%' },
   'lumber-pile': { webp: '/towns/lumber-pile.webp', jpg: '/towns/lumber-pile.jpg', width: 780, height: 1040, alt: 'Cut logs, lumber, and wood rounds piled on a wooded lot before haul-away', objectPosition: 'center 30%' },
   'unloading-wood': { webp: '/towns/unloading-wood.webp', jpg: '/towns/unloading-wood.jpg', width: 1000, height: 1333, alt: 'White truck dumping a trailer load of lumber and logs beside a rural road', objectPosition: 'center 42%' },

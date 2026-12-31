@@ -1,10 +1,10 @@
-import { GOOGLE_REVIEW_URL } from './contact';
+import { GOOGLE_PROFILE_URL } from './contact';
 
 /**
  * Google Business Profile numbers for the rating badge.
  * The badge renders only when rating and count are both set.
- * Set either one to null to hide it. Do not add review quotes.
- * reviewUrl may stay filled while the badge is hidden.
+ * Set either one to null to hide it.
+ * reviewUrl is the listing, so a tap opens the reviews instead of the write-a-review form.
  */
 export const GOOGLE_RATING: {
   rating: number | null;
@@ -13,7 +13,7 @@ export const GOOGLE_RATING: {
 } = {
   rating: 4.9,
   count: 18,
-  reviewUrl: GOOGLE_REVIEW_URL,
+  reviewUrl: GOOGLE_PROFILE_URL,
 };
 
 export function isGoogleRatingVisible(

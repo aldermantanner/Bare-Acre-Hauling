@@ -121,7 +121,7 @@ export function YardDebrisPage() {
             ))}
           </ul>
           <p className="mt-4 text-sm text-[#3c3832]">
-            Need a shed, deck, or fence taken down? That is <Link to="/demolition" className="font-semibold text-ember-deep">light demolition</Link>, priced from photos or an onsite quote.
+            Need a shed, deck, or fence taken down? That is <Link to="/demolition/" className="font-semibold text-ember-deep">light demolition</Link>, priced from photos or an onsite quote.
           </p>
           <div className="mt-6">
             <AdLandingActions tone="on-light" />

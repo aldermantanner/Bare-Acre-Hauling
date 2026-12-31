@@ -143,12 +143,12 @@ export function Hero() {
                 Text a photo for a price
               </a>
               <Link
-                to="/booking"
+                to="/booking/"
                 className="inline-flex min-h-11 items-center text-sm font-semibold text-cream underline decoration-cream/50 underline-offset-4"
               >
                 Prefer a form? Request a quote
               </Link>
-              <Link to="/pricing" className="inline-flex min-h-11 items-center text-base font-semibold text-cream underline decoration-cream/50 underline-offset-4">
+              <Link to="/pricing/" className="inline-flex min-h-11 items-center text-base font-semibold text-cream underline decoration-cream/50 underline-offset-4">
                 See pricing
               </Link>
             </div>

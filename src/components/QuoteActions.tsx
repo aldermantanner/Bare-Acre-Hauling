@@ -91,7 +91,7 @@ export function QuoteActions({
 
   const requestForm = showRequestForm ? (
     <Link
-      to="/booking"
+      to="/booking/"
       className={`inline-flex min-h-11 items-center justify-center text-center text-sm font-medium underline underline-offset-2 ${tertiary}`}
     >
       Prefer a form? Request a quote

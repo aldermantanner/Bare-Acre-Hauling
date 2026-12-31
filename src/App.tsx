@@ -55,6 +55,8 @@ const ApplianceRemovalPage = lazy(() => import('./pages/ApplianceRemovalPage').t
 const MattressRemovalPage = lazy(() => import('./pages/MattressRemovalPage').then(m => ({ default: m.MattressRemovalPage })));
 const PricingPage = lazy(() => import('./pages/PricingPage').then(m => ({ default: m.PricingPage })));
 const FaqPage = lazy(() => import('./pages/FaqPage').then(m => ({ default: m.FaqPage })));
+const AboutPage = lazy(() => import('./pages/AboutPage').then(m => ({ default: m.AboutPage })));
+const ReviewsPage = lazy(() => import('./pages/ReviewsPage').then(m => ({ default: m.ReviewsPage })));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage').then(m => ({ default: m.PrivacyPolicyPage })));
 const TermsAndConditionsPage = lazy(() => import('./pages/TermsAndConditionsPage').then(m => ({ default: m.TermsAndConditionsPage })));
 
@@ -114,6 +116,8 @@ function App() {
               <Route path="/booking" element={<Layout><BookingPage /></Layout>} />
               <Route path="/pricing" element={<Layout><PricingPage /></Layout>} />
               <Route path="/faq" element={<Layout><FaqPage /></Layout>} />
+              <Route path="/about" element={<Layout><AboutPage /></Layout>} />
+              <Route path="/reviews" element={<Layout><ReviewsPage /></Layout>} />
               <Route path="/service-areas" element={<Layout><ServiceAreasPage /></Layout>} />
               {TOWN_PAGES.map((town) => (
                 <Route
@@ -122,7 +126,7 @@ function App() {
                   element={<Layout><TownServicePage town={town} /></Layout>}
                 />
               ))}
-              <Route path="/junk-removal-pricing" element={<Navigate to="/pricing" replace />} />
+              <Route path="/junk-removal-pricing" element={<Navigate to="/pricing/" replace />} />
               <Route path="/mybookings" element={<Layout><CustomerPortalPage /></Layout>} />
               <Route path="/admin" element={<Layout><AdminPage /></Layout>} />
               <Route path="/privacypolicy" element={<Layout><PrivacyPolicyPage /></Layout>} />

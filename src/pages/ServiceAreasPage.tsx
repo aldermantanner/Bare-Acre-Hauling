@@ -52,13 +52,13 @@ export function ServiceAreasPage() {
         })}
         <HoursNote />
         <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
-          <Link to="/pricing" className="font-semibold text-ember-deep underline decoration-ember/40 underline-offset-4">
+          <Link to="/pricing/" className="font-semibold text-ember-deep underline decoration-ember/40 underline-offset-4">
             See junk removal pricing
           </Link>
-          <Link to="/demolition" className="font-semibold text-ember-deep underline decoration-ember/40 underline-offset-4">
+          <Link to="/demolition/" className="font-semibold text-ember-deep underline decoration-ember/40 underline-offset-4">
             Light demolition
           </Link>
-          <Link to="/cleanouts" className="font-semibold text-ember-deep underline decoration-ember/40 underline-offset-4">
+          <Link to="/cleanouts/" className="font-semibold text-ember-deep underline decoration-ember/40 underline-offset-4">
             Cleanouts
           </Link>
         </p>

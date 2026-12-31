@@ -61,7 +61,7 @@ export function BookingPage() {
             </ol>
             <p className="mt-4 text-sm text-[#3c3832]">{ONSITE_QUOTE_NOTE}</p>
             <p className="mt-4 text-sm text-[#3c3832]">
-              Junk and cleanout loads use the <Link to="/pricing" className="font-semibold text-ember-deep">trailer prices</Link>, from ${SINGLE_ITEM_FROM}. <Link to="/demolition" className="font-semibold text-ember-deep">Light demolition</Link> and <Link to="/hot-tub-removal" className="font-semibold text-ember-deep">hot tub</Link> tear-downs are priced from photos or an onsite quote.
+              Junk and cleanout loads use the <Link to="/pricing/" className="font-semibold text-ember-deep">trailer prices</Link>, from ${SINGLE_ITEM_FROM}. <Link to="/demolition/" className="font-semibold text-ember-deep">Light demolition</Link> and <Link to="/hot-tub-removal/" className="font-semibold text-ember-deep">hot tub</Link> tear-downs are priced from photos or an onsite quote.
             </p>
           </div>
           <QuoteRequestForm />

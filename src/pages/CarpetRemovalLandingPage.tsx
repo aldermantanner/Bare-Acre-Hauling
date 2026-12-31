@@ -2,6 +2,8 @@ import { SEOHead } from '../components/SEOHead';
 import { AdLandingActions, AdLandingShell, CustomerReviews } from '../components/AdLandingChrome';
 import { Photo } from '../components/Photo';
 import { OWNER_TANNER } from '../data/jobPhotos';
+import { ReviewQuotes } from '../components/ReviewQuotes';
+import { CARPET_LANDING_REVIEW_IDS } from '../data/testimonials';
 import { AD_HOURS_LINE, AFTER_HOURS_NOTE, ESTIMATE_APPROVAL_NOTE, PHONE_DISPLAY } from '../lib/contact';
 
 const CARPET_PHOTO = {
@@ -89,6 +91,12 @@ export function CarpetRemovalLandingPage() {
             <div className="mt-5">
               <AdLandingActions tone="on-dark" hero showReviews showRequestForm />
             </div>
+            <ReviewQuotes
+              ids={CARPET_LANDING_REVIEW_IDS}
+              tone="on-dark"
+              heading="Google reviews"
+              compact
+            />
             <p className="mt-3 text-sm text-[#E7E1D4]">
               Veteran-owned and based in Molalla. Rooms, stairs, basements, rental turnovers, and pre-listing cleanouts.
             </p>
@@ -136,7 +144,7 @@ export function CarpetRemovalLandingPage() {
         <p className="mx-auto mt-2 max-w-3xl text-center text-sm text-[#5C564C]">{AFTER_HOURS_NOTE}</p>
       </section>
 
-      <CustomerReviews>
+      <CustomerReviews reviewIds={CARPET_LANDING_REVIEW_IDS}>
         <AdLandingActions tone="on-light" />
       </CustomerReviews>
 

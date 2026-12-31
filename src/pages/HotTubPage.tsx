@@ -77,14 +77,14 @@ export function HotTubPage() {
               </p>
               <p className="mt-3 font-semibold text-cream">You approve the price before we start.</p>
               <p className="mt-3 text-[#E7E1D4]">
-                Hot tub tear-down is part of our <Link to="/demolition" className="font-semibold text-cream underline underline-offset-4">light demolition</Link> work.
+                Hot tub tear-down is part of our <Link to="/demolition/" className="font-semibold text-cream underline underline-offset-4">light demolition</Link> work.
               </p>
               <GoogleRatingBadge tone="on-dark" className="mt-3" />
               <div className="mt-6">
                 <QuoteActions tone="on-dark" appearance="premium" showRequestForm={false} />
               </div>
               <p className="mt-4">
-                <Link to="/booking" className="font-semibold text-cream underline underline-offset-4">
+                <Link to="/booking/" className="font-semibold text-cream underline underline-offset-4">
                   Or send a request on this site
                 </Link>
               </p>
@@ -108,7 +108,7 @@ export function HotTubPage() {
             </ol>
             <p className="mt-4 text-sm font-semibold text-ink">{DISCOUNT_NOTE}</p>
             <p className="mt-3 text-[#3c3832]">
-              We do not publish a hot tub price. Text photos, or ask for an onsite quote. Junk loads that are not a tear-down use the <Link to="/pricing" className="font-semibold text-ember-deep">trailer prices</Link>.
+              We do not publish a hot tub price. Text photos, or ask for an onsite quote. Junk loads that are not a tear-down use the <Link to="/pricing/" className="font-semibold text-ember-deep">trailer prices</Link>.
             </p>
           </div>
         </section>
@@ -117,7 +117,7 @@ export function HotTubPage() {
           <div className="mx-auto max-w-6xl">
             <h2 id="tub-towns-heading" className="text-5xl text-forest">Where we haul tubs</h2>
             <p className="mt-3 max-w-xl text-[#3c3832]">
-              Molalla, <Link to="/junk-removal-canby" className="font-semibold text-ember-deep">Canby</Link>, <Link to="/junk-removal-oregon-city" className="font-semibold text-ember-deep">Oregon City</Link>, and the rest of the towns below.
+              Molalla, <Link to="/junk-removal-canby/" className="font-semibold text-ember-deep">Canby</Link>, <Link to="/junk-removal-oregon-city/" className="font-semibold text-ember-deep">Oregon City</Link>, and the rest of the towns below.
             </p>
             <TownLinks />
           </div>

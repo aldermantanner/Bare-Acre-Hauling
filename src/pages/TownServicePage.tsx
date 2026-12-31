@@ -49,6 +49,10 @@ function townFaqs(city: string) {
   ];
 }
 
+function faqsFor(town: TownPage) {
+  return town.faqs ?? townFaqs(town.city);
+}
+
 function useTownSchema(town: TownPage) {
   useEffect(() => {
     const id = 'town-service-schema';
@@ -109,7 +113,7 @@ function useTownSchema(town: TownPage) {
     const faqSchema = {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: townFaqs(town.city).map((item) => ({
+      mainEntity: faqsFor(town).map((item) => ({
         '@type': 'Question',
         name: item.question,
         acceptedAnswer: { '@type': 'Answer', text: item.answer },
@@ -149,6 +153,10 @@ export function TownServicePage({ town }: { town: TownPage }) {
               <Photo
                 webp={town.hero.webp}
                 jpg={town.hero.jpg}
+                avif={town.hero.avif}
+                webpSrcSet={town.hero.webpSrcSet}
+                jpgSrcSet={town.hero.jpgSrcSet}
+                avifSrcSet={town.hero.avifSrcSet}
                 sizes="(min-width: 1024px) 55vw, 100vw"
                 alt={town.hero.alt}
                 width={town.hero.width}
@@ -170,7 +178,7 @@ export function TownServicePage({ town }: { town: TownPage }) {
               </div>
               <p className="mt-4 text-base leading-relaxed text-[#E7E1D4]">{town.lead}</p>
               <p className="mt-2">
-                <Link to="/pricing" className="inline-flex min-h-11 items-center text-sm font-semibold text-cream underline underline-offset-4">
+                <Link to="/pricing/" className="inline-flex min-h-11 items-center text-sm font-semibold text-cream underline underline-offset-4">
                   See junk removal pricing
                 </Link>
               </p>
@@ -200,31 +208,13 @@ export function TownServicePage({ town }: { town: TownPage }) {
               Sheds, decks, fences, interior tear-outs, playsets, gazebos, and hot tubs. Text photos. You approve the price before we start. Tear-downs are priced from photos or an onsite quote, not from the junk trailer tiers.
             </p>
             <p className="mt-3">
-              <Link to="/demolition" className="font-semibold text-ember-deep underline underline-offset-4">
+              <Link to="/demolition/" className="font-semibold text-ember-deep underline underline-offset-4">
                 Light demolition
               </Link>
             </p>
-            <figure className="mt-8">
-              <Photo
-                webp="/work/yard-cleanup-before-1200.webp"
-                jpg="/work/yard-cleanup-before-1200.jpg"
-                avif="/work/yard-cleanup-before-1200.avif"
-                webpSrcSet="/work/yard-cleanup-before-600.webp 600w, /work/yard-cleanup-before-1200.webp 1200w"
-                avifSrcSet="/work/yard-cleanup-before-600.avif 600w, /work/yard-cleanup-before-1200.avif 1200w"
-                jpgSrcSet="/work/yard-cleanup-before-600.jpg 600w, /work/yard-cleanup-before-1200.jpg 1200w"
-                sizes="(min-width: 768px) 28rem, 100vw"
-                alt="Pile of yard debris and scrap wood in front of a white truck and dump trailer"
-                width={1200}
-                height={1600}
-                pictureClassName="block w-full max-w-md"
-                className="aspect-[3/4] w-full object-cover"
-                loading="lazy"
-              />
-              <figcaption className="mt-2 text-sm text-[#5C564C]">Yard debris and scrap wood</figcaption>
-            </figure>
             <h2 className="mt-10 text-3xl text-forest">Questions about {town.city}</h2>
             <div className="mt-4 border-t border-forest/15">
-              {townFaqs(town.city).map((item) => (
+              {faqsFor(town).map((item) => (
                 <details key={item.question} className="border-b border-forest/15 py-3">
                   <summary className="cursor-pointer text-lg font-semibold text-ink">{item.question}</summary>
                   <p className="mt-2 text-[#3c3832]">{item.answer}</p>
@@ -262,7 +252,7 @@ export function TownServicePage({ town }: { town: TownPage }) {
               </p>
             )}
             <p className="mt-4">
-              <Link to="/service-areas" className="font-semibold text-forest underline underline-offset-4">
+              <Link to="/service-areas/" className="font-semibold text-forest underline underline-offset-4">
                 All towns we cover
               </Link>
             </p>

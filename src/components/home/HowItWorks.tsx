@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Photo } from '../Photo';
 import { useScrub } from '../premium/useScrub';
-import { CREW_LOADING_PORTRAIT, DRIVEWAY_AFTER, DRIVEWAY_BEFORE, OWNER_TANNER } from '../../data/jobPhotos';
+import { CREW_LOADING_PORTRAIT, DRIVEWAY_AFTER, DRIVEWAY_BEFORE, ON_THE_WAY_TRUCK, OWNER_TANNER } from '../../data/jobPhotos';
 import { ONSITE_QUOTE_NOTE } from '../../lib/contact';
 
 const STEPS = [
@@ -19,6 +19,11 @@ const STEPS = [
     title: 'You approve the price before we load anything',
     text: 'If the price isn’t right, nothing goes on the trailer.',
     ...CREW_LOADING_PORTRAIT,
+  },
+  {
+    title: 'We text when we are on the way',
+    text: 'We give you an arrival window when we book. Before we arrive, we send an on-the-way text.',
+    ...ON_THE_WAY_TRUCK,
   },
   {
     title: 'We haul it and clean up',
@@ -74,7 +79,7 @@ export function HowItWorks() {
   });
 
   return (
-    <section id="how-it-works" ref={sectionRef} className="how-pin bg-forest text-cream lg:h-[380vh]">
+    <section id="how-it-works" ref={sectionRef} className="how-pin bg-forest text-cream lg:h-[460vh]">
       <div ref={panelRef} className="how-sticky px-4 py-16 sm:px-8 lg:sticky lg:top-0 lg:grid lg:h-[100svh] lg:grid-cols-[0.86fr_1.14fr] lg:gap-0 lg:px-0 lg:py-0">
         <div className="mx-auto flex w-full max-w-xl flex-col justify-center lg:mx-0 lg:px-10">
           <p className="text-sm font-semibold text-[#E7E1D4]">Molalla · 503-874-3705</p>

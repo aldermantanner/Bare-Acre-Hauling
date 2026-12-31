@@ -173,6 +173,86 @@ export const DUMP_TRAILER_UNLOADING = jobPhoto(
   [400, 600],
 );
 
+function publicPhoto(
+  stem: string,
+  alt: string,
+  objectPosition: string,
+  width: number,
+  height: number,
+  widths: readonly number[],
+) {
+  const fallback = widths[widths.length - 1];
+  const set = (ext: 'avif' | 'webp' | 'jpg') =>
+    widths.map((item) => `/${stem}-${item}.${ext} ${item}w`).join(', ');
+  return {
+    alt,
+    width,
+    height,
+    avif: `/${stem}-${fallback}.avif`,
+    webp: `/${stem}-${fallback}.webp`,
+    jpg: `/${stem}-${fallback}.jpg`,
+    avifSrcSet: set('avif'),
+    webpSrcSet: set('webp'),
+    jpgSrcSet: set('jpg'),
+    objectPosition,
+  };
+}
+
+/** Owner photo for the About page. */
+export const OWNER_ABOUT = publicPhoto(
+  'owner-about',
+  'Tanner Alderman, owner of Bare Acre Hauling, standing beside the branded dump trailer',
+  'center 18%',
+  886,
+  1700,
+  [400, 640, 800, 886],
+);
+
+export const LOAD_1_2_GRILL = jobPhoto(
+  'load-1-2-grill',
+  'A gas grill and a small pile of yard tools beside a house, an example of a 1 to 2 yard junk load',
+  'center 46%',
+  1131,
+  848,
+  [400, 640, 1000, 1131],
+);
+
+export const LOAD_3_4_SIDE_YARD = jobPhoto(
+  'load-3-4-side-yard',
+  'A wheelbarrow, sawhorses, boards, and a small grill along a house, an example of a 3 to 4 yard junk load',
+  'center 48%',
+  1131,
+  848,
+  [400, 640, 1000, 1131],
+);
+
+export const LOAD_5_7_LUMBER = jobPhoto(
+  'load-5-7-lumber',
+  'Split firewood, rounds, and scrap boards piled beside a shed, an example of a 5 to 7 yard load',
+  'center 42%',
+  768,
+  1024,
+  [400, 640, 768],
+);
+
+export const LOAD_8_11_TRAILER = jobPhoto(
+  'load-8-11-trailer',
+  'Dump trailer partly loaded with lumber and debris on a gravel drive, an example of an 8 to 11 yard load',
+  'center 48%',
+);
+
+export const LOAD_FULL_TRAILER = jobPhoto(
+  'load-full-trailer',
+  'Dump trailer filled with lumber, logs, a hand truck, and household debris, an example of a full trailer load',
+  'center 42%',
+);
+
+export const ON_THE_WAY_TRUCK = jobPhoto(
+  'on-the-way-truck',
+  'Bare Acre Hauling truck and branded dump trailer parked on a roadside before a job',
+  'center 46%',
+);
+
 /** Owner portrait restored from the 1080×1350 original already in the repo. */
 export const OWNER_TANNER = {
   webp: '/owner-tanner.webp',
