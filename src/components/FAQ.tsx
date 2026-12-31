@@ -19,7 +19,7 @@ export function FAQ({ preview = false }: { preview?: boolean }) {
           </p>
           {preview ? (
             <Link
-              to="/faq"
+              to="/faq/"
               className="mt-6 inline-flex min-h-11 items-center text-base font-bold text-ember-deep underline decoration-ember/40 underline-offset-4 hover:text-forest"
             >
               See all FAQs
@@ -64,7 +64,7 @@ export function FAQ({ preview = false }: { preview?: boolean }) {
               Call {PHONE_DISPLAY}
             </a>
             <Link
-              to="/booking"
+              to="/booking/"
               className="inline-flex min-h-11 items-center justify-center text-sm font-semibold text-forest underline underline-offset-2 hover:text-ember-deep"
             >
               Prefer a form? Request a quote

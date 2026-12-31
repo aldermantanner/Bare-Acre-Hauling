@@ -1,18 +1,4 @@
-import type { TownHero, TownPage } from './towns';
-
-const HEROES: Record<string, TownHero> = {
-  'yard-debris': { webp: '/towns/yard-debris.webp', jpg: '/towns/yard-debris.jpg', width: 1000, height: 1333, alt: 'Dump trailer loaded with yard debris, branches, and an old lawn mower', objectPosition: 'center 68%' },
-  'owner-unloading': { webp: '/towns/owner-unloading.webp', jpg: '/towns/owner-unloading.jpg', width: 901, height: 1600, alt: 'Bare Acre Hauling owner in a green shirt unloading junk from the trailer at a transfer station', objectPosition: '68% 24%' },
-  'log-home-trailer': { webp: '/towns/log-home-trailer.webp', jpg: '/towns/log-home-trailer.jpg', width: 920, height: 1227, alt: 'Dump trailer and wheelbarrow parked in front of a log home during a cleanup', objectPosition: 'center 38%' },
-  'lumber-pile': { webp: '/towns/lumber-pile.webp', jpg: '/towns/lumber-pile.jpg', width: 780, height: 1040, alt: 'Cut logs, lumber, and wood rounds piled on a wooded lot before haul-away', objectPosition: 'center 30%' },
-  'unloading-wood': { webp: '/towns/unloading-wood.webp', jpg: '/towns/unloading-wood.jpg', width: 1000, height: 1333, alt: 'White truck dumping a trailer load of lumber and logs beside a rural road', objectPosition: 'center 42%' },
-  'log-home-loaded': { webp: '/towns/log-home-loaded.webp', jpg: '/towns/log-home-loaded.jpg', width: 920, height: 1227, alt: 'Trailer loaded with scrap lumber parked in front of a log home', objectPosition: 'center 40%' },
-  'wooded-lot': { webp: '/towns/wooded-lot.webp', jpg: '/towns/wooded-lot.jpg', width: 840, height: 1120, alt: 'Logs and a tarp on a wooded lot before junk removal', objectPosition: 'center 36%' },
-  'owner-and-customer': { webp: '/towns/owner-and-customer.webp', jpg: '/towns/owner-and-customer.jpg', width: 1100, height: 1467, alt: 'Bare Acre Hauling owner in a green shirt standing with a customer beside a loaded trailer', objectPosition: 'center 42%' },
-  'truck-and-trailer': { webp: '/towns/truck-and-trailer.webp', jpg: '/towns/truck-and-trailer.jpg', width: 1100, height: 1467, alt: 'Pickup truck towing a loaded junk removal trailer', objectPosition: 'center 40%' },
-};
-
-const HERO_KEYS = Object.keys(HEROES);
+import type { TownPage } from './towns';
 
 function townMetaDescription(city: string): string {
   return `Junk removal and light demolition in ${city}, OR. Sheds, decks, cleanouts, and yard debris. Text a photo for a price.`;
@@ -523,9 +509,10 @@ function nearbySlug(name: string): string {
   return 'junk-removal-' + name.toLowerCase().replace(/\./g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
-export const EXTRA_TOWN_PAGES: TownPage[] = EXTRA_TOWNS.map((town, index) => {
+/** Each shared town photo is used on one core town only. Extra towns do not repeat those photos. */
+export const EXTRA_TOWN_PAGES: TownPage[] = EXTRA_TOWNS.map((town) => {
   const slug = slugFor(town);
-  const photoKey = HERO_KEYS[index % HERO_KEYS.length];
+  const photoKey = '';
   const kind = town.placeType === 'City' ? 'city' : 'unincorporated community';
   return {
     slug,
@@ -541,6 +528,5 @@ export const EXTRA_TOWN_PAGES: TownPage[] = EXTRA_TOWNS.map((town, index) => {
     h1: `Junk Removal in ${town.city}, OR`,
     lead: `${town.where} We haul household junk, furniture, appliances, yard debris, and cleanouts. Text a photo and we'll send a price.`,
     detail: `${town.city} is a ${kind} in ${town.county}, Oregon. From Molalla we drive out for garage cleanouts, furniture, appliances, yard debris, and household junk. Heavy debris such as concrete, dirt, rock, brick, tile, sod, shingles, and heavy remodel debris gets a custom quote by text, not the standard volume prices. Text a photo of the pile and the town.`,
-    hero: HEROES[photoKey],
   };
 });

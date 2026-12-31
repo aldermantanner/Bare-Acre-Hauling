@@ -1,11 +1,9 @@
 import { Link } from 'react-router-dom';
 import { GoogleRatingBadge } from '../components/GoogleRatingBadge';
 import { JsonLd } from '../components/JsonLd';
-import { Photo } from '../components/Photo';
 import { QuoteActions } from '../components/QuoteActions';
 import { SEOHead } from '../components/SEOHead';
 import { TownLinks } from '../components/TownLinks';
-import { TRUCK_SIGN } from '../data/jobPhotos';
 import { areaServedPlaces } from '../data/serviceArea';
 import { DISCOUNT_NOTE } from '../lib/contact';
 import { canonicalUrl } from '../lib/paths';
@@ -56,20 +54,7 @@ export function HotTubPage() {
       <article>
         <header className="bg-forest px-4 py-14 text-cream sm:px-6 lg:py-20">
           <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
-            <figure className="lg:order-last">
-              <Photo
-                {...TRUCK_SIGN}
-                sizes="(min-width: 1024px) 28rem, 100vw"
-                pictureClassName="block"
-                className="aspect-[3/4] w-full object-cover"
-                loading="eager"
-                fetchPriority="high"
-              />
-              <figcaption className="mt-2 text-sm text-[#E7E1D4]">
-                Tanner&apos;s truck and trailer, the rig that shows up for a haul.
-              </figcaption>
-            </figure>
-            <div className="lg:order-first">
+            <div>
               <p className="text-sm font-semibold text-[#E7E1D4]">Veteran-owned · Molalla, OR</p>
               <h1 className="mt-2 text-5xl text-cream sm:text-6xl">Hot tub removal</h1>
               <p className="mt-4 max-w-xl text-lg leading-relaxed text-[#E7E1D4]">
@@ -77,14 +62,14 @@ export function HotTubPage() {
               </p>
               <p className="mt-3 font-semibold text-cream">You approve the price before we start.</p>
               <p className="mt-3 text-[#E7E1D4]">
-                Hot tub tear-down is part of our <Link to="/demolition" className="font-semibold text-cream underline underline-offset-4">light demolition</Link> work.
+                Hot tub tear-down is part of our <Link to="/demolition/" className="font-semibold text-cream underline underline-offset-4">light demolition</Link> work.
               </p>
               <GoogleRatingBadge tone="on-dark" className="mt-3" />
               <div className="mt-6">
                 <QuoteActions tone="on-dark" appearance="premium" showRequestForm={false} />
               </div>
               <p className="mt-4">
-                <Link to="/booking" className="font-semibold text-cream underline underline-offset-4">
+                <Link to="/booking/" className="font-semibold text-cream underline underline-offset-4">
                   Or send a request on this site
                 </Link>
               </p>
@@ -108,7 +93,7 @@ export function HotTubPage() {
             </ol>
             <p className="mt-4 text-sm font-semibold text-ink">{DISCOUNT_NOTE}</p>
             <p className="mt-3 text-[#3c3832]">
-              We do not publish a hot tub price. Text photos, or ask for an onsite quote. Junk loads that are not a tear-down use the <Link to="/pricing" className="font-semibold text-ember-deep">trailer prices</Link>.
+              We do not publish a hot tub price. Text photos, or ask for an onsite quote. Junk loads that are not a tear-down use the <Link to="/pricing/" className="font-semibold text-ember-deep">trailer prices</Link>.
             </p>
           </div>
         </section>
@@ -117,7 +102,7 @@ export function HotTubPage() {
           <div className="mx-auto max-w-6xl">
             <h2 id="tub-towns-heading" className="text-5xl text-forest">Where we haul tubs</h2>
             <p className="mt-3 max-w-xl text-[#3c3832]">
-              Molalla, <Link to="/junk-removal-canby" className="font-semibold text-ember-deep">Canby</Link>, <Link to="/junk-removal-oregon-city" className="font-semibold text-ember-deep">Oregon City</Link>, and the rest of the towns below.
+              Molalla, <Link to="/junk-removal-canby/" className="font-semibold text-ember-deep">Canby</Link>, <Link to="/junk-removal-oregon-city/" className="font-semibold text-ember-deep">Oregon City</Link>, and the rest of the towns below.
             </p>
             <TownLinks />
           </div>

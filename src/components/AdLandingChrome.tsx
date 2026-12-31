@@ -2,6 +2,9 @@ import { useEffect, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { MessageSquare, Phone, Youtube } from 'lucide-react';
 import { GoogleRatingBadge } from './GoogleRatingBadge';
+import { ReviewCard, ReviewQuotes } from './ReviewQuotes';
+import { reviewsByIds } from '../data/testimonials';
+import { GOOGLE_RATING } from '../lib/googleRating';
 import { Logo } from './Logo';
 import { QuoteActions } from './QuoteActions';
 import { LocalBusinessSchema } from './LocalBusinessSchema';
@@ -9,7 +12,7 @@ import {
   AD_HOURS_CLOSES,
   AD_HOURS_LINE,
   DISCOUNT_NOTE,
-  GOOGLE_REVIEW_URL,
+  GOOGLE_PROFILE_URL,
   PHONE_DISPLAY,
   PHONE_SMS_HREF,
   PHONE_TEL_HREF,
@@ -64,7 +67,7 @@ function DiscountLine({ tone }: { tone: 'on-dark' | 'on-light' }) {
 export function GoogleReviewsLink({ tone }: { tone: 'on-dark' | 'on-light' }) {
   return (
     <a
-      href={GOOGLE_REVIEW_URL}
+      href={GOOGLE_PROFILE_URL}
       target="_blank"
       rel="noopener noreferrer"
       className={`inline-flex min-h-11 items-center justify-center text-center text-sm font-bold underline underline-offset-4 ${
@@ -81,7 +84,7 @@ function RequestFormLink({ tone }: { tone: 'on-dark' | 'on-light' }) {
     tone === 'on-dark' ? 'text-slate-200 hover:text-white' : 'text-slate-600 hover:text-slate-900';
   return (
     <Link
-      to="/booking"
+      to="/booking/"
       className={`inline-flex min-h-11 items-center justify-center text-center text-sm font-medium underline underline-offset-2 ${tertiary}`}
     >
       Prefer a form? Request a quote
@@ -126,11 +129,54 @@ export function HeroCallText() {
   );
 }
 
-export function CustomerReviews({ children }: { children?: ReactNode }) {
+/** Solid review block: one card, then Call/Text, then the rest. */
+export function AdLandingReviewCta({ ids }: { ids: readonly string[] }) {
+  const reviews = reviewsByIds(ids);
+  const [first, ...rest] = reviews;
+  return (
+    <section className="bg-cream px-4 py-8 text-ink" aria-label="Google reviews">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="text-3xl text-forest sm:text-4xl">Google reviews</h2>
+        <p className="mt-1 text-sm font-semibold text-[#3c3832]">
+          {GOOGLE_RATING.rating} stars / {GOOGLE_RATING.count} Google reviews
+        </p>
+        {first ? (
+          <ul className="mt-4">
+            <ReviewCard review={first} excerpt />
+          </ul>
+        ) : null}
+        <div className="mt-5">
+          <AdLandingActions tone="on-light" hero showReviews showRequestForm />
+        </div>
+        {rest.length > 0 ? (
+          <ul className="mt-5 grid gap-4">
+            {rest.map((review) => (
+              <ReviewCard key={review.id} review={review} excerpt />
+            ))}
+          </ul>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
+export function CustomerReviews({
+  children,
+  reviewIds,
+}: {
+  children?: ReactNode;
+  reviewIds?: readonly string[];
+}) {
   return (
     <section className="bg-cream px-4 py-8" aria-label="Google reviews">
       <div className="mx-auto flex max-w-3xl flex-col items-center gap-4">
-        <GoogleReviewsLink tone="on-light" />
+        {reviewIds ? (
+          <div className="w-full">
+            <ReviewQuotes ids={reviewIds} heading="What customers said" compact />
+          </div>
+        ) : (
+          <GoogleReviewsLink tone="on-light" />
+        )}
         {children}
       </div>
     </section>
@@ -244,11 +290,11 @@ function AdLandingFooter() {
         </a>
       </p>
       <p className="mt-4">
-        <a href="/privacypolicy" className="underline underline-offset-2 hover:text-white">
+        <a href="/privacypolicy/" className="underline underline-offset-2 hover:text-white">
           Privacy Policy
         </a>
         <span className="mx-2 text-slate-500">|</span>
-        <a href="/termsandconditions" className="underline underline-offset-2 hover:text-white">
+        <a href="/termsandconditions/" className="underline underline-offset-2 hover:text-white">
           Terms & Conditions
         </a>
       </p>

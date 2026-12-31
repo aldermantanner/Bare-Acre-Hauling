@@ -6,21 +6,20 @@ import { QuoteActions } from '../components/QuoteActions';
 import { HoursNote } from '../components/HoursNote';
 import { GoogleRatingBadge } from '../components/GoogleRatingBadge';
 import { demolitionNote } from '../data/demolitionNotes';
-import { OWNER_TANNER } from '../data/jobPhotos';
 import { townBySlug, townMetaDescription, townPath, townSeoTitle, type TownPage } from '../data/towns';
 import { BUSINESS_DAYS, DISCOUNT_NOTE, ESTIMATE_APPROVAL_NOTE, HEAVY_MATERIAL_NOTE, MINIMUM_PRICE_NOTE, ONSITE_QUOTE_NOTE, YOUTUBE_URL } from '../lib/contact';
 import { canonicalUrl } from '../lib/paths';
 import { SINGLE_ITEM_FROM } from '../lib/pricing';
 
 const HAULS: { label: string; to?: string }[] = [
-  { label: 'Furniture removal', to: '/furniture-removal' },
-  { label: 'Appliance removal', to: '/appliance-removal' },
-  { label: 'Mattress removal', to: '/mattress-removal' },
-  { label: 'Yard debris', to: '/yard-debris' },
-  { label: 'Garage and estate cleanouts', to: '/cleanouts' },
-  { label: 'Light demolition', to: '/demolition' },
-  { label: 'Carpet removal', to: '/carpet-removal' },
-  { label: 'Hot tub removal', to: '/hot-tub-removal' },
+  { label: 'Furniture removal', to: '/furniture-removal/' },
+  { label: 'Appliance removal', to: '/appliance-removal/' },
+  { label: 'Mattress removal', to: '/mattress-removal/' },
+  { label: 'Yard debris', to: '/yard-debris/' },
+  { label: 'Garage and estate cleanouts', to: '/cleanouts/' },
+  { label: 'Light demolition', to: '/demolition/' },
+  { label: 'Carpet removal', to: '/carpet-removal/' },
+  { label: 'Hot tub removal', to: '/hot-tub-removal/' },
   { label: 'Construction and remodel debris' },
 ];
 
@@ -47,6 +46,10 @@ function townFaqs(city: string) {
       answer: `Yes. Light demolition in ${city} includes shed tear-down, deck removal, fence removal, interior tear-outs, playsets, gazebos, and hot tubs. Text photos for a price. Bigger projects get an onsite quote. You approve the price before we start.`,
     },
   ];
+}
+
+function faqsFor(town: TownPage) {
+  return town.faqs ?? townFaqs(town.city);
 }
 
 function useTownSchema(town: TownPage) {
@@ -109,7 +112,7 @@ function useTownSchema(town: TownPage) {
     const faqSchema = {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: townFaqs(town.city).map((item) => ({
+      mainEntity: faqsFor(town).map((item) => ({
         '@type': 'Question',
         name: item.question,
         acceptedAnswer: { '@type': 'Answer', text: item.answer },
@@ -144,11 +147,16 @@ export function TownServicePage({ town }: { town: TownPage }) {
       />
       <article>
         <div className="bg-forest text-cream">
-          <div className="mx-auto grid max-w-6xl lg:grid-cols-[1.15fr_0.85fr]">
+          <div className={`mx-auto grid max-w-6xl ${town.hero ? 'lg:grid-cols-[1.15fr_0.85fr]' : ''}`}>
+            {town.hero ? (
             <div className="relative h-[42vh] min-h-[14rem] max-h-[28rem] lg:h-auto lg:max-h-none lg:min-h-[32rem]">
               <Photo
                 webp={town.hero.webp}
                 jpg={town.hero.jpg}
+                avif={town.hero.avif}
+                webpSrcSet={town.hero.webpSrcSet}
+                jpgSrcSet={town.hero.jpgSrcSet}
+                avifSrcSet={town.hero.avifSrcSet}
                 sizes="(min-width: 1024px) 55vw, 100vw"
                 alt={town.hero.alt}
                 width={town.hero.width}
@@ -160,6 +168,7 @@ export function TownServicePage({ town }: { town: TownPage }) {
                 fetchPriority="high"
               />
             </div>
+            ) : null}
             <div className="flex flex-col justify-center px-4 py-8 sm:px-8 lg:py-12">
               <p className="text-sm font-semibold text-[#E7E1D4]">Veteran-owned · Based in Molalla · {town.county}</p>
               <h1 className="mt-2 text-4xl text-cream sm:text-5xl">{town.h1}</h1>
@@ -170,7 +179,7 @@ export function TownServicePage({ town }: { town: TownPage }) {
               </div>
               <p className="mt-4 text-base leading-relaxed text-[#E7E1D4]">{town.lead}</p>
               <p className="mt-2">
-                <Link to="/pricing" className="inline-flex min-h-11 items-center text-sm font-semibold text-cream underline underline-offset-4">
+                <Link to="/pricing/" className="inline-flex min-h-11 items-center text-sm font-semibold text-cream underline underline-offset-4">
                   See junk removal pricing
                 </Link>
               </p>
@@ -200,31 +209,13 @@ export function TownServicePage({ town }: { town: TownPage }) {
               Sheds, decks, fences, interior tear-outs, playsets, gazebos, and hot tubs. Text photos. You approve the price before we start. Tear-downs are priced from photos or an onsite quote, not from the junk trailer tiers.
             </p>
             <p className="mt-3">
-              <Link to="/demolition" className="font-semibold text-ember-deep underline underline-offset-4">
+              <Link to="/demolition/" className="font-semibold text-ember-deep underline underline-offset-4">
                 Light demolition
               </Link>
             </p>
-            <figure className="mt-8">
-              <Photo
-                webp="/work/yard-cleanup-before-1200.webp"
-                jpg="/work/yard-cleanup-before-1200.jpg"
-                avif="/work/yard-cleanup-before-1200.avif"
-                webpSrcSet="/work/yard-cleanup-before-600.webp 600w, /work/yard-cleanup-before-1200.webp 1200w"
-                avifSrcSet="/work/yard-cleanup-before-600.avif 600w, /work/yard-cleanup-before-1200.avif 1200w"
-                jpgSrcSet="/work/yard-cleanup-before-600.jpg 600w, /work/yard-cleanup-before-1200.jpg 1200w"
-                sizes="(min-width: 768px) 28rem, 100vw"
-                alt="Pile of yard debris and scrap wood in front of a white truck and dump trailer"
-                width={1200}
-                height={1600}
-                pictureClassName="block w-full max-w-md"
-                className="aspect-[3/4] w-full object-cover"
-                loading="lazy"
-              />
-              <figcaption className="mt-2 text-sm text-[#5C564C]">Yard debris and scrap wood</figcaption>
-            </figure>
             <h2 className="mt-10 text-3xl text-forest">Questions about {town.city}</h2>
             <div className="mt-4 border-t border-forest/15">
-              {townFaqs(town.city).map((item) => (
+              {faqsFor(town).map((item) => (
                 <details key={item.question} className="border-b border-forest/15 py-3">
                   <summary className="cursor-pointer text-lg font-semibold text-ink">{item.question}</summary>
                   <p className="mt-2 text-[#3c3832]">{item.answer}</p>
@@ -262,7 +253,7 @@ export function TownServicePage({ town }: { town: TownPage }) {
               </p>
             )}
             <p className="mt-4">
-              <Link to="/service-areas" className="font-semibold text-forest underline underline-offset-4">
+              <Link to="/service-areas/" className="font-semibold text-forest underline underline-offset-4">
                 All towns we cover
               </Link>
             </p>
@@ -273,14 +264,7 @@ export function TownServicePage({ town }: { town: TownPage }) {
             </p>
           </div>
           <aside className="lg:pt-1">
-            <Photo
-              {...OWNER_TANNER}
-              sizes="7rem"
-              pictureClassName="block w-28"
-              className="aspect-[3/4] w-28 object-cover object-[center_16%]"
-              loading="lazy"
-            />
-            <p className="mt-3 text-[#3c3832]">
+            <p className="text-[#3c3832]">
               Tanner Alderman owns Bare Acre Hauling in Molalla. You deal directly with him.
             </p>
             <div className="mt-6">

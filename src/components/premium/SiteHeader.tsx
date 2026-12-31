@@ -5,7 +5,7 @@ import { Logo } from '../Logo';
 import { GoogleRatingBadge } from '../GoogleRatingBadge';
 import { PHONE_DISPLAY, PHONE_SMS_HREF, PHONE_TEL_HREF } from '../../lib/contact';
 import { HolidayHeaderDecor } from '../holiday/HolidayTheme';
-import { FAQ_LINK, NAV_GROUPS, PRICING_LINK, isNavCurrent, type NavGroup } from '../../data/nav';
+import { ABOUT_LINK, FAQ_LINK, NAV_GROUPS, PRICING_LINK, REVIEWS_LINK, isNavCurrent, type NavGroup } from '../../data/nav';
 
 export function SiteHeader() {
   const location = useLocation();
@@ -170,6 +170,20 @@ export function SiteHeader() {
           >
             {FAQ_LINK.label}
           </Link>
+          <Link
+            to={ABOUT_LINK.href}
+            aria-current={isNavCurrent(ABOUT_LINK.href, location.pathname, location.hash) ? 'page' : undefined}
+            className="inline-flex h-full items-center whitespace-nowrap px-2.5 text-[15px] font-semibold text-cream hover:text-white"
+          >
+            {ABOUT_LINK.label}
+          </Link>
+          <Link
+            to={REVIEWS_LINK.href}
+            aria-current={isNavCurrent(REVIEWS_LINK.href, location.pathname, location.hash) ? 'page' : undefined}
+            className="inline-flex h-full items-center whitespace-nowrap px-2.5 text-[15px] font-semibold text-cream hover:text-white"
+          >
+            {REVIEWS_LINK.label}
+          </Link>
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
@@ -265,6 +279,22 @@ export function SiteHeader() {
             className="flex min-h-12 items-center text-lg font-semibold text-cream"
           >
             {FAQ_LINK.label}
+          </Link>
+          <Link
+            to={ABOUT_LINK.href}
+            onClick={() => setMobileOpen(false)}
+            aria-current={isNavCurrent(ABOUT_LINK.href, location.pathname, location.hash) ? 'page' : undefined}
+            className="flex min-h-12 items-center text-lg font-semibold text-cream"
+          >
+            {ABOUT_LINK.label}
+          </Link>
+          <Link
+            to={REVIEWS_LINK.href}
+            onClick={() => setMobileOpen(false)}
+            aria-current={isNavCurrent(REVIEWS_LINK.href, location.pathname, location.hash) ? 'page' : undefined}
+            className="flex min-h-12 items-center text-lg font-semibold text-cream"
+          >
+            {REVIEWS_LINK.label}
           </Link>
           <GoogleRatingBadge tone="on-dark" />
         </div>

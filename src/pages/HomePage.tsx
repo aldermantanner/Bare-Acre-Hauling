@@ -4,7 +4,9 @@ import { FAQ } from '../components/FAQ';
 import { SEOHead } from '../components/SEOHead';
 import { ServiceSchema } from '../components/ServiceSchema';
 import { BreadcrumbSchema } from '../components/BreadcrumbSchema';
-import { Photo } from '../components/Photo';
+import { ReviewQuotes } from '../components/ReviewQuotes';
+import { ReviewSchema } from '../components/ReviewSchema';
+import { HOME_REVIEW_IDS } from '../data/testimonials';
 import { BeforeAfterSlider } from '../components/home/BeforeAfterSlider';
 import { Hero } from '../components/home/Hero';
 import { HowItWorks } from '../components/home/HowItWorks';
@@ -12,21 +14,10 @@ import { DISCOUNT_NOTE, ESTIMATE_APPROVAL_NOTE, BALLPARK_NOTE, GOOGLE_REVIEW_URL
 import { formatPriceRange, SINGLE_ITEM_FROM, TRAILER_CUBIC_YARDS, VOLUME_ORDER, VOLUME_PRICING } from '../lib/pricing';
 import { TOWN_GROUPS, TOWN_PAGES, townPath } from '../data/towns';
 import {
-  CLEANOUT_BAGS,
-  CLEANOUT_TARPED_WILSONVILLE,
-  CLEANOUT_TRAILER_WILSONVILLE,
-  DRIVEWAY_AFTER,
-  DRIVEWAY_BEFORE,
   SIDE_YARD_AFTER,
   SIDE_YARD_BEFORE,
-  SIDE_YARD_CARRY_OUT,
-  SIDE_YARD_LOADING,
   AFTER_REAL,
   BEFORE_REAL,
-  OWNER_TANNER,
-  TRUCK_SIGN,
-  WOOD_DEBRIS_AFTER,
-  WOOD_DEBRIS_BEFORE,
 } from '../data/jobPhotos';
 
 const VOLUME_ROWS = VOLUME_ORDER.map((key) => VOLUME_PRICING[key]);
@@ -52,9 +43,11 @@ export function HomePage() {
       />
       <ServiceSchema />
       <BreadcrumbSchema />
+      <ReviewSchema />
 
       <Hero />
       <HowItWorks />
+      <ReviewQuotes ids={HOME_REVIEW_IDS} heading="What customers said on Google" />
 
       <section id="demolition" className="bg-forest px-4 py-16 text-cream sm:px-6 lg:py-24">
         <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
@@ -70,49 +63,35 @@ export function HomePage() {
               ))}
             </ul>
             <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
-              <Link to="/demolition" className="inline-flex min-h-11 items-center font-bold text-cream underline decoration-cream/40 underline-offset-4">
+              <Link to="/demolition/" className="inline-flex min-h-11 items-center font-bold text-cream underline decoration-cream/40 underline-offset-4">
                 See light demolition
               </Link>
-              <Link to="/carpet-removal" className="inline-flex min-h-11 items-center font-semibold text-[#E7E1D4] underline underline-offset-4">
+              <Link to="/carpet-removal/" className="inline-flex min-h-11 items-center font-semibold text-[#E7E1D4] underline underline-offset-4">
                 Carpet removal
               </Link>
-              <Link to="/hot-tub-removal" className="inline-flex min-h-11 items-center font-semibold text-[#E7E1D4] underline underline-offset-4">
+              <Link to="/hot-tub-removal/" className="inline-flex min-h-11 items-center font-semibold text-[#E7E1D4] underline underline-offset-4">
                 Hot tub removal
               </Link>
-              <Link to="/cleanouts" className="inline-flex min-h-11 items-center font-semibold text-[#E7E1D4] underline underline-offset-4">
+              <Link to="/cleanouts/" className="inline-flex min-h-11 items-center font-semibold text-[#E7E1D4] underline underline-offset-4">
                 Garage and estate cleanouts
               </Link>
             </p>
           </div>
-          <figure>
-            <Photo
-              {...TRUCK_SIGN}
-              sizes="(min-width: 1024px) 32rem, 100vw"
-              pictureClassName="block"
-              className="aspect-[3/4] w-full object-cover"
-            />
-            <figcaption className="mt-2 text-sm text-[#E7E1D4]">
-              Tanner&apos;s truck and trailer on a junk haul, with the sidewalk sign out.
-            </figcaption>
-          </figure>
         </div>
       </section>
 
       <section className="bg-cream" aria-labelledby="owner-heading">
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[18rem_1fr] lg:gap-16 lg:py-24">
-          <Photo
-            {...OWNER_TANNER}
-            sizes="(min-width: 1024px) 18rem, 20rem"
-            pictureClassName="rise mx-auto w-full max-w-xs lg:max-w-none"
-            className="aspect-[3/4] w-full object-cover object-[center_18%]"
-          />
           <div>
             <h2 id="owner-heading" className="text-5xl text-forest sm:text-6xl">You deal with Tanner.</h2>
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-[#3c3832]">
               Tanner Alderman owns Bare Acre Hauling in Molalla. He served in the U.S. military from 2015 to 2021. You text him. He prices the load. You approve it before anything is loaded.
             </p>
             <p className="mt-4 max-w-xl text-base font-semibold text-ink">{DISCOUNT_NOTE}</p>
-            <p className="mt-4">
+            <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+              <Link to="/about/" className="inline-flex min-h-11 items-center font-semibold text-ember-deep underline decoration-ember/40 underline-offset-4">
+                About Tanner
+              </Link>
               <a
                 href={GOOGLE_REVIEW_URL}
                 target="_blank"
@@ -137,90 +116,12 @@ export function HomePage() {
               after={AFTER_REAL}
             />
             <BeforeAfterSlider
-              caption="Yard debris and scrap wood"
-              aspectClassName="aspect-[3/4]"
-              before={{
-                avif: '/work/yard-cleanup-before-1200.avif',
-                webp: '/work/yard-cleanup-before-1200.webp',
-                jpg: '/work/yard-cleanup-before-600.jpg',
-                avifSrcSet: '/work/yard-cleanup-before-600.avif 600w, /work/yard-cleanup-before-1200.avif 1200w',
-                webpSrcSet: '/work/yard-cleanup-before-600.webp 600w, /work/yard-cleanup-before-1200.webp 1200w',
-                jpgSrcSet: '/work/yard-cleanup-before-600.jpg 600w, /work/yard-cleanup-before-1200.jpg 1200w',
-                alt: 'Pile of yard debris and scrap wood in front of a white truck and dump trailer',
-                width: 1200,
-                height: 1600,
-                objectPosition: 'center 58%',
-              }}
-              after={{
-                avif: '/work/yard-cleanup-after-1200.avif',
-                webp: '/work/yard-cleanup-after-1200.webp',
-                jpg: '/work/yard-cleanup-after-600.jpg',
-                avifSrcSet: '/work/yard-cleanup-after-600.avif 600w, /work/yard-cleanup-after-1200.avif 1200w',
-                webpSrcSet: '/work/yard-cleanup-after-600.webp 600w, /work/yard-cleanup-after-1200.webp 1200w',
-                jpgSrcSet: '/work/yard-cleanup-after-600.jpg 600w, /work/yard-cleanup-after-1200.jpg 1200w',
-                alt: 'Cleared field after a yard debris and scrap wood cleanup, with the trailer at the edge',
-                width: 1200,
-                height: 1600,
-                objectPosition: 'center 62%',
-              }}
-            />
-            <BeforeAfterSlider
-              caption="Driveway pile, before and after. Bags, a pop-up canopy, a mattress pad, and a scooter."
-              aspectClassName="aspect-[3/4]"
-              before={DRIVEWAY_BEFORE}
-              after={DRIVEWAY_AFTER}
-            />
-            <BeforeAfterSlider
               caption="Same side-yard job, before and after. A box spring, headboard, grill, wheelbarrow, and boards. The angles differ a bit."
               aspectClassName="aspect-[3/4]"
               before={SIDE_YARD_BEFORE}
               after={SIDE_YARD_AFTER}
             />
-            <BeforeAfterSlider
-              caption="Same spot. Scrap lumber and bags, then the lot cleared."
-              aspectClassName="aspect-[3/4]"
-              before={WOOD_DEBRIS_BEFORE}
-              after={WOOD_DEBRIS_AFTER}
-            />
           </div>
-        </div>
-      </section>
-
-      <section id="recent-jobs" className="bg-cream px-4 py-16 sm:px-6 lg:py-24" aria-labelledby="recent-jobs-heading">
-        <div className="mx-auto max-w-6xl">
-          <h2 id="recent-jobs-heading" className="text-5xl text-forest sm:text-6xl">Recent jobs</h2>
-          <p className="mt-3 max-w-xl text-lg text-[#3c3832]">
-            Real hauls around the area.
-          </p>
-          <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              { photo: TRUCK_SIGN, caption: 'Truck, trailer, and sidewalk sign on a junk haul.' },
-              { photo: DRIVEWAY_BEFORE, caption: 'Before. Bags, a pop-up canopy, a mattress pad, and a scooter at a circular driveway.' },
-              { photo: DRIVEWAY_AFTER, caption: 'After. The same driveway, cleared.' },
-              { photo: SIDE_YARD_BEFORE, caption: 'Before. A side yard with a box spring, headboard, grill, wheelbarrow, and boards.' },
-              { photo: SIDE_YARD_LOADING, caption: 'Mid-job. The grill is by the gate and the trailer is loaded in the driveway.' },
-              { photo: SIDE_YARD_CARRY_OUT, caption: 'Same side yard. A mattress carried out through the gate to the trailer.' },
-              { photo: SIDE_YARD_AFTER, caption: 'After. The same side yard, cleared. The angle is a bit different.' },
-              { photo: CLEANOUT_BAGS, caption: 'Bagged junk and household items along a house, before a cleanout.' },
-              { photo: CLEANOUT_TARPED_WILSONVILLE, caption: 'Tarped junk pile in a Wilsonville side yard.' },
-              { photo: CLEANOUT_TRAILER_WILSONVILLE, caption: 'Wilsonville cleanout loaded in the trailer.' },
-            ].map((item) => (
-              <figure key={item.caption}>
-                <Photo
-                  {...item.photo}
-                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
-                  pictureClassName="block"
-                  className="aspect-[3/4] w-full object-cover"
-                />
-                <figcaption className="mt-2 text-sm text-[#5C564C]">{item.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
-          <p className="mt-6">
-            <Link to="/cleanouts" className="font-semibold text-ember-deep underline decoration-ember/40 underline-offset-4">
-              Garage and estate cleanouts
-            </Link>
-          </p>
         </div>
       </section>
 
@@ -235,7 +136,7 @@ export function HomePage() {
               We haul {HAULS.slice(0, -1).join(', ').toLowerCase()}, and {HAULS[HAULS.length - 1].toLowerCase()}. If it isn’t hazardous, ask. Tear-downs are priced from photos or an onsite quote, not from the table below.
             </p>
             <p className="mt-4">
-              <Link to="/pricing" className="font-semibold text-ember-deep underline decoration-ember/40 underline-offset-4">
+              <Link to="/pricing/" className="font-semibold text-ember-deep underline decoration-ember/40 underline-offset-4">
                 See junk removal pricing
               </Link>
             </p>
@@ -280,7 +181,7 @@ export function HomePage() {
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="text-5xl text-forest">Around Molalla</h2>
-            <Link to="/service-areas" className="font-semibold text-ember-deep underline decoration-ember/40 underline-offset-4">
+            <Link to="/service-areas/" className="font-semibold text-ember-deep underline decoration-ember/40 underline-offset-4">
               All service areas
             </Link>
           </div>
@@ -333,7 +234,7 @@ export function HomePage() {
                 Text a photo for a price
               </a>
               <Link
-                to="/booking"
+                to="/booking/"
                 className="inline-flex min-h-11 items-center text-sm font-semibold text-cream underline decoration-cream/50 underline-offset-4"
               >
                 Prefer a form? Request a quote

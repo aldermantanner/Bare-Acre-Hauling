@@ -12,6 +12,8 @@ const pages = [
   { path: '/pricing/', changefreq: 'weekly', priority: '0.8' },
   { path: '/booking/', changefreq: 'weekly', priority: '0.9' },
   { path: '/faq/', changefreq: 'monthly', priority: '0.6' },
+  { path: '/about/', changefreq: 'monthly', priority: '0.7' },
+  { path: '/reviews/', changefreq: 'monthly', priority: '0.7' },
   { path: '/service-areas/', changefreq: 'monthly', priority: '0.8' },
   { path: '/yard-debris/', changefreq: 'monthly', priority: '0.8' },
   { path: '/demolition/', changefreq: 'monthly', priority: '0.9' },
@@ -56,7 +58,7 @@ for (const servicePath of servicePages) {
     process.exit(1);
   }
 }
-const expected = 13 + towns.length;
+const expected = 15 + towns.length;
 if (towns.length !== 63) {
   console.error(`Expected 63 town pages, found ${towns.length}`);
   process.exit(1);

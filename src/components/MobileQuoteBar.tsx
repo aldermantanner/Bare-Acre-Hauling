@@ -20,17 +20,24 @@ function useAboveMobileChrome(navRef: RefObject<HTMLElement | null>, active: boo
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const covered = window.innerHeight - viewport.height - viewport.offsetTop;
-        nav.style.bottom = `${Math.max(0, Math.round(covered))}px`;
+        // Deploy previews inject a Netlify drawer at the bottom with the
+        // maximum z-index. Sit the quote bar above that drawer so Text stays visible.
+        const drawer = document.querySelector('iframe[title="Netlify Drawer"]')?.parentElement;
+        const drawerHeight = drawer ? Math.round(drawer.getBoundingClientRect().height) : 0;
+        nav.style.bottom = `${Math.max(0, Math.round(covered) + drawerHeight)}px`;
       });
     };
 
     sync();
     viewport.addEventListener('resize', sync);
     viewport.addEventListener('scroll', sync);
+    const observer = new MutationObserver(sync);
+    observer.observe(document.body, { childList: true, subtree: true });
     return () => {
       cancelAnimationFrame(frame);
       viewport.removeEventListener('resize', sync);
       viewport.removeEventListener('scroll', sync);
+      observer.disconnect();
       nav.style.bottom = '';
     };
   }, [navRef, active]);
@@ -52,22 +59,24 @@ export function MobileQuoteBar() {
   const bar = (
     <nav
       ref={navRef}
-      className="fixed inset-x-0 bottom-0 z-[100] isolate border-t border-forest/15 bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(0,0,0,0.08)] md:hidden"
+      className="fixed inset-x-0 bottom-0 z-[2147483646] isolate border-t border-forest/15 bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(0,0,0,0.08)] md:hidden"
       aria-label="Call or text Bare Acre Hauling"
     >
       <div className="grid grid-cols-2 gap-2 p-2">
         <a
           href={PHONE_SMS_HREF}
           className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-ember px-3 py-3 text-base font-bold text-white"
+          style={{ backgroundColor: '#B84312', color: '#ffffff' }}
         >
-          <MessageSquare className="h-5 w-5 shrink-0" aria-hidden="true" />
-          Text a photo
+          <MessageSquare className="h-5 w-5 shrink-0" color="#ffffff" aria-hidden="true" />
+          Text
         </a>
         <a
           href={PHONE_TEL_HREF}
           className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-forest px-3 py-3 text-base font-bold text-cream"
+          style={{ backgroundColor: '#1F3D2B', color: '#F5F1E8' }}
         >
-          <Phone className="h-5 w-5 shrink-0" aria-hidden="true" />
+          <Phone className="h-5 w-5 shrink-0" color="#F5F1E8" aria-hidden="true" />
           Call
         </a>
       </div>

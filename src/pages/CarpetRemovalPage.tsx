@@ -1,25 +1,12 @@
 import { Link } from 'react-router-dom';
 import { GoogleRatingBadge } from '../components/GoogleRatingBadge';
 import { JsonLd } from '../components/JsonLd';
-import { Photo } from '../components/Photo';
 import { QuoteActions } from '../components/QuoteActions';
 import { SEOHead } from '../components/SEOHead';
 import { TownLinks } from '../components/TownLinks';
 import { areaServedPlaces } from '../data/serviceArea';
 import { DISCOUNT_NOTE, HOURS_LINE, ONSITE_QUOTE_NOTE } from '../lib/contact';
 import { canonicalUrl } from '../lib/paths';
-
-const CARPET_PHOTO = {
-  webp: '/carpet-removal.webp',
-  jpg: '/carpet-removal.jpg',
-  avif: '/carpet-removal.avif',
-  webpSrcSet: '/carpet-removal-640.webp 640w, /carpet-removal.webp 1280w',
-  avifSrcSet: '/carpet-removal-640.avif 640w, /carpet-removal.avif 1280w',
-  jpgSrcSet: '/carpet-removal-640.jpg 640w, /carpet-removal.jpg 1280w',
-  alt: 'Bare Acre Hauling owner ripping up old carpet and pad during a carpet removal job',
-  width: 1280,
-  height: 720,
-};
 
 const TAKES = [
   { title: 'Carpet', text: 'Wall-to-wall carpet in one room, several rooms, or a whole house.' },
@@ -81,17 +68,6 @@ export function CarpetRemovalPage() {
       <article>
         <header className="bg-forest text-cream">
           <div className="mx-auto grid max-w-6xl lg:grid-cols-[1.05fr_0.95fr]">
-            <div className="relative h-56 sm:h-80 lg:h-auto lg:min-h-[36rem]">
-              <Photo
-                {...CARPET_PHOTO}
-                sizes="(min-width: 1024px) 48vw, 100vw"
-                pictureClassName="absolute inset-0"
-                className="h-full w-full object-cover"
-                objectPosition="center 22%"
-                loading="eager"
-                fetchPriority="high"
-              />
-            </div>
             <div className="flex flex-col justify-center px-4 py-10 sm:px-8 lg:py-14">
               <p className="text-sm font-semibold text-[#E7E1D4]">Veteran-owned · Molalla, OR</p>
               <h1 className="mt-2 text-5xl text-cream sm:text-6xl">Carpet removal</h1>
@@ -101,14 +77,14 @@ export function CarpetRemovalPage() {
               <p className="mt-3 font-semibold text-cream">You approve the price before we load.</p>
               <p className="mt-3 text-[#E7E1D4]">Hours are {HOURS_LINE}.</p>
               <p className="mt-3 text-[#E7E1D4]">
-                Carpet removal is part of our <Link to="/demolition" className="font-semibold text-cream underline underline-offset-4">light demolition</Link> work.
+                Carpet removal is part of our <Link to="/demolition/" className="font-semibold text-cream underline underline-offset-4">light demolition</Link> work.
               </p>
               <GoogleRatingBadge tone="on-dark" className="mt-3" />
               <div className="mt-6">
                 <QuoteActions tone="on-dark" appearance="premium" showRequestForm={false} />
               </div>
               <p className="mt-4">
-                <Link to="/booking" className="font-semibold text-cream underline underline-offset-4">
+                <Link to="/booking/" className="font-semibold text-cream underline underline-offset-4">
                   Or send a request on this site
                 </Link>
               </p>
@@ -146,17 +122,6 @@ export function CarpetRemovalPage() {
                 ))}
               </ul>
             </div>
-            <figure>
-              <Photo
-                {...CARPET_PHOTO}
-                sizes="20rem"
-                pictureClassName="block"
-                className="aspect-video w-full object-cover"
-              />
-              <figcaption className="mt-2 text-sm text-[#5C564C]">
-                Carpet and pad pulled up, with the tack strip still along the wall.
-              </figcaption>
-            </figure>
           </div>
         </section>
 
@@ -176,7 +141,7 @@ export function CarpetRemovalPage() {
             </ol>
             <p className="mt-4 text-sm font-semibold text-ink">{DISCOUNT_NOTE}</p>
             <p className="mt-3 text-[#3c3832]">
-              {ONSITE_QUOTE_NOTE} You approve the price before we load. Junk loads that are not a tear-out use the <Link to="/pricing" className="font-semibold text-ember-deep">trailer prices</Link>.
+              {ONSITE_QUOTE_NOTE} You approve the price before we load. Junk loads that are not a tear-out use the <Link to="/pricing/" className="font-semibold text-ember-deep">trailer prices</Link>.
             </p>
             <div className="mt-6">
               <QuoteActions tone="on-light" appearance="premium" showRequestForm={false} />
@@ -188,11 +153,11 @@ export function CarpetRemovalPage() {
           <div className="mx-auto max-w-6xl">
             <h2 id="carpet-towns-heading" className="text-5xl text-forest">Where we pull carpet</h2>
             <p className="mt-3 max-w-xl text-[#3c3832]">
-              Based in Molalla. Carpet removal in <Link to="/junk-removal-oregon-city" className="font-semibold text-ember-deep">Oregon City</Link>, <Link to="/junk-removal-canby" className="font-semibold text-ember-deep">Canby</Link>, <Link to="/junk-removal-salem" className="font-semibold text-ember-deep">Salem</Link>, and the rest of Clackamas County works the same way.
+              Based in Molalla. Carpet removal in <Link to="/junk-removal-oregon-city/" className="font-semibold text-ember-deep">Oregon City</Link>, <Link to="/junk-removal-canby/" className="font-semibold text-ember-deep">Canby</Link>, <Link to="/junk-removal-salem/" className="font-semibold text-ember-deep">Salem</Link>, and the rest of Clackamas County works the same way.
             </p>
             <TownLinks />
             <p className="mt-4">
-              <Link to="/demolition" className="font-semibold text-forest underline underline-offset-4">
+              <Link to="/demolition/" className="font-semibold text-forest underline underline-offset-4">
                 See light demolition
               </Link>
             </p>

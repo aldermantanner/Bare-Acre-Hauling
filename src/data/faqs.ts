@@ -29,6 +29,11 @@ export const FAQS: FaqItem[] = [
     answer: HOW_SOON_ANSWER,
   },
   {
+    question: 'When will you arrive, and will you text before you get here?',
+    answer:
+      'When we book the job, we give you an arrival window. Before we head over, we send an on-the-way text so you know we are coming. Hours are 7:00 AM to 7:00 PM. Text a photo and we usually reply within a few hours during business hours.',
+  },
+  {
     question: 'Do I need to be home during the junk removal?',
     answer:
       "Not necessarily. As long as we have access to the items and a way to confirm the job scope and payment, we can handle it without you present. Just reach out and we'll work out the details.",
@@ -76,6 +81,7 @@ export const FAQS: FaqItem[] = [
 export const HOME_FAQ_QUESTIONS = [
   'How much does junk removal cost?',
   'How soon can you come?',
+  'When will you arrive, and will you text before you get here?',
   'What areas do you serve?',
   'How do I get a quote?',
 ] as const;

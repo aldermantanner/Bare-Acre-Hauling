@@ -1,18 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { MessageSquare } from 'lucide-react';
 import { Photo } from '../Photo';
 import { GoogleRatingBadge } from '../GoogleRatingBadge';
-import { DRIVEWAY_BEFORE, TRUCK_SIGN } from '../../data/jobPhotos';
+import { TRUCK_SIGN } from '../../data/jobPhotos';
 import { DISCOUNT_NOTE, HOURS_LINE, MINIMUM_PRICE_NOTE, PHONE_SMS_HREF } from '../../lib/contact';
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const firstRef = useRef<HTMLDivElement>(null);
   const secondRef = useRef<HTMLDivElement>(null);
-  const [showSecond, setShowSecond] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  );
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -91,6 +88,7 @@ export function Hero() {
     link.href = TRUCK_SIGN.avif;
     link.imageSrcset = TRUCK_SIGN.avifSrcSet;
     link.imageSizes = '100vw';
+    link.setAttribute('fetchpriority', 'high');
     document.head.appendChild(link);
     return () => link.remove();
   }, []);
@@ -106,19 +104,9 @@ export function Hero() {
             className="h-full w-full object-cover"
             loading="eager"
             fetchPriority="high"
-            onLoad={() => setShowSecond(true)}
           />
         </div>
-        <div ref={secondRef} className="hero-second absolute inset-0 opacity-0">
-          {showSecond && <Photo
-            {...DRIVEWAY_BEFORE}
-            sizes="100vw"
-            pictureClassName="absolute inset-0"
-            className="h-full w-full object-cover"
-            loading="lazy"
-            fetchPriority="low"
-          />}
-        </div>
+        <div ref={secondRef} className="hero-second absolute inset-0 opacity-0" />
         <div className="absolute inset-0 bg-gradient-to-t from-forest via-forest/45 to-forest/20" />
         <div className="relative z-10 flex h-full flex-col justify-end px-4 pb-36 pt-24 sm:px-8 lg:pb-16">
           <div className="mx-auto min-h-[26rem] w-full max-w-6xl sm:min-h-[22rem]">
@@ -143,12 +131,12 @@ export function Hero() {
                 Text a photo for a price
               </a>
               <Link
-                to="/booking"
+                to="/booking/"
                 className="inline-flex min-h-11 items-center text-sm font-semibold text-cream underline decoration-cream/50 underline-offset-4"
               >
                 Prefer a form? Request a quote
               </Link>
-              <Link to="/pricing" className="inline-flex min-h-11 items-center text-base font-semibold text-cream underline decoration-cream/50 underline-offset-4">
+              <Link to="/pricing/" className="inline-flex min-h-11 items-center text-base font-semibold text-cream underline decoration-cream/50 underline-offset-4">
                 See pricing
               </Link>
             </div>

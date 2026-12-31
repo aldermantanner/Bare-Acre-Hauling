@@ -7,7 +7,7 @@ import { HoursNote } from './HoursNote';
 import { GoogleRatingBadge } from './GoogleRatingBadge';
 import { FACEBOOK_URL, GOOGLE_REVIEW_URL, JOBBER_CLIENT_LOGIN_URL, PHONE_DISPLAY, PHONE_SMS_HREF, PHONE_TEL_HREF, TIKTOK_URL, YOUTUBE_URL } from '../lib/contact';
 import { isPremiumPath } from '../lib/paths';
-import { FAQ_LINK, NAV_GROUPS, PRICING_LINK } from '../data/nav';
+import { ABOUT_LINK, FAQ_LINK, NAV_GROUPS, PRICING_LINK, REVIEWS_LINK } from '../data/nav';
 import { SiteHeader } from './premium/SiteHeader';
 import { HolidayFooterDecor, HolidayHeaderDecor, HolidaySnow } from './holiday/HolidayTheme';
 
@@ -54,8 +54,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
               >
                 Services
               </a>
-              <Link to="/pricing" onClick={() => window.scrollTo(0, 0)} className="text-gray-200 hover:text-green-400 transition-colors font-medium whitespace-nowrap">Pricing</Link>
-              <Link to="/service-areas" onClick={() => window.scrollTo(0, 0)} className="text-gray-200 hover:text-green-400 transition-colors font-medium whitespace-nowrap">Service Areas</Link>
+              <Link to="/pricing/" onClick={() => window.scrollTo(0, 0)} className="text-gray-200 hover:text-green-400 transition-colors font-medium whitespace-nowrap">Pricing</Link>
+              <Link to="/service-areas/" onClick={() => window.scrollTo(0, 0)} className="text-gray-200 hover:text-green-400 transition-colors font-medium whitespace-nowrap">Service Areas</Link>
             </div>
 
             <div className="hidden lg:flex items-center gap-4">
@@ -84,14 +84,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 {resourcesOpen && (
                   <div className="absolute top-full mt-2 right-0 bg-white rounded-lg shadow-xl border border-gray-200 py-2 min-w-[220px] z-50">
                     <Link
-                      to="/booking"
+                      to="/booking/"
                       onClick={() => setResourcesOpen(false)}
                       className="block px-4 py-3 text-slate-700 hover:bg-green-50 hover:text-green-600 transition-colors font-medium"
                     >
                       Request a quote
                     </Link>
                     <Link
-                      to="/faq"
+                      to="/faq/"
                       onClick={() => setResourcesOpen(false)}
                       className="block px-4 py-3 text-slate-700 hover:bg-green-50 hover:text-green-600 transition-colors font-medium"
                     >
@@ -140,8 +140,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 >
                   Services
                 </a>
-                <Link to="/pricing" onClick={() => { setMobileMenuOpen(false); window.scrollTo(0, 0); }} className="flex min-h-11 items-center py-2 text-lg text-gray-200 transition-colors hover:text-green-400">Pricing</Link>
-                <Link to="/service-areas" onClick={() => { setMobileMenuOpen(false); window.scrollTo(0, 0); }} className="flex min-h-11 items-center py-2 text-lg text-gray-200 transition-colors hover:text-green-400">Service Areas</Link>
+                <Link to="/pricing/" onClick={() => { setMobileMenuOpen(false); window.scrollTo(0, 0); }} className="flex min-h-11 items-center py-2 text-lg text-gray-200 transition-colors hover:text-green-400">Pricing</Link>
+                <Link to="/service-areas/" onClick={() => { setMobileMenuOpen(false); window.scrollTo(0, 0); }} className="flex min-h-11 items-center py-2 text-lg text-gray-200 transition-colors hover:text-green-400">Service Areas</Link>
 
                 <div className="flex flex-col gap-3 pt-6 border-t border-slate-700 mt-4">
                   <a
@@ -157,7 +157,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     Call {PHONE_DISPLAY}
                   </a>
                   <Link
-                    to="/booking"
+                    to="/booking/"
                     onClick={() => setMobileMenuOpen(false)}
                     className="inline-flex min-h-11 items-center justify-center text-center text-sm text-slate-300 underline underline-offset-2"
                   >
@@ -236,7 +236,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/booking" onClick={() => window.scrollTo(0, 0)} className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-200 hover:text-white">
+                  <Link to={ABOUT_LINK.href} onClick={() => window.scrollTo(0, 0)} className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-200 hover:text-white">
+                    {ABOUT_LINK.label}
+                  </Link>
+                </li>
+                <li>
+                  <Link to={REVIEWS_LINK.href} onClick={() => window.scrollTo(0, 0)} className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-200 hover:text-white">
+                    {REVIEWS_LINK.label}
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/booking/" onClick={() => window.scrollTo(0, 0)} className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-200 hover:text-white">
                     Request a quote
                   </Link>
                 </li>
@@ -249,7 +259,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
           <nav aria-label="Service areas" className="mb-6">
             <Link
-              to="/service-areas"
+              to="/service-areas/"
               onClick={() => window.scrollTo(0, 0)}
               className="inline-flex min-h-11 items-center text-sm font-semibold uppercase tracking-wide text-slate-300 hover:text-white"
             >
@@ -324,7 +334,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
           <div className="flex items-center justify-center gap-4 mb-4 text-sm">
             <Link
-              to="/privacypolicy"
+              to="/privacypolicy/"
               onClick={() => window.scrollTo(0, 0)}
               className="text-gray-400 hover:text-white transition-colors"
             >
@@ -332,7 +342,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </Link>
             <span className="text-gray-600">|</span>
             <Link
-              to="/termsandconditions"
+              to="/termsandconditions/"
               onClick={() => window.scrollTo(0, 0)}
               className="text-gray-400 hover:text-white transition-colors"
             >

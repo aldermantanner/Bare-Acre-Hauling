@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { BeforeAfterSlider } from '../components/home/BeforeAfterSlider';
 import { GoogleRatingBadge } from '../components/GoogleRatingBadge';
 import { JsonLd } from '../components/JsonLd';
 import { Photo } from '../components/Photo';
@@ -13,12 +12,6 @@ import {
   CLEANOUT_BAGS,
   CLEANOUT_TARPED_WILSONVILLE,
   CLEANOUT_TRAILER_WILSONVILLE,
-  DRIVEWAY_AFTER,
-  DRIVEWAY_BEFORE,
-  SIDE_YARD_AFTER,
-  SIDE_YARD_BEFORE,
-  SIDE_YARD_CARRY_OUT,
-  SIDE_YARD_LOADING,
   type JobPhoto,
 } from '../data/jobPhotos';
 import { areaServedPlaces } from '../data/serviceArea';
@@ -84,7 +77,7 @@ export function CleanoutPage() {
               <QuoteActions tone="on-dark" appearance="premium" showRequestForm={false} />
             </div>
             <p className="mt-4">
-              <Link to="/booking" className="font-semibold text-cream underline underline-offset-4">
+              <Link to="/booking/" className="font-semibold text-cream underline underline-offset-4">
                 Or send a request on this site
               </Link>
             </p>
@@ -103,12 +96,12 @@ export function CleanoutPage() {
               ))}
             </ul>
             <p className="mt-4 text-[#3c3832]">
-              The trailer is 7 by 14 with 4 ft sides, about {TRAILER_CUBIC_YARDS} cubic yards. A full load is ${FULL_LOAD_PRICE}. Over that is an onsite quote. See the <Link to="/pricing" className="font-semibold text-ember-deep">pricing tiers</Link>.
+              The trailer is 7 by 14 with 4 ft sides, about {TRAILER_CUBIC_YARDS} cubic yards. A full load is ${FULL_LOAD_PRICE}. Over that is an onsite quote. See the <Link to="/pricing/" className="font-semibold text-ember-deep">pricing tiers</Link>.
             </p>
             <p className="mt-3 text-sm font-semibold text-ink">{DISCOUNT_NOTE}</p>
             <p className="mt-2 text-sm text-[#3c3832]">{ESTIMATE_APPROVAL_NOTE} {ONSITE_QUOTE_NOTE}</p>
             <p className="mt-4 text-[#3c3832]">
-              If the cleanout includes a shed, deck, cabinets, or a hot tub that has to be torn out, that is <Link to="/demolition" className="font-semibold text-ember-deep">light demolition</Link>. Text photos. Those jobs are priced from the pictures or an onsite quote, not from the trailer tiers.
+              If the cleanout includes a shed, deck, cabinets, or a hot tub that has to be torn out, that is <Link to="/demolition/" className="font-semibold text-ember-deep">light demolition</Link>. Text photos. Those jobs are priced from the pictures or an onsite quote, not from the trailer tiers.
             </p>
           </div>
         </section>
@@ -119,44 +112,6 @@ export function CleanoutPage() {
             <p className="mt-3 max-w-xl text-[#3c3832]">
               Real junk hauls and cleanouts.
             </p>
-            <div className="mt-8 grid gap-10 lg:grid-cols-2">
-              <BeforeAfterSlider
-                caption="Driveway pile, before and after. Bags, a pop-up canopy, a mattress pad, and a scooter."
-                aspectClassName="aspect-[3/4]"
-                before={DRIVEWAY_BEFORE}
-                after={DRIVEWAY_AFTER}
-              />
-              <BeforeAfterSlider
-                caption="Same side-yard job, before and after. A box spring, headboard, grill, wheelbarrow, and boards. The angles differ a bit."
-                aspectClassName="aspect-[3/4]"
-                before={SIDE_YARD_BEFORE}
-                after={SIDE_YARD_AFTER}
-              />
-            </div>
-            <div className="mx-auto mt-10 grid max-w-3xl gap-8 sm:grid-cols-2">
-              <figure>
-                <Photo
-                  {...SIDE_YARD_LOADING}
-                  sizes="(min-width: 640px) 22rem, 100vw"
-                  pictureClassName="block"
-                  className="aspect-[3/4] w-full object-cover"
-                />
-                <figcaption className="mt-2 text-sm text-[#5C564C]">
-                  Mid-job. The grill is by the gate, and the trailer is loaded in the driveway.
-                </figcaption>
-              </figure>
-              <figure>
-                <Photo
-                  {...SIDE_YARD_CARRY_OUT}
-                  sizes="(min-width: 640px) 22rem, 100vw"
-                  pictureClassName="block"
-                  className="aspect-[3/4] w-full object-cover"
-                />
-                <figcaption className="mt-2 text-sm text-[#5C564C]">
-                  Same side yard. A mattress carried out through the gate to the trailer.
-                </figcaption>
-              </figure>
-            </div>
             <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {RECENT_CLEANOUTS.map((item) => (
                 <figure key={item.caption}>
